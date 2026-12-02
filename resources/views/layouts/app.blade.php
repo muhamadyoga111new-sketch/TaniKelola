@@ -120,7 +120,7 @@
     </div>
 
     <!-- Main Content Area -->
-    <main id="mainScroll" class="flex-1 flex flex-col min-w-0 overflow-y-auto pt-4 md:pt-28 pb-28 md:pb-0">
+    <main id="mainScroll" class="flex-1 flex flex-col min-w-0 overflow-y-auto pt-4 md:pt-28 pb-24 md:pb-0">
         <!-- Top Banner Header -->
         <div class="px-4 sm:px-6 max-w-7xl mx-auto w-full">
             <div class="bg-white border border-slate-200 rounded-lg px-4 sm:px-6 py-3 sm:py-4 flex items-center justify-between">
@@ -192,7 +192,7 @@
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
                     Panen
                 </a>
-                <a href="{{ route('pengepul.transaksi.create') }}" class="flex flex-col items-center -mt-6">
+                <a href="{{ route('pengepul.transaksi.create') }}" class="flex flex-col items-center -mt-2">
                     <span class="w-12 h-12 rounded-full bg-[#eab308] text-[#14532d] border-4 border-white shadow-lg flex items-center justify-center text-2xl font-extrabold leading-none">+</span>
                     <span class="text-[11px] font-bold text-[#14532d] mt-0.5">Catat</span>
                 </a>
@@ -220,7 +220,7 @@
     </nav>
 
     {{-- Panel "Lainnya", HP saja, muncul di atas bottom nav. --}}
-    <div id="mobileMorePanel" class="md:hidden fixed bottom-[76px] left-4 right-4 z-50 rounded-lg bg-white border border-slate-200 shadow-xl p-2" style="display:none;">
+    <div id="mobileMorePanel" class="md:hidden fixed bottom-[84px] left-4 right-4 z-50 rounded-lg bg-white border border-slate-200 shadow-xl p-2" style="display:none;">
         @if(auth()->user()->role === 'pengepul')
             <a href="{{ route('pengepul.pembayaran.index') }}" class="block px-3 py-2.5 rounded-md text-sm font-medium text-slate-700 hover:bg-[#f7faf7]">Pembayaran Kewajiban</a>
             <a href="{{ route('pengepul.petani.index') }}" class="block px-3 py-2.5 rounded-md text-sm font-medium text-slate-700 hover:bg-[#f7faf7]">Data Petani Mitra</a>

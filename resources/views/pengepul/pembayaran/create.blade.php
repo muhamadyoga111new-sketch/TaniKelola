@@ -14,29 +14,29 @@
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 mb-1">Nomor Kwitansi Pembayaran *</label>
                     <input type="text" name="kode_pembayaran" value="{{ old('kode_pembayaran', $kodeOtomatis) }}" required
-                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-teal-500 bg-slate-50 font-mono font-bold">
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-[#15803d] bg-slate-50 font-mono font-bold">
                 </div>
 
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 mb-1">Tanggal Pembayaran *</label>
                     <input type="date" name="tanggal_bayar" value="{{ old('tanggal_bayar', date('Y-m-d')) }}" required
-                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-teal-500">
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-[#15803d]">
                 </div>
             </div>
 
             <div>
                 <label class="block text-xs font-semibold text-slate-700 mb-1">Pilih Petani Pembayar *</label>
-                <select name="petani_id" id="petaniSelect" required onchange="updateDebtInfo()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-teal-500">
+                <select name="petani_id" id="petaniSelect" required onchange="updateDebtInfo()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-[#15803d]">
                     <option value="">Pilih Petani yang Memiliki Kewajiban</option>
                     @foreach($petanis as $p)
                         <option value="{{ $p->id }}" data-debt="{{ $p->sisa_kewajiban }}" {{ (old('petani_id', $selectedPetaniId) == $p->id) ? 'selected' : '' }}>
-                            {{ $p->nama_petani }} - Sisa Utang: Rp {{ number_format($p->sisa_kewajiban, 0, ',', '.') }}
+                            {{ $p->nama_petani }}
                         </option>
                     @endforeach
                 </select>
-                <div class="mt-2 p-3 rounded-xl bg-teal-50/60 border border-teal-100 flex items-center justify-between text-xs">
-                    <span class="text-teal-800 font-medium">Sisa Utang Petani Saat Ini:</span>
-                    <span id="displayDebt" class="font-extrabold text-teal-900 text-sm">Rp 0</span>
+                <div class="mt-2 p-3 rounded-xl bg-[#f7faf7] border border-slate-200 flex items-center justify-between text-xs">
+                    <span class="text-slate-600 font-medium">Sisa Utang Petani Saat Ini:</span>
+                    <span id="displayDebt" class="font-extrabold text-rose-600 text-sm">Rp 0</span>
                 </div>
             </div>
 
@@ -44,7 +44,7 @@
                 <label class="block text-xs font-semibold text-slate-700 mb-1">Jumlah Uang Pembayaran (Rp) *</label>
                 <div class="relative">
                     <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-500 font-bold text-sm">Rp</span>
-                    <input type="text" name="jumlah_bayar_display" id="bayarDisplay" value="{{ old('jumlah_bayar_display') }}" required placeholder="0" oninput="formatRupiahBayar(this)" class="w-full pl-11 pr-4 py-2.5 rounded-xl border border-slate-200 text-base font-extrabold text-slate-900 focus:ring-2 focus:ring-teal-500" />
+                    <input type="text" name="jumlah_bayar_display" id="bayarDisplay" value="{{ old('jumlah_bayar_display') }}" required placeholder="0" oninput="formatRupiahBayar(this)" class="w-full pl-11 pr-4 py-2.5 rounded-xl border border-slate-200 text-base font-extrabold text-slate-900 focus:ring-2 focus:ring-[#15803d]" />
                     <input type="hidden" name="jumlah_bayar" id="bayarInput" value="{{ old('jumlah_bayar') }}" />
                 </div>
                 <div class="flex justify-between items-center text-[11px] text-slate-500 mt-1">
@@ -56,21 +56,21 @@
             <div>
                 <label class="block text-xs font-semibold text-slate-700 mb-1">Metode Pembayaran *</label>
                 <input type="text" name="metode_bayar" value="{{ old('metode_bayar', 'Tunai / Cash Langsung') }}" required
-                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-teal-500">
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-[#15803d]">
             </div>
 
             <div>
                 <label class="block text-xs font-semibold text-slate-700 mb-1">Catatan Tambahan</label>
                 <textarea name="catatan" rows="2" placeholder="Contoh: Pembayaran dititipkan di rumah pengepul"
-                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-teal-500">{{ old('catatan') }}</textarea>
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-[#15803d]">{{ old('catatan') }}</textarea>
             </div>
 
             <!-- WhatsApp Notify -->
-            <div class="p-4 rounded-2xl bg-teal-50 border border-teal-200 flex items-start space-x-3">
-                <input type="checkbox" name="kirim_wa" value="1" id="kirimWa" checked class="mt-1 rounded text-teal-600 focus:ring-teal-500">
-                <label for="kirimWa" class="text-xs text-teal-900 cursor-pointer">
-                    <strong class="block font-bold">Kirim Kwitansi WhatsApp Otomatis ke Petani</strong>
-                    <span class="text-teal-700">Petani akan menerima konfirmasi pelunasan/cicilan beserta sisa saldo kewajiban terkini via WhatsApp.</span>
+            <div class="p-4 rounded-2xl bg-white border border-slate-200 border-l-4 border-l-[#eab308] flex items-start space-x-3">
+                <input type="checkbox" name="kirim_wa" value="1" id="kirimWa" checked class="mt-1 rounded text-[#14532d] focus:ring-[#15803d]">
+                <label for="kirimWa" class="text-xs text-slate-700 cursor-pointer">
+                    <strong class="block font-bold text-slate-900">Kirim Kwitansi via WhatsApp</strong>
+                    <span class="text-slate-500">Mode simulasi &mdash; pesan hanya tercatat di log, belum terkirim ke petani. WhatsApp live dipasang di tahap akhir.</span>
                 </label>
             </div>
 
@@ -78,7 +78,7 @@
                 <a href="{{ route('pengepul.pembayaran.index') }}" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
                     Batal
                 </a>
-                <button type="submit" class="px-6 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold shadow-md shadow-teal-600/20 transition">
+                <button type="submit" class="px-6 py-2.5 rounded-xl bg-[#eab308] hover:bg-[#facc15] text-[#1a2e22] text-xs font-extrabold shadow-md transition">
                     Simpan Pembayaran Tunai
                 </button>
             </div>

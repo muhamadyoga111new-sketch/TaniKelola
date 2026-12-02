@@ -18,12 +18,12 @@
 <div class="max-w-xl mx-auto">
     <div class="bg-white rounded-3xl border border-slate-200/80 shadow-xs p-6 sm:p-8 space-y-6">
 
-        <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+        <div class="flex items-center justify-between border-b-2 border-[#eab308] pb-4">
             <div>
                 <span class="text-xs text-slate-400 font-mono font-medium block">NO. KWITANSI TUNAI</span>
                 <h3 class="text-xl font-black text-slate-900">{{ $pembayaran->kode_pembayaran }}</h3>
             </div>
-            <span class="px-3 py-1 rounded-full text-xs font-bold bg-teal-100 text-teal-800">
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-[#14532d] text-white">
                 Lunas Kas / Tunai
             </span>
         </div>
@@ -48,15 +48,25 @@
                 <span class="text-slate-500 text-xs">Metode Pembayaran</span>
                 <span class="font-semibold text-slate-800">{{ $pembayaran->metode_bayar }}</span>
             </div>
+            <div class="flex justify-between py-1 border-b border-slate-50">
+                <span class="text-slate-500 text-xs">Status WhatsApp</span>
+                @if($pembayaran->status_wa === 'terkirim')
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#14532d]/10 text-[#14532d]">Terkirim</span>
+                @elseif($pembayaran->status_wa === 'simulasi')
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#eab308]/15 text-[#92400e]">Simulasi</span>
+                @else
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600">Menunggu</span>
+                @endif
+            </div>
 
             <div class="flex justify-between py-1 border-b border-slate-50">
                 <span class="text-slate-500 text-xs">Diterima Oleh</span>
                 <span class="font-medium text-slate-700">{{ $pembayaran->user->name ?? 'Bapak Mohtar' }}</span>
             </div>
 
-            <div class="p-4 rounded-2xl bg-teal-50/70 border border-teal-100 flex items-center justify-between">
-                <span class="font-bold text-teal-900 text-sm">Jumlah Pembayaran Tunai:</span>
-                <span class="font-black text-teal-800 text-xl">Rp {{ number_format($pembayaran->jumlah_bayar, 0, ',', '.') }}</span>
+            <div class="flex justify-between items-center py-2.5 px-3 rounded-xl bg-[#14532d] border-b-2 border-[#eab308] text-base font-black">
+                <span class="text-white text-sm">Jumlah Pembayaran Tunai:</span>
+                <span class="text-[#eab308] font-black text-lg whitespace-nowrap">Rp {{ number_format($pembayaran->jumlah_bayar, 0, ',', '.') }}</span>
             </div>
 
             <div class="grid grid-cols-2 gap-3 pt-2 text-xs">
@@ -78,16 +88,16 @@
             @endif
         </div>
 
-        <div class="flex items-center justify-between pt-4 border-t border-slate-100">
-            <form action="{{ route('pengepul.pembayaran.destroy', $pembayaran) }}" method="POST" onsubmit="return confirm('Hapus catatan pembayaran ini? Kewajiban petani akan disesuaikan kembali.');">
+        <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-3 pt-4 border-t border-slate-100">
+            <form action="{{ route('pengepul.pembayaran.destroy', $pembayaran) }}" method="POST" class="w-full sm:w-auto" onsubmit="return confirm('Hapus catatan pembayaran ini? Kewajiban petani akan disesuaikan kembali.');">
                 @csrf
                 @method('DELETE')
-                <button type="submit" class="px-3.5 py-2 rounded-xl text-rose-600 hover:bg-rose-50 text-xs font-bold transition">
+                <button type="submit" class="w-full sm:w-auto px-3.5 py-2.5 sm:py-2 rounded-xl text-rose-600 hover:bg-rose-50 text-xs font-bold transition text-left">
                     Hapus Kwitansi
                 </button>
             </form>
 
-            <a href="{{ $backUrl }}" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold transition">
+            <a href="{{ $backUrl }}" class="w-full sm:w-auto px-4 py-2.5 sm:py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 text-xs font-bold transition flex items-center justify-center">
                 &larr; Kembali
             </a>
         </div>
