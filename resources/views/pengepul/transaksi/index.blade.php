@@ -10,8 +10,7 @@
     <!-- Filter and Add Bar -->
     <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-xs space-y-3 sm:space-y-0 sm:flex sm:flex-wrap sm:items-center sm:justify-between sm:gap-4">
         <form method="GET" action="{{ route('pengepul.transaksi.index') }}" class="flex flex-wrap items-center gap-2 sm:gap-3">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mr-1">Saring</span>
-            <select name="petani_id" class="w-full sm:w-auto px-3 py-2 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-[#15803d] focus:border-transparent">
+            <select name="petani_id" onchange="this.form.submit()" class="w-full sm:w-auto px-3 py-2 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-[#15803d] focus:border-transparent">
                 <option value="">Semua Petani</option>
                 @foreach($petanis as $p)
                     <option value="{{ $p->id }}" {{ $petaniId == $p->id ? 'selected' : '' }}>
@@ -21,14 +20,10 @@
             </select>
 
             <div class="flex items-center space-x-1 text-xs text-slate-500">
-                <input type="date" name="start_date" value="{{ $startDate }}" class="px-2 py-2 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-[#15803d] focus:border-transparent">
+                <input type="date" name="start_date" value="{{ $startDate }}" onchange="this.form.submit()" class="px-2 py-2 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-[#15803d] focus:border-transparent">
                 <span>-</span>
-                <input type="date" name="end_date" value="{{ $endDate }}" class="px-2 py-2 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-[#15803d] focus:border-transparent">
+                <input type="date" name="end_date" value="{{ $endDate }}" onchange="this.form.submit()" class="px-2 py-2 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-[#15803d] focus:border-transparent">
             </div>
-
-            <button type="submit" class="px-4 py-2 rounded-xl bg-[#14532d] text-white font-semibold text-xs hover:bg-[#166534] transition">
-                Filter
-            </button>
         </form>
 
         <a href="{{ route('pengepul.transaksi.create') }}" class="w-full sm:w-auto inline-flex items-center justify-center space-x-2 px-4 py-2.5 rounded-xl bg-[#eab308] hover:bg-[#facc15] text-[#1a2e22] font-bold text-xs shadow-md transition">

@@ -31,7 +31,7 @@
                     class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-transparent">
             </div>
             <div>
-                <select name="role" class="w-full sm:w-auto px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-transparent">
+                <select name="role" onchange="this.form.submit()" class="w-full sm:w-auto px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-transparent">
                     <option value="">Semua Role</option>
                     <option value="admin" {{ $roleFilter === 'admin' ? 'selected' : '' }}>Admin</option>
                     <option value="pengepul" {{ $roleFilter === 'pengepul' ? 'selected' : '' }}>Pengepul</option>

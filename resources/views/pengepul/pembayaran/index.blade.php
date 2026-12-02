@@ -10,7 +10,7 @@
     <!-- Filter & Add Bar -->
     <div class="bg-white p-4 sm:p-5 rounded-2xl sm:rounded-3xl border border-slate-200/80 shadow-xs space-y-3 sm:space-y-0 sm:flex sm:items-center sm:justify-between sm:gap-4">
         <form method="GET" action="{{ route('pengepul.pembayaran.index') }}" class="flex flex-wrap items-center gap-2 sm:gap-3">
-            <select name="petani_id" class="w-full sm:w-auto px-3 py-2 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-emerald-500">
+            <select name="petani_id" onchange="this.form.submit()" class="w-full sm:w-auto px-3 py-2 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-emerald-500">
                 <option value="">Semua Petani</option>
                 @foreach($petanis as $p)
                     <option value="{{ $p->id }}" {{ $petaniId == $p->id ? 'selected' : '' }}>
@@ -18,7 +18,6 @@
                     </option>
                 @endforeach
             </select>
-            <button type="submit" class="px-4 py-2 rounded-xl bg-slate-800 text-white font-semibold text-xs hover:bg-slate-700 transition">Filter</button>
         </form>
 
         <a href="{{ route('pengepul.pembayaran.create') }}" class="w-full sm:w-auto inline-flex items-center justify-center space-x-2 px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs shadow-md transition">

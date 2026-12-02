@@ -18,12 +18,12 @@
 <div class="max-w-xl mx-auto">
     <div class="bg-white rounded-3xl border border-slate-200/80 shadow-xs p-6 sm:p-8 space-y-6">
 
-        <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+        <div class="flex items-center justify-between border-b-2 border-[#eab308] pb-4">
             <div>
                 <span class="text-xs text-slate-400 font-mono font-medium block">NO. BUKTI MODAL</span>
                 <h3 class="text-xl font-black text-slate-900">{{ $modal->kode_modal }}</h3>
             </div>
-            <span class="px-3 py-1 rounded-full text-xs font-bold {{ $modal->jenis_modal === 'barang' ? 'bg-blue-100 text-blue-800' : 'bg-emerald-100 text-emerald-800' }}">
+            <span class="px-3 py-1 rounded-full text-xs font-bold {{ $modal->jenis_modal === 'barang' ? 'bg-[#14532d]/10 text-[#14532d]' : 'bg-[#eab308]/15 text-[#92400e]' }}">
                 {{ $modal->jenis_modal === 'barang' ? 'Bahan / Barang' : 'Uang Tunai' }}
             </span>
         </div>
@@ -59,9 +59,9 @@
                 <span class="font-medium text-slate-700">{{ $modal->user->name ?? 'Pengepul' }}</span>
             </div>
 
-            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100 flex items-center justify-between">
-                <span class="font-bold text-slate-700 text-sm">Total Nominal Modal:</span>
-                <span class="font-black text-slate-900 text-xl">Rp {{ number_format($modal->nominal, 0, ',', '.') }}</span>
+            <div class="flex justify-between items-center py-2.5 px-3 rounded-xl bg-[#14532d] border-b-2 border-[#eab308] text-base font-black">
+                <span class="text-white text-sm">Total Nominal Modal:</span>
+                <span class="text-[#eab308] font-black text-lg whitespace-nowrap">Rp {{ number_format($modal->nominal, 0, ',', '.') }}</span>
             </div>
 
             @if($modal->catatan)
@@ -72,16 +72,16 @@
             @endif
         </div>
 
-        <div class="flex items-center justify-between pt-4 border-t border-slate-100">
-            <form action="{{ route('pengepul.modal.destroy', $modal) }}" method="POST" onsubmit="return confirm('Hapus catatan modal ini? Kewajiban petani akan otomatis dihitung ulang.');">
+        <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-3 pt-4 border-t border-slate-100">
+            <form action="{{ route('pengepul.modal.destroy', $modal) }}" method="POST" class="w-full sm:w-auto" onsubmit="return confirm('Hapus catatan modal ini? Kewajiban petani akan otomatis dihitung ulang.');">
                 @csrf
                 @method('DELETE')
-                <button type="submit" class="px-3.5 py-2 rounded-xl text-rose-600 hover:bg-rose-50 text-xs font-bold transition">
+                <button type="submit" class="w-full sm:w-auto px-3.5 py-2.5 sm:py-2 rounded-xl text-rose-600 hover:bg-rose-50 text-xs font-bold transition text-left">
                     Hapus Bukti
                 </button>
             </form>
 
-            <a href="{{ $backUrl }}" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold transition">
+            <a href="{{ $backUrl }}" class="w-full sm:w-auto px-4 py-2.5 sm:py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 text-xs font-bold transition flex items-center justify-center">
                 &larr; Kembali
             </a>
         </div>

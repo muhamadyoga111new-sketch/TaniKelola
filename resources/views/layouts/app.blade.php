@@ -107,12 +107,12 @@
         @if(auth()->user()->role === 'pengepul')
             <a href="{{ route('pengepul.transaksi.create') }}" class="ml-1 shrink-0 inline-flex items-center px-3 py-2 rounded-full bg-[#eab308] text-[#14532d] text-xs font-extrabold hover:bg-[#facc15] transition whitespace-nowrap">+ Catat Panen</a>
         @endif
+        <a href="{{ route('profile.show') }}" title="Profil Saya" class="ml-1 shrink-0 w-8 h-8 rounded-full bg-white text-[#14532d] flex items-center justify-center font-extrabold text-xs uppercase">{{ substr(auth()->user()->name ?? 'U', 0, 1) }}</a>
     </nav>
 
     {{-- Panel "Lainnya" di bawah floating pill, laptop saja. --}}
     <div id="pillMorePanel" class="fixed top-[76px] left-1/2 -translate-x-1/2 z-50 w-72 rounded-lg bg-white border border-slate-200 shadow-xl p-2" style="display:none;">
         <p class="px-3 pt-2 pb-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">{{ auth()->user()->name ?? '' }} &middot; {{ auth()->user()->role ?? '' }}</p>
-        <a href="{{ route('profile.show') }}" class="block px-3 py-2 rounded-md text-sm font-bold text-[#14532d] hover:bg-[#f7faf7]">Profil Saya</a>
         @if(auth()->user()->role === 'pengepul')
             <a href="{{ route('pengepul.komoditas.index') }}" class="block px-3 py-2 rounded-md text-sm font-medium text-slate-700 hover:bg-[#f7faf7]">Komoditas Sayur</a>
             <a href="{{ route('pengepul.wa_log.index') }}" class="block px-3 py-2 rounded-md text-sm font-medium text-slate-700 hover:bg-[#f7faf7]">WhatsApp Gateway</a>
@@ -120,7 +120,7 @@
     </div>
 
     <!-- Main Content Area -->
-    <main id="mainScroll" class="flex-1 flex flex-col min-w-0 overflow-y-auto pt-4 md:pt-28 pb-32 md:pb-0">
+    <main id="mainScroll" class="flex-1 flex flex-col min-w-0 overflow-y-auto pt-4 md:pt-28 pb-28 md:pb-0">
         <!-- Top Banner Header -->
         <div class="px-4 sm:px-6 max-w-7xl mx-auto w-full">
             <div class="bg-white border border-slate-200 rounded-lg px-4 sm:px-6 py-3 sm:py-4 flex items-center justify-between">
@@ -221,7 +221,6 @@
 
     {{-- Panel "Lainnya", HP saja, muncul di atas bottom nav. --}}
     <div id="mobileMorePanel" class="md:hidden fixed bottom-[76px] left-4 right-4 z-50 rounded-lg bg-white border border-slate-200 shadow-xl p-2" style="display:none;">
-        <a href="{{ route('profile.show') }}" class="block px-3 py-2.5 rounded-md text-sm font-bold text-[#14532d] hover:bg-[#f7faf7]">Profil Saya</a>
         @if(auth()->user()->role === 'pengepul')
             <a href="{{ route('pengepul.pembayaran.index') }}" class="block px-3 py-2.5 rounded-md text-sm font-medium text-slate-700 hover:bg-[#f7faf7]">Pembayaran Kewajiban</a>
             <a href="{{ route('pengepul.petani.index') }}" class="block px-3 py-2.5 rounded-md text-sm font-medium text-slate-700 hover:bg-[#f7faf7]">Data Petani Mitra</a>
