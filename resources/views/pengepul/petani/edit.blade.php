@@ -20,24 +20,24 @@
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Lengkap Petani *</label>
                     <input type="text" name="nama_petani" value="{{ old('nama_petani', $petani->nama_petani) }}" required
-                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500">
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-[#15803d]">
                 </div>
 
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 mb-1">Nomor WhatsApp Aktif *</label>
                     <input type="text" name="no_wa" value="{{ old('no_wa', $petani->no_wa) }}" required inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9]/g,'')"
-                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500">
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-[#15803d]">
                 </div>
 
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 mb-1">NIK</label>
                     <input type="text" name="nik" value="{{ old('nik', $petani->nik) }}" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9]/g,'')"
-                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500">
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-[#15803d]">
                 </div>
 
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 mb-1">Status Kemitraan *</label>
-                    <select name="status" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500">
+                    <select name="status" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-[#15803d]">
                         <option value="aktif" {{ $petani->status === 'aktif' ? 'selected' : '' }}>Aktif</option>
                         <option value="nonaktif" {{ $petani->status === 'nonaktif' ? 'selected' : '' }}>Nonaktif</option>
                     </select>
@@ -46,20 +46,20 @@
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 mb-1">Estimasi Luas Lahan</label>
                     <input type="text" name="luas_lahan" value="{{ old('luas_lahan', $petani->luas_lahan) }}" inputmode="decimal" oninput="this.value=bersihkanDesimal(this.value)"
-                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500">
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-[#15803d]">
                 </div>
 
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 mb-1">Komoditas Utama Sayuran</label>
                     <input type="text" name="komoditas_utama" value="{{ old('komoditas_utama', $petani->komoditas_utama) }}"
-                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500">
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-[#15803d]">
                 </div>
             </div>
 
             <div>
                 <label class="block text-xs font-semibold text-slate-700 mb-1">Alamat Lengkap Kebun</label>
                 <textarea name="alamat" rows="2"
-                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500">{{ old('alamat', $petani->alamat) }}</textarea>
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-[#15803d]">{{ old('alamat', $petani->alamat) }}</textarea>
             </div>
 
             <div class="border-b border-slate-100 pb-4 pt-2">
@@ -70,7 +70,7 @@
             <div>
                 <label class="block text-xs font-semibold text-slate-700 mb-1">Kata Sandi Baru</label>
                 <input type="password" name="password" placeholder="••••••••"
-                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500">
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-[#15803d]">
             </div>
 
             <div class="flex items-center justify-between pt-4 border-t border-slate-100">
@@ -81,7 +81,7 @@
                     <a href="{{ route('pengepul.petani.show', $petani) }}" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
                         Batal
                     </a>
-                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-md shadow-emerald-600/20 transition">
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#eab308] hover:bg-[#facc15] text-[#1a2e22] text-xs font-extrabold shadow-md transition">
                         Simpan Perubahan
                     </button>
                 </div>
