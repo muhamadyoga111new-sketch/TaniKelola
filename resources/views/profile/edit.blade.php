@@ -23,7 +23,7 @@
             </div>
             <div>
                 <label for="phone" class="block text-xs font-bold text-slate-700">No. HP / WhatsApp</label>
-                <input type="text" id="phone" name="phone" value="{{ old('phone', $user->phone) }}" maxlength="20" inputmode="tel" class="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-[#14532d] focus:ring-1 focus:ring-[#14532d] focus:outline-none">
+                <input type="text" id="phone" name="phone" value="{{ old('phone', $user->phone) }}" maxlength="20" inputmode="tel" oninput="this.value=this.value.replace(/[^0-9]/g,'')" class="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-[#14532d] focus:ring-1 focus:ring-[#14532d] focus:outline-none">
                 @error('phone') <p class="mt-1 text-xs text-rose-600">{{ $message }}</p> @enderror
             </div>
             <div class="flex flex-wrap gap-2">

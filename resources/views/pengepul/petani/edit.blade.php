@@ -7,7 +7,7 @@
 @section('content')
 <div class="max-w-3xl mx-auto">
     <div class="bg-white rounded-3xl border border-slate-200/80 shadow-xs p-6 sm:p-8">
-        <form action="{{ route('pengepul.petani.update', $petani) }}" method="POST" class="space-y-6">
+        <form id="petaniForm" action="{{ route('pengepul.petani.update', $petani) }}" method="POST" class="space-y-6">
             @csrf
             @method('PUT')
 
@@ -25,13 +25,13 @@
 
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 mb-1">Nomor WhatsApp Aktif *</label>
-                    <input type="text" name="no_wa" value="{{ old('no_wa', $petani->no_wa) }}" required
+                    <input type="text" name="no_wa" value="{{ old('no_wa', $petani->no_wa) }}" required inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9]/g,'')"
                         class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500">
                 </div>
 
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 mb-1">NIK</label>
-                    <input type="text" name="nik" value="{{ old('nik', $petani->nik) }}"
+                    <input type="text" name="nik" value="{{ old('nik', $petani->nik) }}" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9]/g,'')"
                         class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500">
                 </div>
 
@@ -45,7 +45,7 @@
 
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 mb-1">Estimasi Luas Lahan</label>
-                    <input type="text" name="luas_lahan" value="{{ old('luas_lahan', $petani->luas_lahan) }}"
+                    <input type="text" name="luas_lahan" value="{{ old('luas_lahan', $petani->luas_lahan) }}" inputmode="decimal" oninput="this.value=bersihkanDesimal(this.value)"
                         class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500">
                 </div>
 
@@ -95,3 +95,21 @@
     </div>
 </div>
 @endsection
+
+@push('scripts')
+<script>
+    // Luas lahan: hanya angka dan satu tanda desimal (titik atau koma).
+    function bersihkanDesimal(v) {
+        let s = String(v ?? '').replace(/[^0-9.,]/g, '');
+        const i = s.search(/[.,]/);
+        if (i !== -1) s = s.slice(0, i + 1) + s.slice(i + 1).replace(/[.,]/g, '');
+        return s;
+    }
+    // Simpan dengan titik sebagai desimal, supaya "0,5" tidak tersimpan sebagai "0,5".
+    const formPetani = document.getElementById('petaniForm');
+    if (formPetani) formPetani.addEventListener('submit', function () {
+        const luas = formPetani.querySelector('input[name="luas_lahan"]');
+        if (luas) luas.value = luas.value.replace(',', '.');
+    });
+</script>
+@endpush

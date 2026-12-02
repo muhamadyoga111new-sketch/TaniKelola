@@ -7,7 +7,7 @@
 @section('content')
 <div class="max-w-3xl mx-auto">
     <div class="bg-white rounded-3xl border border-slate-200/80 shadow-xs p-6 sm:p-8">
-        <form action="{{ route('pengepul.petani.store') }}" method="POST" class="space-y-6">
+        <form id="petaniForm" action="{{ route('pengepul.petani.store') }}" method="POST" class="space-y-6">
             @csrf
 
             <div class="border-b border-slate-100 pb-4">
@@ -26,20 +26,20 @@
 
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 mb-1">Nomor WhatsApp Aktif *</label>
-                    <input type="text" name="no_wa" value="{{ old('no_wa') }}" placeholder="Contoh: 082155667788" required
+                    <input type="text" name="no_wa" value="{{ old('no_wa') }}" placeholder="Contoh: 082155667788" required inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9]/g,'')"
                         class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500">
                     <span class="text-[11px] text-slate-400 mt-1 block">Nomor ini akan menerima pesan notifikasi otomatis dari Fonnte.</span>
                 </div>
 
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 mb-1">NIK (Opsional)</label>
-                    <input type="text" name="nik" value="{{ old('nik') }}" placeholder="16 digit NIK KTP"
+                    <input type="text" name="nik" value="{{ old('nik') }}" placeholder="16 digit NIK KTP" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9]/g,'')"
                         class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500">
                 </div>
 
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 mb-1">Estimasi Luas Lahan</label>
-                    <input type="text" name="luas_lahan" value="{{ old('luas_lahan') }}" placeholder="Contoh: 0.5 Hektar (10 borong)"
+                    <input type="text" name="luas_lahan" value="{{ old('luas_lahan') }}" placeholder="Contoh: 0.5 Hektar (10 borong)" inputmode="decimal" oninput="this.value=bersihkanDesimal(this.value)"
                         class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500">
                 </div>
 
@@ -87,3 +87,21 @@
     </div>
 </div>
 @endsection
+
+@push('scripts')
+<script>
+    // Luas lahan: hanya angka dan satu tanda desimal (titik atau koma).
+    function bersihkanDesimal(v) {
+        let s = String(v ?? '').replace(/[^0-9.,]/g, '');
+        const i = s.search(/[.,]/);
+        if (i !== -1) s = s.slice(0, i + 1) + s.slice(i + 1).replace(/[.,]/g, '');
+        return s;
+    }
+    // Simpan dengan titik sebagai desimal, supaya "0,5" tidak tersimpan sebagai "0,5".
+    const formPetani = document.getElementById('petaniForm');
+    if (formPetani) formPetani.addEventListener('submit', function () {
+        const luas = formPetani.querySelector('input[name="luas_lahan"]');
+        if (luas) luas.value = luas.value.replace(',', '.');
+    });
+</script>
+@endpush

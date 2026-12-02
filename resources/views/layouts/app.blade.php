@@ -120,7 +120,7 @@
     </div>
 
     <!-- Main Content Area -->
-    <main id="mainScroll" class="flex-1 flex flex-col min-w-0 overflow-y-auto pt-4 md:pt-28 pb-24 md:pb-0">
+    <main id="mainScroll" class="flex-1 flex flex-col min-w-0 overflow-y-auto pt-4 md:pt-28 pb-32 md:pb-0">
         <!-- Top Banner Header -->
         <div class="px-4 sm:px-6 max-w-7xl mx-auto w-full">
             <div class="bg-white border border-slate-200 rounded-lg px-4 sm:px-6 py-3 sm:py-4 flex items-center justify-between">
@@ -176,7 +176,7 @@
 
         <!-- Footer -->
         <footer class="mt-auto px-6 py-4 text-center text-xs text-slate-400 border-t border-slate-200">
-            &copy; {{ date('Y') }} TaniKelola &bull; Proposal TA Muhammad Yoga (2401301003) &bull; TI Politeknik Negeri Tanah Laut
+            &copy; {{ date('Y') }} TaniKelola &bull; Muhammad Yoga &bull; TI Politeknik Negeri Tanah Laut
         </footer>
     </main>
 

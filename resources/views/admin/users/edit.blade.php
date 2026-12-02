@@ -65,7 +65,7 @@
                 <!-- Phone -->
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 mb-1.5">No. Telepon / WhatsApp</label>
-                    <input type="text" name="phone" value="{{ old('phone', $user->phone) }}"
+                    <input type="text" name="phone" value="{{ old('phone', $user->phone) }}" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9]/g,'')"
                         class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-transparent">
                     @error('phone') <p class="text-rose-500 text-[11px] mt-1">{{ $message }}</p> @enderror
                 </div>

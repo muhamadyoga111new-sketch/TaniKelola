@@ -12,7 +12,7 @@
             <p class="text-xs text-slate-500 mt-0.5">Isi data akun pengguna yang ingin ditambahkan ke sistem.</p>
         </div>
 
-        <form action="{{ route('admin.users.store') }}" method="POST" class="p-6 space-y-5">
+        <form id="userForm" action="{{ route('admin.users.store') }}" method="POST" class="p-6 space-y-5">
             @csrf
 
             <!-- Role Selection -->
@@ -20,7 +20,7 @@
                 <label class="block text-xs font-semibold text-slate-700 mb-1.5">Role / Peran <span class="text-rose-500">*</span></label>
                 <select name="role" id="roleSelect" required
                     class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-transparent">
-                    <option value="">-- Pilih Role --</option>
+                    <option value="">Pilih Role</option>
                     <option value="admin" {{ old('role') === 'admin' ? 'selected' : '' }}>Admin (Administrator)</option>
                     <option value="pengepul" {{ old('role') === 'pengepul' ? 'selected' : '' }}>Pengepul</option>
                     <option value="petani" {{ old('role') === 'petani' ? 'selected' : '' }}>Petani Mitra</option>
@@ -60,7 +60,7 @@
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 mb-1.5">No. Telepon / WhatsApp</label>
                     <input type="text" name="phone" value="{{ old('phone') }}"
-                        placeholder="08xxxxxxxxxx"
+                        placeholder="08xxxxxxxxxx" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9]/g,'')"
                         class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-transparent">
                     @error('phone') <p class="text-rose-500 text-[11px] mt-1">{{ $message }}</p> @enderror
                 </div>
@@ -112,7 +112,7 @@
                     <div>
                         <label class="block text-xs font-semibold text-slate-700 mb-1.5">NIK</label>
                         <input type="text" name="nik" value="{{ old('nik') }}"
-                            placeholder="Nomor Induk Kependudukan"
+                            placeholder="Nomor Induk Kependudukan" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9]/g,'')"
                             class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-400 focus:border-transparent">
                     </div>
                 </div>
@@ -127,7 +127,7 @@
                     <div>
                         <label class="block text-xs font-semibold text-slate-700 mb-1.5">Luas Lahan</label>
                         <input type="text" name="luas_lahan" value="{{ old('luas_lahan') }}"
-                            placeholder="Contoh: 0.5 Hektar"
+                            placeholder="Contoh: 0.5 Hektar" inputmode="decimal" oninput="this.value=bersihkanDesimal(this.value)"
                             class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-400 focus:border-transparent">
                     </div>
                     <div>
@@ -168,6 +168,20 @@
     roleSelect.addEventListener('change', togglePetaniFields);
     // Run on load in case of old() value
     togglePetaniFields();
+
+    // Luas lahan: hanya angka dan satu tanda desimal (titik atau koma).
+    function bersihkanDesimal(v) {
+        let s = String(v ?? '').replace(/[^0-9.,]/g, '');
+        const i = s.search(/[.,]/);
+        if (i !== -1) s = s.slice(0, i + 1) + s.slice(i + 1).replace(/[.,]/g, '');
+        return s;
+    }
+    // Simpan dengan titik sebagai desimal, supaya "0,5" tidak tersimpan sebagai "0,5".
+    const formUser = document.getElementById('userForm');
+    if (formUser) formUser.addEventListener('submit', function () {
+        const luas = formUser.querySelector('input[name="luas_lahan"]');
+        if (luas) luas.value = luas.value.replace(',', '.');
+    });
 </script>
 <script>
     document.querySelectorAll('.toggle-password').forEach(function (btn) {
