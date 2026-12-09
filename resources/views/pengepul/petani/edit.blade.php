@@ -84,7 +84,7 @@
                     Hapus Petani
                 </button>
                 <div class="flex space-x-2">
-                    <a href="{{ route('pengepul.petani.show', $petani) }}" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
+                    <a href="{{ route('pengepul.petani.index') }}" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
                         Batal
                     </a>
                     <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#eab308] hover:bg-[#facc15] text-[#1a2e22] text-xs font-extrabold shadow-md transition">
