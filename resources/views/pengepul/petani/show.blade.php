@@ -19,12 +19,12 @@
     <!-- Top Petani Profile Card -->
     <div class="bg-white rounded-3xl border border-slate-200/80 shadow-xs p-4 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div class="flex items-start space-x-4">
-            <div class="w-14 h-14 rounded-2xl bg-[#14532d] text-white flex items-center justify-center font-extrabold text-2xl shadow-lg shrink-0">
+            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#14532d] text-white flex items-center justify-center font-extrabold text-xl sm:text-2xl shadow-lg shrink-0">
                 {{ substr($petani->nama_petani, 0, 1) }}
             </div>
             <div>
                 <div class="flex items-center space-x-2">
-                    <h3 class="text-xl font-black text-slate-900">{{ $petani->nama_petani }}</h3>
+                    <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">{{ $petani->nama_petani }}</h3>
                     <span class="px-2 py-0.5 rounded-full text-[10px] font-bold {{ $petani->status === 'aktif' ? 'bg-[#14532d]/10 text-[#14532d]' : 'bg-slate-100 text-slate-600' }}">
                         {{ strtoupper($petani->status) }}
                     </span>
@@ -56,33 +56,33 @@
 
     <!-- 4 Summary Stat Cards for this Petani -->
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-        <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs">
-            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider block">Total Modal Tani</span>
-            <div class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1 whitespace-nowrap">
+        <div class="bg-white p-3 sm:p-4 rounded-2xl border border-slate-200/80 shadow-xs">
+            <span class="text-[11px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider block">Total Modal Tani</span>
+            <div class="text-base sm:text-xl font-extrabold text-slate-900 mt-1 whitespace-nowrap">
                 Rp {{ number_format($petani->total_modal, 0, ',', '.') }}
             </div>
             <span class="text-[11px] text-slate-400 mt-0.5 block">{{ $petani->modals->count() }} kali pemberian modal</span>
         </div>
 
-        <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs">
-            <span class="text-xs font-semibold text-[#14532d] uppercase tracking-wider block">Potongan dari Panen</span>
-            <div class="text-lg sm:text-xl font-extrabold text-[#14532d] mt-1 whitespace-nowrap">
+        <div class="bg-white p-3 sm:p-4 rounded-2xl border border-slate-200/80 shadow-xs">
+            <span class="text-[11px] sm:text-xs font-semibold text-[#14532d] uppercase tracking-wider block">Potongan dari Panen</span>
+            <div class="text-base sm:text-xl font-extrabold text-[#14532d] mt-1 whitespace-nowrap">
                 Rp {{ number_format($petani->transaksiPanens->sum('potongan_kewajiban'), 0, ',', '.') }}
             </div>
             <span class="text-[11px] text-slate-400 mt-0.5 block">Dari {{ $petani->transaksiPanens->count() }} transaksi panen</span>
         </div>
 
-        <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs">
-            <span class="text-xs font-semibold text-[#14532d] uppercase tracking-wider block">Pembayaran Tunai Kas</span>
-            <div class="text-lg sm:text-xl font-extrabold text-[#14532d] mt-1 whitespace-nowrap">
+        <div class="bg-white p-3 sm:p-4 rounded-2xl border border-slate-200/80 shadow-xs">
+            <span class="text-[11px] sm:text-xs font-semibold text-[#14532d] uppercase tracking-wider block">Pembayaran Tunai Kas</span>
+            <div class="text-base sm:text-xl font-extrabold text-[#14532d] mt-1 whitespace-nowrap">
                 Rp {{ number_format($petani->pembayaranKewajibans->sum('jumlah_bayar'), 0, ',', '.') }}
             </div>
             <span class="text-[11px] text-slate-400 mt-0.5 block">{{ $petani->pembayaranKewajibans->count() }} kali bayar langsung</span>
         </div>
 
-        <div class="bg-white p-4 rounded-2xl border border-rose-200 shadow-xs">
-            <span class="text-xs font-semibold text-rose-700 uppercase tracking-wider block">Sisa Kewajiban Saat Ini</span>
-            <div class="text-lg sm:text-2xl font-black text-rose-600 mt-1 whitespace-nowrap">
+        <div class="bg-white p-3 sm:p-4 rounded-2xl border border-rose-200 shadow-xs">
+            <span class="text-[11px] sm:text-xs font-semibold text-rose-700 uppercase tracking-wider block">Sisa Kewajiban Saat Ini</span>
+            <div class="text-base sm:text-2xl font-extrabold text-rose-600 mt-1 whitespace-nowrap">
                 Rp {{ number_format($petani->sisa_kewajiban, 0, ',', '.') }}
             </div>
             <span class="text-[11px] text-rose-500 mt-0.5 block font-medium">
@@ -96,9 +96,9 @@
         @media (max-width: 767px) {
             .riwayat-table thead { display: none; }
             .riwayat-table, .riwayat-table tbody, .riwayat-table tr, .riwayat-table td { display: block; width: 100%; }
-            .riwayat-table tbody > tr { border: 1px solid #e2e8f0 !important; border-radius: 12px; padding: 10px 14px; margin-bottom: 12px; }
+            .riwayat-table tbody > tr { border: 1px solid #e2e8f0 !important; border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; }
             .riwayat-table tbody > tr:hover { background: #fff; }
-            .riwayat-table td { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 3px 0; border: 0; text-align: right; }
+            .riwayat-table td { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 2px 0; border: 0; text-align: right; font-size: 13px; }
             .riwayat-table td::before { content: attr(data-label); font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: .04em; text-align: left; flex-shrink: 0; }
             .riwayat-table td.kode, .riwayat-table td.rincian { display: block; text-align: left; }
             .riwayat-table td.kode::before, .riwayat-table td.rincian::before { display: block; margin-bottom: 2px; }
@@ -111,13 +111,13 @@
     <div class="bg-white rounded-3xl border border-slate-200/80 shadow-xs overflow-hidden" x-data="{ tab: 'panen' }">
         <!-- Tabs Header -->
         <div class="flex border-b border-slate-200 bg-slate-50/50 px-6 pt-3 overflow-x-auto">
-            <button type="button" @click="tab = 'panen'" :class="tab === 'panen' ? 'border-[#14532d] text-[#14532d] font-bold bg-white' : 'border-transparent text-slate-500 hover:text-slate-700'" class="px-5 py-3 border-b-2 text-xs transition rounded-t-xl whitespace-nowrap shrink-0">
+            <button type="button" @click="tab = 'panen'" :class="tab === 'panen' ? 'border-[#14532d] text-[#14532d] font-bold bg-white' : 'border-transparent text-slate-500 hover:text-slate-700'" class="px-4 sm:px-5 py-2.5 sm:py-3 border-b-2 text-xs transition rounded-t-xl whitespace-nowrap shrink-0">
                 <span class="sm:hidden">Panen ({{ $petani->transaksiPanens->count() }})</span><span class="hidden sm:inline">Riwayat Penjualan Hasil Panen ({{ $petani->transaksiPanens->count() }})</span>
             </button>
-            <button type="button" @click="tab = 'modal'" :class="tab === 'modal' ? 'border-[#14532d] text-[#14532d] font-bold bg-white' : 'border-transparent text-slate-500 hover:text-slate-700'" class="px-5 py-3 border-b-2 text-xs transition rounded-t-xl whitespace-nowrap shrink-0">
+            <button type="button" @click="tab = 'modal'" :class="tab === 'modal' ? 'border-[#14532d] text-[#14532d] font-bold bg-white' : 'border-transparent text-slate-500 hover:text-slate-700'" class="px-4 sm:px-5 py-2.5 sm:py-3 border-b-2 text-xs transition rounded-t-xl whitespace-nowrap shrink-0">
                 <span class="sm:hidden">Modal ({{ $petani->modals->count() }})</span><span class="hidden sm:inline">Riwayat Pemberian Modal ({{ $petani->modals->count() }})</span>
             </button>
-            <button type="button" @click="tab = 'tunai'" :class="tab === 'tunai' ? 'border-[#14532d] text-[#14532d] font-bold bg-white' : 'border-transparent text-slate-500 hover:text-slate-700'" class="px-5 py-3 border-b-2 text-xs transition rounded-t-xl whitespace-nowrap shrink-0">
+            <button type="button" @click="tab = 'tunai'" :class="tab === 'tunai' ? 'border-[#14532d] text-[#14532d] font-bold bg-white' : 'border-transparent text-slate-500 hover:text-slate-700'" class="px-4 sm:px-5 py-2.5 sm:py-3 border-b-2 text-xs transition rounded-t-xl whitespace-nowrap shrink-0">
                 <span class="sm:hidden">Tunai ({{ $petani->pembayaranKewajibans->count() }})</span><span class="hidden sm:inline">Riwayat Bayar Tunai ({{ $petani->pembayaranKewajibans->count() }})</span>
             </button>
         </div>
