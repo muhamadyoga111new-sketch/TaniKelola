@@ -32,22 +32,22 @@
                     </div>
                 </div>
             </div>
-            <div class="grid grid-cols-2 gap-x-4 gap-y-3 mt-4 pt-4 border-t border-slate-100">
-                <div>
-                    <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">No. WhatsApp</span>
-                    <span class="block text-xs font-bold text-[#14532d] mt-0.5">{{ $petani->no_wa }}</span>
+            <div class="mt-4 pt-3 border-t border-slate-100 divide-y divide-slate-100">
+                <div class="flex gap-3 py-2">
+                    <span class="w-32 shrink-0 pt-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">No. WhatsApp</span>
+                    <span class="flex-1 min-w-0 text-xs font-bold text-[#14532d] break-words">{{ $petani->no_wa }}</span>
                 </div>
-                <div>
-                    <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Lahan</span>
-                    <span class="block text-xs font-bold text-slate-800 mt-0.5">{{ $petani->luas_lahan ?? '-' }}</span>
+                <div class="flex gap-3 py-2">
+                    <span class="w-32 shrink-0 pt-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">Lahan</span>
+                    <span class="flex-1 min-w-0 text-xs font-bold text-slate-800 break-words">{{ $petani->luas_lahan ?? '-' }}</span>
                 </div>
-                <div>
-                    <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Fokus Komoditas</span>
-                    <span class="block text-xs font-bold text-slate-800 mt-0.5">{{ $petani->komoditas_utama ?? '-' }}</span>
+                <div class="flex gap-3 py-2">
+                    <span class="w-32 shrink-0 pt-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">Fokus Komoditas</span>
+                    <span class="flex-1 min-w-0 text-xs font-bold text-slate-800 break-words">{{ $petani->komoditas_utama ?? '-' }}</span>
                 </div>
-                <div>
-                    <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Alamat</span>
-                    <span class="block text-xs font-bold text-slate-800 mt-0.5">{{ $petani->alamat ?? 'Desa Bajuin' }}</span>
+                <div class="flex gap-3 py-2">
+                    <span class="w-32 shrink-0 pt-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">Alamat</span>
+                    <span class="flex-1 min-w-0 text-xs font-bold text-slate-800 break-words">{{ $petani->alamat ?? 'Desa Bajuin' }}</span>
                 </div>
             </div>
         </div>
