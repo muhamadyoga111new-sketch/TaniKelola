@@ -164,11 +164,12 @@
                                 </td>
                                 <td class="py-3 text-xs text-slate-600 rincian" data-label="Rincian Komoditas">
                                     @foreach($trx->details as $d)
-                                        <div class="py-0.5">
-                                            <strong>{{ $d->komoditas->nama_komoditas }}</strong>: 
-                                            {{ $d->jumlah_panen }} {{ $d->komoditas->satuan }} 
-                                            @ Rp {{ number_format($d->harga_beli, 0, ',', '.') }} = 
-                                            <span class="font-medium text-slate-800">Rp {{ number_format($d->subtotal, 0, ',', '.') }}</span>
+                                        <div class="py-1">
+                                            <div class="flex items-baseline justify-between gap-2">
+                                                <strong class="text-slate-800">{{ $d->komoditas->nama_komoditas }}</strong>
+                                                <span class="font-bold text-slate-800 whitespace-nowrap">Rp {{ number_format($d->subtotal, 0, ',', '.') }}</span>
+                                            </div>
+                                            <div class="text-slate-500">{{ $d->jumlah_panen }} {{ $d->komoditas->satuan }} @ Rp {{ number_format($d->harga_beli, 0, ',', '.') }}</div>
                                         </div>
                                     @endforeach
                                 </td>
