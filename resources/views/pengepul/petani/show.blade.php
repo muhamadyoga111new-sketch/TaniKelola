@@ -17,38 +17,52 @@
 <div class="space-y-4">
 
     <!-- Top Petani Profile Card -->
-    <div class="bg-white rounded-3xl border border-slate-200/80 shadow-xs p-4 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-6">
-        <div class="flex items-start space-x-4">
-            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#14532d] text-white flex items-center justify-center font-extrabold text-xl sm:text-2xl shadow-lg shrink-0">
-                {{ substr($petani->nama_petani, 0, 1) }}
+    <div class="bg-white rounded-3xl border border-slate-200/80 shadow-xs p-4 sm:p-6 flex flex-col md:flex-row md:items-start justify-between gap-4 md:gap-6">
+        <div class="flex-1 min-w-0">
+            <div class="flex items-start space-x-4">
+                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#14532d] text-white flex items-center justify-center font-extrabold text-xl sm:text-2xl shadow-lg shrink-0">
+                    {{ substr($petani->nama_petani, 0, 1) }}
+                </div>
+                <div class="min-w-0">
+                    <div class="flex items-center space-x-2 flex-wrap">
+                        <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">{{ $petani->nama_petani }}</h3>
+                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold {{ $petani->status === 'aktif' ? 'bg-[#14532d]/10 text-[#14532d]' : 'bg-slate-100 text-slate-600' }}">
+                            {{ strtoupper($petani->status) }}
+                        </span>
+                    </div>
+                </div>
             </div>
-            <div>
-                <div class="flex items-center space-x-2">
-                    <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">{{ $petani->nama_petani }}</h3>
-                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold {{ $petani->status === 'aktif' ? 'bg-[#14532d]/10 text-[#14532d]' : 'bg-slate-100 text-slate-600' }}">
-                        {{ strtoupper($petani->status) }}
-                    </span>
+            <div class="grid grid-cols-2 gap-x-4 gap-y-3 mt-4 pt-4 border-t border-slate-100">
+                <div>
+                    <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">No. WhatsApp</span>
+                    <span class="block text-xs font-bold text-[#14532d] mt-0.5">{{ $petani->no_wa }}</span>
                 </div>
-                <div class="text-xs text-slate-500 mt-1 flex flex-wrap gap-x-4 gap-y-1">
-                    <span>No. WA: <strong class="text-[#14532d]">{{ $petani->no_wa }}</strong></span>
-                    <span>Lahan: <strong>{{ $petani->luas_lahan ?? '-' }}</strong></span>
-                    <span>Fokus: <strong>{{ $petani->komoditas_utama ?? '-' }}</strong></span>
+                <div>
+                    <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Lahan</span>
+                    <span class="block text-xs font-bold text-slate-800 mt-0.5">{{ $petani->luas_lahan ?? '-' }}</span>
                 </div>
-                <p class="text-xs text-slate-400 mt-1">Alamat: {{ $petani->alamat ?? 'Desa Bajuin' }}</p>
+                <div>
+                    <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Fokus Komoditas</span>
+                    <span class="block text-xs font-bold text-slate-800 mt-0.5">{{ $petani->komoditas_utama ?? '-' }}</span>
+                </div>
+                <div>
+                    <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Alamat</span>
+                    <span class="block text-xs font-bold text-slate-800 mt-0.5">{{ $petani->alamat ?? 'Desa Bajuin' }}</span>
+                </div>
             </div>
         </div>
 
-        <div class="flex flex-wrap items-center gap-2">
-            <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $petani->no_wa) }}" target="_blank" class="px-3.5 py-2 rounded-xl bg-[#14532d]/10 hover:bg-[#14532d]/20 text-[#14532d] font-bold text-xs flex items-center space-x-1.5 transition">
+        <div class="grid grid-cols-2 gap-2 md:w-80 shrink-0">
+            <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $petani->no_wa) }}" target="_blank" class="px-3.5 py-2 rounded-xl bg-[#14532d]/10 hover:bg-[#14532d]/20 text-[#14532d] font-bold text-xs flex items-center justify-center space-x-1.5 transition">
                 <span>Chat WhatsApp</span>
             </a>
-            <a href="{{ route('pengepul.transaksi.create', ['petani_id' => $petani->id]) }}" class="px-3.5 py-2 rounded-xl bg-[#eab308] hover:bg-[#facc15] text-[#1a2e22] font-bold text-xs shadow-sm transition">
+            <a href="{{ route('pengepul.transaksi.create', ['petani_id' => $petani->id]) }}" class="px-3.5 py-2 rounded-xl bg-[#eab308] hover:bg-[#facc15] text-[#1a2e22] font-bold text-xs shadow-sm transition flex items-center justify-center text-center">
                 + Catat Panen
             </a>
-            <a href="{{ route('pengepul.modal.create', ['petani_id' => $petani->id]) }}" class="px-3.5 py-2 rounded-xl bg-[#14532d] hover:bg-[#166534] text-white font-bold text-xs shadow-sm transition">
+            <a href="{{ route('pengepul.modal.create', ['petani_id' => $petani->id]) }}" class="px-3.5 py-2 rounded-xl bg-[#14532d] hover:bg-[#166534] text-white font-bold text-xs shadow-sm transition flex items-center justify-center text-center">
                 + Beri Modal
             </a>
-            <a href="{{ route('pengepul.pembayaran.create', ['petani_id' => $petani->id]) }}" class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-800 font-bold text-xs shadow-sm transition">
+            <a href="{{ route('pengepul.pembayaran.create', ['petani_id' => $petani->id]) }}" class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-800 font-bold text-xs shadow-sm transition flex items-center justify-center text-center">
                 + Bayar Tunai
             </a>
         </div>
