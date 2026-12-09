@@ -32,20 +32,20 @@
                     </div>
                 </div>
             </div>
-            <div class="mt-4 pt-3 border-t border-slate-100 divide-y divide-slate-100">
-                <div class="flex gap-3 py-2">
+            <div class="mt-3 pt-2 border-t border-slate-100 divide-y divide-slate-100">
+                <div class="flex gap-3 py-1">
                     <span class="w-32 shrink-0 pt-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">No. WhatsApp</span>
                     <span class="flex-1 min-w-0 text-xs font-bold text-[#14532d] break-words">{{ $petani->no_wa }}</span>
                 </div>
-                <div class="flex gap-3 py-2">
+                <div class="flex gap-3 py-1">
                     <span class="w-32 shrink-0 pt-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">Lahan</span>
                     <span class="flex-1 min-w-0 text-xs font-bold text-slate-800 break-words">{{ $petani->luas_lahan ?? '-' }}</span>
                 </div>
-                <div class="flex gap-3 py-2">
+                <div class="flex gap-3 py-1">
                     <span class="w-32 shrink-0 pt-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">Fokus Komoditas</span>
                     <span class="flex-1 min-w-0 text-xs font-bold text-slate-800 break-words">{{ $petani->komoditas_utama ?? '-' }}</span>
                 </div>
-                <div class="flex gap-3 py-2">
+                <div class="flex gap-3 py-1">
                     <span class="w-32 shrink-0 pt-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">Alamat</span>
                     <span class="flex-1 min-w-0 text-xs font-bold text-slate-800 break-words">{{ $petani->alamat ?? 'Desa Bajuin' }}</span>
                 </div>
