@@ -79,7 +79,7 @@
                             <td class="py-3 px-4 text-xs text-slate-600">
                                 @foreach($t->details as $d)
                                     <span class="inline-block bg-[#f7faf7] border border-slate-200 px-1.5 py-0.5 rounded text-[10px] font-medium mr-0.5 mb-0.5">
-                                        {{ $d->komoditas->nama_komoditas }}: {{ $d->jumlah_panen }} {{ $d->komoditas->satuan }}
+                                        {{ $d->komoditas->nama_komoditas }}: {{ rtrim(rtrim(number_format($d->jumlah_panen, 3, ',', '.'), '0'), ',') }} {{ $d->komoditas->satuan }}
                                     </span>
                                 @endforeach
                             </td>
@@ -137,7 +137,7 @@
                 <p class="text-xs font-medium text-slate-800">{{ $t->petani->nama_petani }}</p>
                 <div class="flex flex-wrap gap-1 mt-1.5">
                     @foreach($t->details as $d)
-                        <span class="bg-[#f7faf7] border border-slate-200 px-1.5 py-0.5 rounded text-[10px] font-medium text-slate-600">{{ $d->komoditas->nama_komoditas }}: {{ $d->jumlah_panen }} {{ $d->komoditas->satuan }}</span>
+                        <span class="bg-[#f7faf7] border border-slate-200 px-1.5 py-0.5 rounded text-[10px] font-medium text-slate-600">{{ $d->komoditas->nama_komoditas }}: {{ rtrim(rtrim(number_format($d->jumlah_panen, 3, ',', '.'), '0'), ',') }} {{ $d->komoditas->satuan }}</span>
                     @endforeach
                 </div>
                 <div class="flex items-center justify-between mt-3 pt-2 border-t border-slate-100">

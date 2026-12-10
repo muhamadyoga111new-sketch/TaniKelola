@@ -65,7 +65,7 @@
         @foreach($transaksi->details as $d)
             <div class="bold">{{ $d->komoditas->nama_komoditas }}</div>
             <div class="row">
-                <span>{{ $d->jumlah_panen }} {{ $d->komoditas->satuan }} x Rp {{ number_format($d->harga_beli, 0, ',', '.') }}</span>
+                <span>{{ rtrim(rtrim(number_format($d->jumlah_panen, 3, ',', '.'), '0'), ',') }} {{ $d->komoditas->satuan }} x Rp {{ number_format($d->harga_beli, 0, ',', '.') }}</span>
                 <span class="bold">Rp {{ number_format($d->subtotal, 0, ',', '.') }}</span>
             </div>
         @endforeach

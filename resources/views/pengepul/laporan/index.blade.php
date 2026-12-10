@@ -161,7 +161,7 @@
                                 <td class="py-3.5 px-6 font-bold text-slate-800">{{ $trx->petani->nama_petani }}</td>
                                 <td class="py-3.5 px-6 text-xs text-slate-600">
                                     @foreach($trx->details as $d)
-                                        <div>{{ $d->komoditas->nama_komoditas }}: {{ $d->jumlah_panen }} {{ $d->komoditas->satuan }} @ Rp {{ number_format($d->harga_beli, 0, ',', '.') }}</div>
+                                        <div>{{ $d->komoditas->nama_komoditas }}: {{ rtrim(rtrim(number_format($d->jumlah_panen, 3, ',', '.'), '0'), ',') }} {{ $d->komoditas->satuan }} × Rp {{ number_format($d->harga_beli, 0, ',', '.') }}</div>
                                     @endforeach
                                 </td>
                                 <td class="py-3.5 px-6 text-right font-medium">Rp {{ number_format($trx->total_bruto, 0, ',', '.') }}</td>

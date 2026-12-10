@@ -81,7 +81,7 @@
                             <strong>{{ $d->komoditas->nama_komoditas }}</strong>
                             @if($d->keterangan) <span class="text-[10px] text-slate-500">({{ $d->keterangan }})</span> @endif
                         </td>
-                        <td class="py-2 text-right font-medium">{{ $d->jumlah_panen }} {{ $d->komoditas->satuan }}</td>
+                        <td class="py-2 text-right font-medium">{{ rtrim(rtrim(number_format($d->jumlah_panen, 3, ',', '.'), '0'), ',') }} {{ $d->komoditas->satuan }}</td>
                         <td class="py-2 text-right">Rp {{ number_format($d->harga_beli, 0, ',', '.') }}</td>
                         <td class="py-2 text-right font-bold">Rp {{ number_format($d->subtotal, 0, ',', '.') }}</td>
                     </tr>

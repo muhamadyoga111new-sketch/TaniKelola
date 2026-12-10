@@ -75,7 +75,7 @@
             <tr>
                 <td>{{ $idx + 1 }}</td>
                 <td><strong>{{ $d->komoditas->nama_komoditas }}</strong>@if($d->keterangan) <span class="muted">({{ $d->keterangan }})</span>@endif</td>
-                <td class="num">{{ $d->jumlah_panen }} {{ $d->komoditas->satuan }}</td>
+                <td class="num">{{ rtrim(rtrim(number_format($d->jumlah_panen, 3, ',', '.'), '0'), ',') }} {{ $d->komoditas->satuan }}</td>
                 <td class="num">Rp {{ number_format($d->harga_beli, 0, ',', '.') }}</td>
                 <td class="num"><strong>Rp {{ number_format($d->subtotal, 0, ',', '.') }}</strong></td>
             </tr>

@@ -169,7 +169,7 @@
                                                 <strong class="text-slate-800">{{ $d->komoditas->nama_komoditas }}</strong>
                                                 <span class="font-bold text-slate-800 whitespace-nowrap">Rp {{ number_format($d->subtotal, 0, ',', '.') }}</span>
                                             </div>
-                                            <div class="text-slate-500">{{ $d->jumlah_panen }} {{ $d->komoditas->satuan }} @ Rp {{ number_format($d->harga_beli, 0, ',', '.') }}</div>
+                                            <div class="text-slate-500">{{ rtrim(rtrim(number_format($d->jumlah_panen, 3, ',', '.'), '0'), ',') }} {{ $d->komoditas->satuan }} × Rp {{ number_format($d->harga_beli, 0, ',', '.') }}</div>
                                         </div>
                                     @endforeach
                                 </td>

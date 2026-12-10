@@ -131,7 +131,8 @@ class FonnteService
         foreach ($transaksi->details as $item) {
             $subtotal = $this->rupiah($item->subtotal);
             $harga = $this->rupiah($item->harga_beli);
-            $rincianItem .= "  {$no}. {$item->komoditas->nama_komoditas}: {$item->jumlah_panen} {$item->komoditas->satuan} @ {$harga} = {$subtotal}\n";
+            $jumlah = rtrim(rtrim(number_format($item->jumlah_panen, 3, ',', '.'), '0'), ',');
+            $rincianItem .= "  {$no}. {$item->komoditas->nama_komoditas}: {$jumlah} {$item->komoditas->satuan} × {$harga} = {$subtotal}\n";
             $no++;
         }
 
