@@ -155,9 +155,9 @@
                     @else
                         <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600">Menunggu</span>
                     @endif
-                    <div class="flex items-center space-x-2">
-                        <a href="{{ route('pengepul.transaksi.show', $t) }}" class="text-xs font-semibold text-[#14532d]">Detail</a>
-                        <a href="{{ route('pengepul.transaksi.cetak', $t) }}" target="_blank" class="text-xs font-semibold text-slate-500">Nota</a>
+                    <div class="flex items-center gap-2">
+                        <a href="{{ route('pengepul.transaksi.show', $t) }}" class="px-4 py-2 rounded-lg bg-[#14532d] text-white text-xs font-bold">Detail</a>
+                        <a href="{{ route('pengepul.transaksi.cetak', $t) }}" target="_blank" class="px-4 py-2 rounded-lg border border-slate-300 text-slate-700 text-xs font-bold">Nota</a>
                     </div>
                 </div>
             </div>

@@ -119,9 +119,9 @@
                         </span>
                     </div>
                 </div>
-                <div class="flex items-center justify-end space-x-2 mt-3">
-                    <a href="{{ route('pengepul.petani.show', $petani) }}" class="text-xs font-semibold text-[#14532d]">Detail</a>
-                    <a href="{{ route('pengepul.petani.edit', $petani) }}" class="text-xs font-semibold text-slate-500">Edit</a>
+                <div class="flex items-center justify-end gap-2 mt-3">
+                    <a href="{{ route('pengepul.petani.show', $petani) }}" class="px-4 py-2 rounded-lg bg-[#14532d] text-white text-xs font-bold">Detail</a>
+                    <a href="{{ route('pengepul.petani.edit', $petani) }}" class="px-4 py-2 rounded-lg border border-slate-300 text-slate-700 text-xs font-bold">Edit</a>
                 </div>
             </div>
         @empty
