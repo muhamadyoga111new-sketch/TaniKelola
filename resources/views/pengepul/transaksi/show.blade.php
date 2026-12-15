@@ -130,7 +130,7 @@
                                 @endif
                             </td>
                             <td class="py-3 px-4 text-right font-medium text-slate-700" data-label="Timbangan / Berat">
-                                {{ $item->jumlah_panen }} {{ $item->komoditas->satuan }}
+                                {{ rtrim(rtrim(number_format($item->jumlah_panen, 3, ',', '.'), '0'), ',') }} {{ $item->komoditas->satuan }}
                             </td>
                             <td class="py-3 px-4 text-right font-medium text-slate-700" data-label="Harga Beli / Satuan">
                                 Rp {{ number_format($item->harga_beli, 0, ',', '.') }}

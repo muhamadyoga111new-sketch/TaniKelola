@@ -126,7 +126,7 @@
                             <td class="p-2 font-bold border border-slate-300">{{ $trx->petani->nama_petani }}</td>
                             <td class="p-2 border border-slate-300 text-[10px]">
                                 @foreach($trx->details as $d)
-                                    <div>&bull; {{ $d->komoditas->nama_komoditas }}: {{ $d->jumlah_panen }} {{ $d->komoditas->satuan }} @ Rp {{ number_format($d->harga_beli, 0, ',', '.') }}</div>
+                                    <div>&bull; {{ $d->komoditas->nama_komoditas }}: {{ rtrim(rtrim(number_format($d->jumlah_panen, 3, ',', '.'), '0'), ',') }} {{ $d->komoditas->satuan }} × Rp {{ number_format($d->harga_beli, 0, ',', '.') }}</div>
                                 @endforeach
                             </td>
                             <td class="p-2 text-right border border-slate-300">Rp {{ number_format($trx->total_bruto, 0, ',', '.') }}</td>

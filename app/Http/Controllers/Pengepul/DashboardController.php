@@ -47,7 +47,7 @@ class DashboardController extends Controller
                     'created_at' => $trx->created_at,
                     'id' => $trx->id,
                     'petani' => $trx->petani->nama_petani ?? '-',
-                    'detail' => $trx->details->map(fn ($d) => ($d->komoditas->nama_komoditas ?? '-') . ': ' . $d->jumlah_panen . ' ' . ($d->komoditas->satuan ?? ''))->join(', '),
+                    'detail' => $trx->details->map(fn ($d) => ($d->komoditas->nama_komoditas ?? '-') . ': ' . rtrim(rtrim(number_format($d->jumlah_panen, 3, ',', '.'), '0'), ',') . ' ' . ($d->komoditas->satuan ?? ''))->join(', '),
                     'nominal' => $trx->total_bruto,
                     'sub' => 'Potong Rp ' . number_format($trx->potongan_kewajiban, 0, ',', '.') . ' • Diterima Rp ' . number_format($trx->uang_diterima_petani, 0, ',', '.'),
                     'url' => route('pengepul.transaksi.show', $trx),

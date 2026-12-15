@@ -111,8 +111,8 @@
                                 @foreach($trx->details as $d)
                                     <div class="flex justify-between items-center text-xs">
                                         <span class="text-slate-700 font-medium">
-                                            &bull; {{ $d->komoditas->nama_komoditas }} ({{ $d->jumlah_panen }} {{ $d->komoditas->satuan }})
-                                            <span class="text-slate-400 font-normal">@ Rp {{ number_format($d->harga_beli, 0, ',', '.') }}</span>
+                                            &bull; {{ $d->komoditas->nama_komoditas }} ({{ rtrim(rtrim(number_format($d->jumlah_panen, 3, ',', '.'), '0'), ',') }} {{ $d->komoditas->satuan }})
+                                            <span class="text-slate-400 font-normal">× Rp {{ number_format($d->harga_beli, 0, ',', '.') }}</span>
                                         </span>
                                         <strong class="text-slate-800">Rp {{ number_format($d->subtotal, 0, ',', '.') }}</strong>
                                     </div>
