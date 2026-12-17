@@ -14,11 +14,12 @@ class KomoditasController extends Controller
 
         $query = Komoditas::query();
 
-        if ($search) {
-            $query->where(function ($q) use ($search) {
-                $q->where('nama_komoditas', 'like', "%{$search}%")
-                  ->orWhere('kategori', 'like', "%{$search}%")
-                  ->orWhere('deskripsi', 'like', "%{$search}%");
+        $kataKunci = addcslashes(trim((string) $search), '%_\\');
+
+        if ($kataKunci !== '') {
+            $query->where(function ($q) use ($kataKunci) {
+                $q->where('nama_komoditas', 'like', "{$kataKunci}%")
+                  ->orWhere('kategori', 'like', "{$kataKunci}%");
             });
         }
 
