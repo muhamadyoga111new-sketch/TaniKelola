@@ -22,10 +22,10 @@
             </div>
             <div class="flex shrink-0 flex-col gap-2 sm:items-end">
                 <div class="flex flex-wrap gap-2">
-                    <a href="{{ route('pengepul.transaksi.create') }}" class="inline-flex items-center px-4 py-2.5 rounded-md bg-[#eab308] text-[#14532d] text-sm font-extrabold hover:bg-[#facc15] transition min-h-11">Catat Panen</a>
-                    <a href="{{ route('pengepul.modal.create') }}" class="inline-flex items-center px-4 py-2.5 rounded-md border border-white/60 text-white text-sm font-bold hover:bg-white/10 transition min-h-11">Beri Modal</a>
+                    <a href="{{ route('pengepul.transaksi.create', ['dari' => 'beranda']) }}" class="inline-flex items-center px-4 py-2.5 rounded-md bg-[#eab308] text-[#14532d] text-sm font-extrabold hover:bg-[#facc15] transition min-h-11">Catat Panen</a>
+                    <a href="{{ route('pengepul.modal.create', ['dari' => 'beranda']) }}" class="inline-flex items-center px-4 py-2.5 rounded-md border border-white/60 text-white text-sm font-bold hover:bg-white/10 transition min-h-11">Beri Modal</a>
                 </div>
-                <a href="{{ route('pengepul.pembayaran.create') }}" class="inline-flex min-h-11 items-center text-xs font-bold text-[#eab308] hover:underline">Bayar tunai &rarr;</a>
+                <a href="{{ route('pengepul.pembayaran.create', ['dari' => 'beranda']) }}" class="inline-flex min-h-11 items-center text-xs font-bold text-[#eab308] hover:underline">Bayar tunai &rarr;</a>
             </div>
         </div>
     </section>

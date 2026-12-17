@@ -4,8 +4,20 @@
 @section('page_title', 'Catat Pemberian Modal Tani')
 @section('page_subtitle', 'Mencatat pemberian bahan atau uang kebutuhan budidaya yang menambah kewajiban petani')
 
+@php
+    // Kembali ke halaman asal: detail petani, beranda, atau halaman pengepul
+    // tempat tombol + Catat ditekan. Parameter 'dari' hanya diterima bila
+    // berupa path internal pengepul, bukan URL bebas.
+    $dari = request('dari');
+    $backUrl = $selectedPetaniId
+        ? route('pengepul.petani.show', $selectedPetaniId)
+        : ($dari === 'beranda'
+            ? route('pengepul.dashboard')
+            : (is_string($dari) && $dari !== request()->path() && preg_match('#^pengepul/[a-z0-9\-/]*$#', $dari) ? url('/' . $dari) : route('pengepul.modal.index')));
+@endphp
+
 @section('back_button')
-    <a href="{{ $selectedPetaniId ? route('pengepul.petani.show', $selectedPetaniId) : route('pengepul.modal.index') }}" aria-label="Kembali" title="Kembali" class="shrink-0 -ml-2 w-11 h-11 inline-flex items-center justify-center rounded-xl text-slate-800 hover:bg-slate-50 transition">
+    <a href="{{ $backUrl }}" aria-label="Kembali" title="Kembali" class="shrink-0 -ml-2 w-11 h-11 inline-flex items-center justify-center rounded-xl text-slate-800 hover:bg-slate-50 transition">
         <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
     </a>
 @endsection

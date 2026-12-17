@@ -118,7 +118,7 @@
         @endif
 
         @if(auth()->user()->role === 'pengepul')
-            <a href="{{ route('pengepul.transaksi.create') }}" class="ml-1 shrink-0 inline-flex items-center px-3 py-2 rounded-full bg-[#eab308] text-[#14532d] text-xs font-extrabold hover:bg-[#facc15] transition whitespace-nowrap">+ Catat Panen</a>
+            <a href="{{ route('pengepul.transaksi.create', ['dari' => request()->path()]) }}" class="ml-1 shrink-0 inline-flex items-center px-3 py-2 rounded-full bg-[#eab308] text-[#14532d] text-xs font-extrabold hover:bg-[#facc15] transition whitespace-nowrap">+ Catat Panen</a>
         @endif
         <a href="{{ route('profile.show') }}" title="Profil Saya" aria-label="Profil Saya" class="ml-1 shrink-0 w-11 h-11 -my-1.5 flex items-center justify-center"><span class="w-8 h-8 rounded-full bg-white text-[#14532d] flex items-center justify-center font-extrabold text-xs uppercase">{{ substr(auth()->user()->name ?? 'U', 0, 1) }}</span></a>
     </nav>
@@ -207,7 +207,7 @@
                     <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
                     Panen
                 </a>
-                <a href="{{ route('pengepul.transaksi.create') }}" class="flex flex-col items-center -mt-2">
+                <a href="{{ route('pengepul.transaksi.create', ['dari' => request()->path()]) }}" class="flex flex-col items-center -mt-2">
                     <span class="w-12 h-12 rounded-full bg-[#eab308] text-[#14532d] border-4 border-white shadow-lg flex items-center justify-center text-2xl font-extrabold leading-none">+</span>
                     <span class="text-[11px] font-bold text-[#14532d] mt-0.5">Catat</span>
                 </a>
