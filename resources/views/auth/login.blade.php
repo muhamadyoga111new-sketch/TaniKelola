@@ -61,12 +61,12 @@
                         Username
                     </label>
                     <div class="relative">
-                        <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                        <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-500">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
                         </div>
                         <input type="text" name="login" id="loginInput" value="{{ old('login') }}" required autofocus autocomplete="username"
                             placeholder="Contoh: budi.santoso"
-                            class="w-full pl-10 pr-4 py-3 bg-white border border-slate-300 rounded-xl text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#15803d] focus:border-[#15803d] transition">
+                            class="w-full pl-10 pr-4 py-3 bg-white border border-slate-400 rounded-xl text-base sm:text-sm text-slate-800 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-[#15803d] focus:border-[#15803d] transition">
                     </div>
                     @error('login')
                         <p class="text-rose-600 text-[11px] mt-1">{{ $message }}</p>
@@ -78,14 +78,14 @@
                         Kata Sandi (Password)
                     </label>
                     <div class="relative">
-                        <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                        <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-500">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
                         </div>
                         <input type="password" name="password" id="passwordInput" required autocomplete="current-password"
                             placeholder="••••••••"
-                            class="w-full pl-10 pr-10 py-3 bg-white border border-slate-300 rounded-xl text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#15803d] focus:border-[#15803d] transition">
+                            class="w-full pl-10 pr-12 py-3 bg-white border border-slate-400 rounded-xl text-base sm:text-sm text-slate-800 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-[#15803d] focus:border-[#15803d] transition">
                         <button type="button" id="togglePassword" title="Tampilkan / Sembunyikan Kata Sandi"
-                            class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-[#14532d] focus:outline-none transition">
+                            class="absolute inset-y-0 right-0 w-11 flex items-center justify-center text-slate-500 hover:text-[#14532d] focus:outline-none transition">
                             <!-- Icon Eye (Tampilkan) -->
                             <svg id="eyeIcon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
@@ -100,8 +100,8 @@
                 </div>
 
                 <div class="flex items-center justify-between text-xs text-slate-600">
-                    <label class="flex items-center space-x-2 cursor-pointer">
-                        <input type="checkbox" name="remember" class="rounded border-slate-300 text-[#14532d] focus:ring-[#15803d]">
+                    <label class="flex min-h-11 items-center space-x-2 cursor-pointer">
+                        <input type="checkbox" name="remember" class="w-5 h-5 rounded border-slate-400 text-[#14532d] focus:ring-[#15803d]">
                         <span>Ingat saya</span>
                     </label>
                 </div>
@@ -112,7 +112,7 @@
             </form>
         </div>
 
-        <p class="text-center text-xs text-slate-400 mt-6">
+        <p class="text-center text-xs text-slate-500 mt-6">
             &copy; {{ now()->year }} TaniKelola &bull; Muhammad Yoga &bull; TI Politeknik Negeri Tanah Laut
         </p>
     </div>

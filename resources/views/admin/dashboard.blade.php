@@ -17,12 +17,9 @@
                 Kelola akun pengguna, pantau aktivitas sistem, dan kontrol keseluruhan TaniKelola dari sini.
             </p>
             <div class="flex flex-wrap gap-2 mt-3">
-                <a href="{{ route('admin.users.create') }}" class="inline-flex items-center space-x-1.5 px-3 py-2 rounded-lg bg-indigo-500 hover:bg-indigo-400 text-white font-bold text-xs shadow-md transition">
+                <a href="{{ route('admin.users.create') }}" class="inline-flex items-center space-x-1.5 px-3 py-2 rounded-lg bg-indigo-500 hover:bg-indigo-400 text-white font-bold text-xs shadow-md transition min-h-11">
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/></svg>
                     <span>Tambah Akun</span>
-                </a>
-                <a href="{{ route('admin.users.index') }}" class="inline-flex items-center space-x-1.5 px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white font-semibold text-xs border border-white/20 transition">
-                    <span>Lihat Semua Akun</span>
                 </a>
             </div>
         </div>
@@ -112,7 +109,7 @@
                             </div>
                             <div>
                                 <p class="text-sm font-semibold text-slate-800">{{ $u->name }}</p>
-                                <p class="text-[11px] text-slate-400">{{ $u->username }} · {{ $u->role }}</p>
+                                <p class="text-[11px] text-slate-600">{{ $u->username }} · {{ $u->role }}</p>
                             </div>
                         </div>
                         <span class="text-[10px] px-2 py-0.5 rounded-full font-semibold border
@@ -124,7 +121,7 @@
                         </span>
                     </div>
                 @empty
-                    <div class="px-5 py-8 text-center text-sm text-slate-400">Belum ada akun terdaftar.</div>
+                    <div class="px-5 py-8 text-center text-sm text-slate-500">Belum ada akun terdaftar.</div>
                 @endforelse
             </div>
         </div>
@@ -148,7 +145,7 @@
                         <span class="text-sm font-bold text-rose-600">Rp {{ number_format($pk->sisa_kewajiban, 0, ',', '.') }}</span>
                     </div>
                 @empty
-                    <div class="px-5 py-8 text-center text-sm text-slate-400">Tidak ada petani dengan kewajiban.</div>
+                    <div class="px-5 py-8 text-center text-sm text-slate-500">Tidak ada petani dengan kewajiban.</div>
                 @endforelse
             </div>
         </div>

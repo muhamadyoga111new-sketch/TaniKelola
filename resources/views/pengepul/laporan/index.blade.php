@@ -12,7 +12,7 @@
         <form method="GET" action="{{ route('pengepul.laporan.index') }}" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-end">
             <div>
                 <label class="block text-xs font-semibold text-slate-700 mb-1">Jenis Laporan *</label>
-                <select name="jenis" onchange="this.form.submit()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-emerald-500 font-medium">
+                <select name="jenis" onchange="this.form.submit()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-base sm:text-xs focus:ring-2 focus:ring-emerald-500 font-medium">
                     <option value="kewajiban" {{ $jenisLaporan === 'kewajiban' ? 'selected' : '' }}>📑 Rekap Kewajiban & Piutang Petani</option>
                     <option value="transaksi" {{ $jenisLaporan === 'transaksi' ? 'selected' : '' }}>🌾 Rekap Transaksi Penjualan Panen</option>
                     <option value="modal" {{ $jenisLaporan === 'modal' ? 'selected' : '' }}>💰 Rekap Pemberian Modal Tani</option>
@@ -22,17 +22,17 @@
             @if($jenisLaporan !== 'kewajiban')
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 mb-1">Dari Tanggal</label>
-                    <input type="date" name="start_date" value="{{ $startDate }}" onchange="this.form.submit()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-emerald-500">
+                    <input type="date" name="start_date" value="{{ $startDate }}" onchange="this.form.submit()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-base sm:text-xs focus:ring-2 focus:ring-emerald-500">
                 </div>
 
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 mb-1">Sampai Tanggal</label>
-                    <input type="date" name="end_date" value="{{ $endDate }}" onchange="this.form.submit()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-emerald-500">
+                    <input type="date" name="end_date" value="{{ $endDate }}" onchange="this.form.submit()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-base sm:text-xs focus:ring-2 focus:ring-emerald-500">
                 </div>
             @else
                 <div class="sm:col-span-2">
                     <label class="block text-xs font-semibold text-slate-700 mb-1">Filter Petani Spesifik</label>
-                    <select name="petani_id" onchange="this.form.submit()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-emerald-500">
+                    <select name="petani_id" onchange="this.form.submit()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-base sm:text-xs focus:ring-2 focus:ring-emerald-500">
                         <option value="">Semua Petani Mitra</option>
                         @foreach($petanis as $p)
                             <option value="{{ $p->id }}" {{ $petaniId == $p->id ? 'selected' : '' }}>
@@ -44,7 +44,7 @@
             @endif
 
             <div class="flex space-x-2">
-                <a href="{{ route('pengepul.laporan.cetak', request()->query()) }}" target="_blank" class="py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition flex items-center justify-center space-x-1 shrink-0">
+                <a href="{{ route('pengepul.laporan.cetak', request()->query()) }}" target="_blank" class="py-2.5 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs transition flex items-center justify-center space-x-1 shrink-0 min-h-11">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
                     <span>Cetak PDF</span>
                 </a>
@@ -101,7 +101,7 @@
                                 $sumSisa += $row->sisa_kewajiban;
                             @endphp
                             <tr class="hover:bg-slate-50/70 transition">
-                                <td class="py-3.5 px-6 font-mono text-slate-400 text-xs">{{ $i + 1 }}</td>
+                                <td class="py-3.5 px-6 font-mono text-slate-500 text-xs">{{ $i + 1 }}</td>
                                 <td class="py-3.5 px-6 font-bold text-slate-800">
                                     {{ $row->nama_petani }}
                                 </td>
@@ -110,12 +110,12 @@
                                 <td class="py-3.5 px-6 text-right font-medium text-emerald-700">Rp {{ number_format($potonganPanen, 0, ',', '.') }}</td>
                                 <td class="py-3.5 px-6 text-right font-medium text-teal-700">Rp {{ number_format($bayarTunai, 0, ',', '.') }}</td>
                                 <td class="py-3.5 px-6 text-right font-bold text-slate-800">Rp {{ number_format($row->total_terbayar, 0, ',', '.') }}</td>
-                                <td class="py-3.5 px-6 text-right font-black {{ $row->sisa_kewajiban > 0 ? 'text-rose-600' : 'text-emerald-600' }}">
+                                <td class="py-3.5 px-6 text-right font-black {{ $row->sisa_kewajiban > 0 ? 'text-rose-600' : 'text-emerald-700' }}">
                                     Rp {{ number_format($row->sisa_kewajiban, 0, ',', '.') }}
                                 </td>
                             </tr>
                         @empty
-                            <tr><td colspan="8" class="py-8 text-center text-slate-400 text-sm">Tidak ada data.</td></tr>
+                            <tr><td colspan="8" class="py-8 text-center text-slate-500 text-sm">Tidak ada data.</td></tr>
                         @endforelse
                     </tbody>
                     <tfoot class="bg-slate-100 font-bold text-xs border-t-2 border-slate-300">
@@ -156,7 +156,7 @@
                             <tr class="hover:bg-slate-50/70 transition">
                                 <td class="py-3.5 px-6 font-semibold text-slate-900">
                                     {{ $trx->nomor_transaksi }}
-                                    <span class="block text-xs text-slate-400 font-normal">{{ \Carbon\Carbon::parse($trx->tanggal_transaksi)->translatedFormat('d M Y') }}</span>
+                                    <span class="block text-xs text-slate-500 font-normal">{{ \Carbon\Carbon::parse($trx->tanggal_transaksi)->translatedFormat('d M Y') }}</span>
                                 </td>
                                 <td class="py-3.5 px-6 font-bold text-slate-800">{{ $trx->petani->nama_petani }}</td>
                                 <td class="py-3.5 px-6 text-xs text-slate-600">
@@ -169,7 +169,7 @@
                                 <td class="py-3.5 px-6 text-right font-black text-emerald-700">Rp {{ number_format($trx->uang_diterima_petani, 0, ',', '.') }}</td>
                             </tr>
                         @empty
-                            <tr><td colspan="6" class="py-8 text-center text-slate-400 text-sm">Tidak ada transaksi panen pada rentang tanggal ini.</td></tr>
+                            <tr><td colspan="6" class="py-8 text-center text-slate-500 text-sm">Tidak ada transaksi panen pada rentang tanggal ini.</td></tr>
                         @endforelse
                     </tbody>
                     <tfoot class="bg-slate-100 font-bold text-xs border-t-2 border-slate-300">
@@ -199,7 +199,7 @@
                             <tr class="hover:bg-slate-50/70 transition">
                                 <td class="py-3.5 px-6 font-semibold text-slate-900">
                                     {{ $m->kode_modal }}
-                                    <span class="block text-xs text-slate-400 font-normal">{{ \Carbon\Carbon::parse($m->tanggal_pemberian)->translatedFormat('d M Y') }}</span>
+                                    <span class="block text-xs text-slate-500 font-normal">{{ \Carbon\Carbon::parse($m->tanggal_pemberian)->translatedFormat('d M Y') }}</span>
                                 </td>
                                 <td class="py-3.5 px-6 font-bold text-slate-800">{{ $m->petani->nama_petani }}</td>
                                 <td class="py-3.5 px-6 text-xs">
@@ -210,7 +210,7 @@
                                 <td class="py-3.5 px-6 text-right font-extrabold text-slate-900">Rp {{ number_format($m->nominal, 0, ',', '.') }}</td>
                             </tr>
                         @empty
-                            <tr><td colspan="5" class="py-8 text-center text-slate-400 text-sm">Tidak ada data pemberian modal pada rentang tanggal ini.</td></tr>
+                            <tr><td colspan="5" class="py-8 text-center text-slate-500 text-sm">Tidak ada data pemberian modal pada rentang tanggal ini.</td></tr>
                         @endforelse
                     </tbody>
                     <tfoot class="bg-slate-100 font-bold text-xs border-t-2 border-slate-300">

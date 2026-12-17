@@ -12,7 +12,7 @@
     <p class="text-sm text-slate-500 mt-2 mb-6">
         Akun Anda (<strong>{{ $user->username }}</strong>) belum ditautkan dengan data petani oleh Bapak Mohtar (Pengepul). Silakan konfirmasi ke pihak pengepul agar profil Anda dihubungkan.
     </p>
-    <a href="{{ route('logout') }}" onclick="event.preventDefault(); document.getElementById('logout-form').submit();" class="px-5 py-2.5 rounded-xl bg-slate-800 text-white font-bold text-xs">
+    <a href="{{ route('logout') }}" onclick="event.preventDefault(); document.getElementById('logout-form').submit();" class="px-5 py-2.5 rounded-xl bg-slate-800 text-white font-bold text-xs min-h-11 inline-flex items-center justify-center">
         Keluar
     </a>
     <form id="logout-form" action="{{ route('logout') }}" method="POST" class="hidden">@csrf</form>

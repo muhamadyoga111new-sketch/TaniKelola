@@ -4,13 +4,14 @@
 @section('page_title', 'Catat Pemberian Modal Tani')
 @section('page_subtitle', 'Mencatat pemberian bahan atau uang kebutuhan budidaya yang menambah kewajiban petani')
 
+@section('back_button')
+    <a href="{{ $selectedPetaniId ? route('pengepul.petani.show', $selectedPetaniId) : route('pengepul.modal.index') }}" aria-label="Kembali" title="Kembali" class="shrink-0 -ml-2 w-11 h-11 inline-flex items-center justify-center rounded-xl text-slate-800 hover:bg-slate-50 transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+    </a>
+@endsection
+
 @section('content')
 <div class="max-w-2xl mx-auto">
-    <div class="mb-4">
-        <a href="{{ $selectedPetaniId ? route('pengepul.petani.show', $selectedPetaniId) : route('pengepul.modal.index') }}" aria-label="Kembali" title="Kembali" class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 transition">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
-        </a>
-    </div>
     <div class="bg-white rounded-3xl border border-slate-200/80 shadow-xs p-6 sm:p-8">
         <form action="{{ route('pengepul.modal.store') }}" method="POST" class="space-y-5">
             @csrf
@@ -19,15 +20,15 @@
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 mb-1">Nomor Bukti Modal *</label>
                     <input type="text" name="kode_modal" value="{{ old('kode_modal', $kodeOtomatis) }}" required
-                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-[#15803d] focus:border-transparent bg-slate-50 font-mono font-bold">
-                    @error('kode_modal') <p class="text-rose-500 text-[11px] mt-1">{{ $message }}</p> @enderror
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-base sm:text-sm focus:ring-2 focus:ring-[#15803d] focus:border-transparent bg-slate-50 font-mono font-bold">
+                    @error('kode_modal') <p class="text-rose-700 text-[11px] mt-1">{{ $message }}</p> @enderror
                 </div>
 
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 mb-1">Tanggal Pemberian *</label>
                     <input type="date" name="tanggal_pemberian" value="{{ old('tanggal_pemberian', date('Y-m-d')) }}" required
-                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-[#15803d] focus:border-transparent">
-                    @error('tanggal_pemberian') <p class="text-rose-500 text-[11px] mt-1">{{ $message }}</p> @enderror
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-base sm:text-sm focus:ring-2 focus:ring-[#15803d] focus:border-transparent">
+                    @error('tanggal_pemberian') <p class="text-rose-700 text-[11px] mt-1">{{ $message }}</p> @enderror
                 </div>
             </div>
 
@@ -36,7 +37,7 @@
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 p-4 rounded-2xl bg-[#f7faf7] border border-slate-200">
                     <div class="md:col-span-2">
                         <select name="petani_id" id="petaniSelect" required onchange="updatePetaniInfo()"
-                            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-[#15803d] focus:border-transparent bg-white">
+                            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-base sm:text-sm focus:ring-2 focus:ring-[#15803d] focus:border-transparent bg-white">
                             <option value="">Pilih Petani Binaan</option>
                             @foreach($petanis as $p)
                                 <option value="{{ $p->id }}"
@@ -47,11 +48,11 @@
                                 </option>
                             @endforeach
                         </select>
-                        @error('petani_id') <p class="text-rose-500 text-[11px] mt-1">{{ $message }}</p> @enderror
+                        @error('petani_id') <p class="text-rose-700 text-[11px] mt-1">{{ $message }}</p> @enderror
                     </div>
 
                     <div class="p-3 bg-white rounded-xl border border-slate-200 border-l-4 border-l-rose-500 flex flex-col justify-center">
-                        <span class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Sisa Utang Petani:</span>
+                        <span class="text-[10px] uppercase font-bold text-slate-600 tracking-wider">Sisa Utang Petani:</span>
                         <span id="displaySisaKewajiban" class="text-lg font-black text-rose-600">Rp 0</span>
                         <span id="displayWaPetani" class="text-[11px] text-slate-500 truncate">Pilih petani terlebih dahulu</span>
                     </div>
@@ -77,28 +78,28 @@
                         </div>
                     </label>
                 </div>
-                @error('jenis_modal') <p class="text-rose-500 text-[11px] mt-1">{{ $message }}</p> @enderror
+                @error('jenis_modal') <p class="text-rose-700 text-[11px] mt-1">{{ $message }}</p> @enderror
             </div>
 
             <div>
                 <label class="block text-xs font-semibold text-slate-700 mb-1">Kategori Kebutuhan Budidaya *</label>
                 <input type="text" name="kategori_kebutuhan" id="kategoriInput" value="{{ old('kategori_kebutuhan', 'Pupuk & Nutrisi') }}" required
-                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-[#15803d] focus:border-transparent">
-                @error('kategori_kebutuhan') <p class="text-rose-500 text-[11px] mt-1">{{ $message }}</p> @enderror
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-base sm:text-sm focus:ring-2 focus:ring-[#15803d] focus:border-transparent">
+                @error('kategori_kebutuhan') <p class="text-rose-700 text-[11px] mt-1">{{ $message }}</p> @enderror
                 <div class="flex flex-wrap gap-1.5 mt-2">
-                    <button type="button" onclick="setKategori('Pupuk & Nutrisi')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-[#14532d]/10 text-[11px] text-slate-600 font-medium">Pupuk & Nutrisi</button>
-                    <button type="button" onclick="setKategori('Obat & Pestisida')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-[#14532d]/10 text-[11px] text-slate-600 font-medium">Obat & Pestisida</button>
-                    <button type="button" onclick="setKategori('Bibit / Benih')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-[#14532d]/10 text-[11px] text-slate-600 font-medium">Bibit / Benih</button>
-                    <button type="button" onclick="setKategori('Pengolahan Lahan')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-[#14532d]/10 text-[11px] text-slate-600 font-medium">Pengolahan Lahan</button>
-                    <button type="button" onclick="setKategori('Upah Tenaga Kerja')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-[#14532d]/10 text-[11px] text-slate-600 font-medium">Upah Tenaga Kerja</button>
+                    <button type="button" onclick="setKategori('Pupuk & Nutrisi')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-[#14532d]/10 text-[11px] text-slate-600 font-medium min-h-11 inline-flex items-center justify-center">Pupuk & Nutrisi</button>
+                    <button type="button" onclick="setKategori('Obat & Pestisida')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-[#14532d]/10 text-[11px] text-slate-600 font-medium min-h-11 inline-flex items-center justify-center">Obat & Pestisida</button>
+                    <button type="button" onclick="setKategori('Bibit / Benih')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-[#14532d]/10 text-[11px] text-slate-600 font-medium min-h-11 inline-flex items-center justify-center">Bibit / Benih</button>
+                    <button type="button" onclick="setKategori('Pengolahan Lahan')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-[#14532d]/10 text-[11px] text-slate-600 font-medium min-h-11 inline-flex items-center justify-center">Pengolahan Lahan</button>
+                    <button type="button" onclick="setKategori('Upah Tenaga Kerja')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-[#14532d]/10 text-[11px] text-slate-600 font-medium min-h-11 inline-flex items-center justify-center">Upah Tenaga Kerja</button>
                 </div>
             </div>
 
             <div>
                 <label class="block text-xs font-semibold text-slate-700 mb-1">Rincian Barang / Keperluan</label>
                 <input type="text" name="rincian_barang" value="{{ old('rincian_barang') }}" placeholder="Contoh: Pupuk NPK Mutiara 50kg (1 sak)"
-                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-[#15803d] focus:border-transparent">
-                @error('rincian_barang') <p class="text-rose-500 text-[11px] mt-1">{{ $message }}</p> @enderror
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-base sm:text-sm focus:ring-2 focus:ring-[#15803d] focus:border-transparent">
+                @error('rincian_barang') <p class="text-rose-700 text-[11px] mt-1">{{ $message }}</p> @enderror
             </div>
 
             <div>
@@ -110,20 +111,20 @@
                     <input type="text" name="nominal_display" id="nominalDisplay" value="{{ old('nominal_display') }}" required placeholder="0" oninput="formatRupiah(this)" class="w-full pl-11 pr-4 py-2.5 rounded-xl border border-slate-200 text-base font-extrabold text-slate-900 focus:ring-2 focus:ring-[#15803d] focus:border-transparent" />
                     <input type="hidden" name="nominal" id="nominal" value="{{ old('nominal') }}" />
                 </div>
-                @error('nominal') <p class="text-rose-500 text-[11px] mt-1">{{ $message }}</p> @enderror
-                <span class="text-[11px] text-slate-400 mt-1 block">Nominal ini akan otomatis menambah total kewajiban petani kepada pengepul.</span>
+                @error('nominal') <p class="text-rose-700 text-[11px] mt-1">{{ $message }}</p> @enderror
+                <span class="text-[11px] text-slate-600 mt-1 block">Nominal ini akan otomatis menambah total kewajiban petani kepada pengepul.</span>
             </div>
 
             <div>
                 <label class="block text-xs font-semibold text-slate-700 mb-1">Catatan Tambahan</label>
                 <textarea name="catatan" rows="2" placeholder="Catatan kesepakatan"
-                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-[#15803d] focus:border-transparent">{{ old('catatan') }}</textarea>
-                @error('catatan') <p class="text-rose-500 text-[11px] mt-1">{{ $message }}</p> @enderror
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-base sm:text-sm focus:ring-2 focus:ring-[#15803d] focus:border-transparent">{{ old('catatan') }}</textarea>
+                @error('catatan') <p class="text-rose-700 text-[11px] mt-1">{{ $message }}</p> @enderror
             </div>
 
             <!-- WhatsApp Notify Checkbox -->
             <div class="p-4 rounded-2xl bg-white border border-slate-200 border-l-4 border-l-[#eab308] flex items-start space-x-3">
-                <input type="checkbox" name="kirim_wa" value="1" id="kirimWa" checked class="mt-1 rounded border-slate-300 text-[#14532d] focus:ring-[#15803d]">
+                <input type="checkbox" name="kirim_wa" value="1" id="kirimWa" checked class="mt-1 rounded border-slate-400 text-[#14532d] focus:ring-[#15803d]">
                 <label for="kirimWa" class="text-xs text-slate-700 cursor-pointer">
                     <strong class="block font-bold text-slate-900">Kirim Bukti via WhatsApp</strong>
                     <span class="text-slate-500">Mode simulasi &mdash; pesan hanya tercatat di log, belum terkirim ke petani. WhatsApp live dipasang di tahap akhir.</span>
@@ -131,10 +132,7 @@
             </div>
 
             <div class="flex items-center justify-end space-x-3 pt-4 border-t border-slate-100">
-                <a href="{{ $selectedPetaniId ? route('pengepul.petani.show', $selectedPetaniId) : route('pengepul.modal.index') }}" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
-                    Batal
-                </a>
-                <button type="submit" class="px-6 py-2.5 rounded-xl bg-[#eab308] hover:bg-[#facc15] text-[#1a2e22] text-xs font-extrabold shadow-md transition">
+                <button type="submit" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-[#eab308] hover:bg-[#facc15] text-[#1a2e22] text-xs font-extrabold shadow-md transition min-h-11 inline-flex items-center justify-center">
                     Simpan Modal Tani
                 </button>
             </div>

@@ -4,6 +4,12 @@
 @section('page_title', 'Catat Pembelian Hasil Panen')
 @section('page_subtitle', 'Timbang hasil panen petani, hitung potongan kewajiban, dan kirim rincian nota via WhatsApp')
 
+@section('back_button')
+    <a href="{{ $selectedPetaniId ? route('pengepul.petani.show', $selectedPetaniId) : route('pengepul.transaksi.index') }}" aria-label="Kembali" title="Kembali" class="shrink-0 -ml-2 w-11 h-11 inline-flex items-center justify-center rounded-xl text-slate-800 hover:bg-slate-50 transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+    </a>
+@endsection
+
 @section('content')
 <style>
     /* HP (<768px): tabel komoditas berubah jadi kartu bertumpuk, satu baris = satu kartu.
@@ -61,11 +67,6 @@
     }
 </style>
 <div class="max-w-4xl mx-auto">
-    <div class="mb-4">
-        <a href="{{ $selectedPetaniId ? route('pengepul.petani.show', $selectedPetaniId) : route('pengepul.transaksi.index') }}" aria-label="Kembali" title="Kembali" class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 transition">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
-        </a>
-    </div>
     <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-6 sm:p-8">
         <form action="{{ route('pengepul.transaksi.store') }}" method="POST" id="transaksiForm" class="space-y-6">
             @csrf
@@ -75,15 +76,15 @@
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 mb-1">Nomor Transaksi *</label>
                     <input type="text" name="nomor_transaksi" value="{{ old('nomor_transaksi', $nomorOtomatis) }}" required
-                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-[#15803d] focus:border-transparent bg-slate-50 font-mono font-bold">
-                    @error('nomor_transaksi') <p class="text-rose-500 text-[11px] mt-1">{{ $message }}</p> @enderror
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-base sm:text-sm focus:ring-2 focus:ring-[#15803d] focus:border-transparent bg-slate-50 font-mono font-bold">
+                    @error('nomor_transaksi') <p class="text-rose-700 text-[11px] mt-1">{{ $message }}</p> @enderror
                 </div>
 
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 mb-1">Tanggal Transaksi Panen *</label>
                     <input type="date" name="tanggal_transaksi" value="{{ old('tanggal_transaksi', date('Y-m-d')) }}" required
-                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-[#15803d] focus:border-transparent">
-                    @error('tanggal_transaksi') <p class="text-rose-500 text-[11px] mt-1">{{ $message }}</p> @enderror
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-base sm:text-sm focus:ring-2 focus:ring-[#15803d] focus:border-transparent">
+                    @error('tanggal_transaksi') <p class="text-rose-700 text-[11px] mt-1">{{ $message }}</p> @enderror
                 </div>
             </div>
 
@@ -94,7 +95,7 @@
                     <div class="md:col-span-2">
                         <label class="block text-xs font-semibold text-slate-700 mb-1">Pilih Petani *</label>
                         <select name="petani_id" id="petaniSelect" required onchange="updatePetaniInfo()"
-                            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-[#15803d] focus:border-transparent bg-white">
+                            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-base sm:text-sm focus:ring-2 focus:ring-[#15803d] focus:border-transparent bg-white">
                             <option value="">Pilih Petani Binaan</option>
                             @foreach($petanis as $p)
                                 <option value="{{ $p->id }}"
@@ -105,11 +106,11 @@
                                 </option>
                             @endforeach
                         </select>
-                        @error('petani_id') <p class="text-rose-500 text-[11px] mt-1">{{ $message }}</p> @enderror
+                        @error('petani_id') <p class="text-rose-700 text-[11px] mt-1">{{ $message }}</p> @enderror
                     </div>
 
                     <div class="p-3 bg-white rounded-xl border border-slate-200 border-l-4 border-l-rose-500 flex flex-col justify-center">
-                        <span class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Sisa Utang Petani:</span>
+                        <span class="text-[10px] uppercase font-bold text-slate-600 tracking-wider">Sisa Utang Petani:</span>
                         <span id="displaySisaKewajiban" class="text-lg font-black text-rose-600">Rp 0</span>
                         <span id="displayWaPetani" class="text-[11px] text-slate-500 truncate">Pilih petani terlebih dahulu</span>
                     </div>
@@ -122,11 +123,11 @@
                     <h4 class="font-bold text-sm text-slate-900"><span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[#14532d] text-white text-[11px] font-bold mr-1.5">2</span> Rincian Komoditas Sayuran</h4>
                     <p class="text-xs text-slate-500 mt-1">Pilih sayuran, masukkan timbangan kg dan harga beli saat transaksi.</p>
                 </div>
-                @error('items') <p class="text-rose-500 text-[11px] mt-1">{{ $message }}</p> @enderror
+                @error('items') <p class="text-rose-700 text-[11px] mt-1">{{ $message }}</p> @enderror
                 {{-- Tombol menempel (sticky) selama masih di bagian komoditas: tetap terlihat
                      saat scroll lewat banyak baris, dan ikut hilang begitu masuk bagian Hitungan. --}}
-                <div class="sticky top-0 md:top-20 z-20 bg-white py-2 sm:flex sm:justify-end border-b border-slate-100">
-                    <button type="button" onclick="addRow()" class="w-full sm:w-auto justify-center shrink-0 whitespace-nowrap inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-[#14532d]/10 hover:bg-[#14532d]/20 text-[#14532d] font-bold text-xs transition">
+                <div class="sticky top-[84px] md:top-20 z-20 bg-white py-2 sm:flex sm:justify-end border-b border-slate-100">
+                    <button type="button" onclick="addRow()" class="w-full sm:w-auto justify-center shrink-0 whitespace-nowrap inline-flex items-center space-x-1.5 px-3 py-1.5 min-h-11 rounded-xl bg-[#14532d]/10 hover:bg-[#14532d]/20 text-[#14532d] font-bold text-xs transition">
                         <span>+ Tambah Baris Sayur</span>
                     </button>
                     <p id="rowHint" class="hidden text-[11px] text-rose-600 mt-1">Isi dulu komoditas di baris terakhir sebelum menambah baris baru.</p>
@@ -165,7 +166,7 @@
                             <label for="potonganInput" class="text-xs font-bold text-white flex flex-wrap items-center gap-1">
                                 Potongan Kewajiban / Cicilan Modal:
                                 <span class="ml-2 text-[10px] px-2 py-0.5 rounded bg-white/15 text-white">Disepakati</span>
-                                <button type="button" onclick="resetPotonganAuto()" class="ml-2 text-[10px] px-2 py-0.5 rounded bg-[#eab308] text-[#1a2e22] font-bold">Potong penuh</button>
+                                <button type="button" onclick="resetPotonganAuto()" class="ml-2 text-[11px] px-3 min-h-11 inline-flex items-center rounded-lg bg-[#eab308] text-[#1a2e22] font-bold">Potong penuh</button>
                             </label>
                             <span class="text-[11px] text-white/70 block">Otomatis = total panen, dibatasi sisa kewajiban. Bisa diubah manual.</span>
                         </div>
@@ -174,9 +175,9 @@
                                 <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-[#b45309] font-bold text-xs">Rp</span>
                                 <input type="text" inputmode="numeric" name="potongan_kewajiban" id="potonganInput" value="{{ old('potongan_kewajiban', 0) }}"
                                     oninput="onPotonganInput()"
-                                    class="w-full pl-9 pr-3 py-2 rounded-xl bg-white border border-white text-slate-900 font-black text-right text-sm focus:ring-2 focus:ring-[#eab308] focus:outline-none">
+                                    class="w-full pl-9 pr-3 py-2 rounded-xl bg-white border border-white text-slate-900 font-black text-right text-base sm:text-sm focus:ring-2 focus:ring-[#eab308] focus:outline-none">
                             </div>
-                            @error('potongan_kewajiban') <p class="text-rose-500 text-[11px] mt-1">{{ $message }}</p> @enderror
+                            @error('potongan_kewajiban') <p class="text-rose-300 text-[11px] mt-1">{{ $message }}</p> @enderror
                         </div>
                     </div>
 
@@ -199,12 +200,12 @@
             <div>
                 <label class="block text-xs font-semibold text-slate-700 mb-1">Catatan Tambahan Transaksi</label>
                 <textarea name="catatan" rows="2" placeholder="Contoh: Kondisi cabe petikan pagi, kualitas grade A mulus"
-                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-[#15803d] focus:border-transparent">{{ old('catatan') }}</textarea>
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-base sm:text-sm focus:ring-2 focus:ring-[#15803d] focus:border-transparent">{{ old('catatan') }}</textarea>
             </div>
 
             <!-- WhatsApp Notification Option -->
             <div class="p-4 rounded-2xl bg-white border border-slate-200 border-l-4 border-l-[#eab308] flex items-start space-x-3">
-                <input type="checkbox" name="kirim_wa" value="1" id="kirimWa" checked class="mt-1 rounded border-slate-300 text-[#14532d] focus:ring-[#15803d]">
+                <input type="checkbox" name="kirim_wa" value="1" id="kirimWa" checked class="mt-1 rounded border-slate-400 text-[#14532d] focus:ring-[#15803d]">
                 <label for="kirimWa" class="text-xs text-slate-700 cursor-pointer">
                     <strong class="block font-bold text-slate-900">Kirim Nota via WhatsApp</strong>
                     <span class="text-slate-500">Mode simulasi &mdash; pesan hanya tercatat di log, belum terkirim ke petani. WhatsApp live dipasang di tahap akhir.</span>
@@ -213,10 +214,7 @@
 
             <!-- Submit Button -->
             <div class="flex items-center justify-end space-x-3 pt-4 border-t border-slate-100">
-                <a href="{{ $selectedPetaniId ? route('pengepul.petani.show', $selectedPetaniId) : route('pengepul.transaksi.index') }}" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
-                    Batal
-                </a>
-                <button type="submit" class="px-6 py-2.5 rounded-xl bg-[#eab308] hover:bg-[#facc15] text-[#1a2e22] text-xs font-extrabold shadow-md transition">
+                <button type="submit" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-[#eab308] hover:bg-[#facc15] text-[#1a2e22] text-xs font-extrabold shadow-md transition min-h-11 inline-flex items-center justify-center">
                     Simpan Transaksi &amp; Terbitkan Nota Panen
                 </button>
             </div>
@@ -301,22 +299,22 @@
 
         tr.innerHTML = `
             <td class="p-2.5" data-label="Komoditas Sayuran">
-                <select name="items[${rowIndex}][komoditas_id]" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs focus:ring-1 focus:ring-[#15803d]" required onchange="onKomoditasChange(${rowIndex})">
+                <select name="items[${rowIndex}][komoditas_id]" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 text-base sm:text-xs focus:ring-1 focus:ring-[#15803d]" required onchange="onKomoditasChange(${rowIndex})">
                     ${optionsHtml}
                 </select>
             </td>
             <td class="p-2.5" data-label="Berat / Timbangan">
                 <div class="relative">
                     <input type="text" inputmode="decimal" name="items[${rowIndex}][jumlah_panen]" id="qty-${rowIndex}" required placeholder="0" oninput="calculateRow(${rowIndex})"
-                        class="w-full pr-7 pl-2 py-1.5 rounded-lg border border-slate-200 text-xs font-bold text-slate-800">
-                    <span id="satuan-${rowIndex}" class="absolute right-2 top-2 text-[10px] text-slate-400">kg</span>
+                        class="w-full pr-7 pl-2 py-1.5 rounded-lg border border-slate-200 text-base sm:text-xs font-bold text-slate-800">
+                    <span id="satuan-${rowIndex}" class="absolute right-2 top-2 text-[10px] text-slate-600">kg</span>
                 </div>
             </td>
             <td class="p-2.5" data-label="Harga Beli / Satuan">
                 <div class="relative">
-                    <span class="absolute left-2 top-2 text-[10px] text-slate-400 font-bold">Rp</span>
+                    <span class="absolute left-2 top-2 text-[10px] text-slate-600 font-bold">Rp</span>
                     <input type="text" inputmode="numeric" name="items[${rowIndex}][harga_beli]" id="harga-${rowIndex}" required placeholder="0" oninput="calculateRow(${rowIndex})"
-                        class="w-full pl-7 pr-2 py-1.5 rounded-lg border border-slate-200 text-xs font-bold text-[#14532d]">
+                        class="w-full pl-7 pr-2 py-1.5 rounded-lg border border-slate-200 text-base sm:text-xs font-bold text-[#14532d]">
                 </div>
             </td>
             <td class="p-2.5 text-right font-black text-slate-800 text-xs" data-label="Subtotal">
@@ -324,7 +322,7 @@
                 <input type="hidden" id="raw-subtotal-${rowIndex}" value="0">
             </td>
             <td class="p-2.5 text-center" data-label="">
-                <button type="button" onclick="removeRow(${rowIndex})" class="text-rose-500 hover:text-rose-700 text-xs p-1">Hapus</button>
+                <button type="button" onclick="removeRow(${rowIndex})" class="text-rose-700 hover:text-rose-900 text-xs font-bold min-h-11 px-3 inline-flex items-center">Hapus</button>
             </td>
         `;
 

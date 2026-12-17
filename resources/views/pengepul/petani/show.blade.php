@@ -4,7 +4,6 @@
 @section('page_title', 'Buku Kendali & Ledger Petani')
 @section('page_subtitle', $petani->nama_petani . ' - Desa Bajuin, Tanah Laut')
 
-@section('content')
 @php
     // Kembali ke halaman sebelumnya (daftar petani / dashboard, dst).
     // Kalau tidak ada halaman sebelumnya yang aman, jatuh ke daftar petani.
@@ -14,13 +13,15 @@
         $backUrl = $previousUrl;
     }
 @endphp
-<div class="space-y-4">
 
-    <div>
-        <a href="{{ $backUrl }}" aria-label="Kembali" title="Kembali" class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 transition">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
-        </a>
-    </div>
+@section('back_button')
+    <a href="{{ $backUrl }}" aria-label="Kembali" title="Kembali" class="shrink-0 -ml-2 w-11 h-11 inline-flex items-center justify-center rounded-xl text-slate-800 hover:bg-slate-50 transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+    </a>
+@endsection
+
+@section('content')
+<div class="space-y-4">
 
     <!-- Top Petani Profile Card -->
     <div class="bg-white rounded-3xl border border-slate-200/80 shadow-xs p-4 sm:p-6 flex flex-col md:flex-row md:items-start justify-between gap-4 md:gap-6">
@@ -40,35 +41,35 @@
             </div>
             <div class="mt-3 pt-2 border-t border-slate-100 divide-y divide-slate-100">
                 <div class="flex gap-3 py-1">
-                    <span class="w-32 shrink-0 pt-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">No. WhatsApp</span>
+                    <span class="w-32 shrink-0 pt-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-600">No. WhatsApp</span>
                     <span class="flex-1 min-w-0 text-xs font-bold text-[#14532d] break-words">{{ $petani->no_wa }}</span>
                 </div>
                 <div class="flex gap-3 py-1">
-                    <span class="w-32 shrink-0 pt-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">Lahan</span>
+                    <span class="w-32 shrink-0 pt-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-600">Lahan</span>
                     <span class="flex-1 min-w-0 text-xs font-bold text-slate-800 break-words">{{ $petani->luas_lahan ?? '-' }}</span>
                 </div>
                 <div class="flex gap-3 py-1">
-                    <span class="w-32 shrink-0 pt-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">Fokus Komoditas</span>
+                    <span class="w-32 shrink-0 pt-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-600">Fokus Komoditas</span>
                     <span class="flex-1 min-w-0 text-xs font-bold text-slate-800 break-words">{{ $petani->komoditas_utama ?? '-' }}</span>
                 </div>
                 <div class="flex gap-3 py-1">
-                    <span class="w-32 shrink-0 pt-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">Alamat</span>
+                    <span class="w-32 shrink-0 pt-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-600">Alamat</span>
                     <span class="flex-1 min-w-0 text-xs font-bold text-slate-800 break-words">{{ $petani->alamat ?? 'Desa Bajuin' }}</span>
                 </div>
             </div>
         </div>
 
         <div class="grid grid-cols-2 gap-2 md:w-80 shrink-0">
-            <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $petani->no_wa) }}" target="_blank" class="px-3.5 py-2 rounded-xl bg-[#14532d]/10 hover:bg-[#14532d]/20 text-[#14532d] font-bold text-xs flex items-center justify-center space-x-1.5 transition">
+            <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $petani->no_wa) }}" target="_blank" class="px-3.5 py-2 rounded-xl bg-[#14532d]/10 hover:bg-[#14532d]/20 text-[#14532d] font-bold text-xs flex items-center justify-center space-x-1.5 transition min-h-11">
                 <span>Chat WhatsApp</span>
             </a>
-            <a href="{{ route('pengepul.transaksi.create', ['petani_id' => $petani->id]) }}" class="px-3.5 py-2 rounded-xl bg-[#eab308] hover:bg-[#facc15] text-[#1a2e22] font-bold text-xs shadow-sm transition flex items-center justify-center text-center">
+            <a href="{{ route('pengepul.transaksi.create', ['petani_id' => $petani->id]) }}" class="px-3.5 py-2 rounded-xl bg-[#eab308] hover:bg-[#facc15] text-[#1a2e22] font-bold text-xs shadow-sm transition flex items-center justify-center text-center min-h-11">
                 + Catat Panen
             </a>
-            <a href="{{ route('pengepul.modal.create', ['petani_id' => $petani->id]) }}" class="px-3.5 py-2 rounded-xl bg-[#14532d] hover:bg-[#166534] text-white font-bold text-xs shadow-sm transition flex items-center justify-center text-center">
+            <a href="{{ route('pengepul.modal.create', ['petani_id' => $petani->id]) }}" class="px-3.5 py-2 rounded-xl bg-[#14532d] hover:bg-[#166534] text-white font-bold text-xs shadow-sm transition flex items-center justify-center text-center min-h-11">
                 + Beri Modal
             </a>
-            <a href="{{ route('pengepul.pembayaran.create', ['petani_id' => $petani->id]) }}" class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-800 font-bold text-xs shadow-sm transition flex items-center justify-center text-center">
+            <a href="{{ route('pengepul.pembayaran.create', ['petani_id' => $petani->id]) }}" class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-800 font-bold text-xs shadow-sm transition flex items-center justify-center text-center min-h-11">
                 + Bayar Tunai
             </a>
         </div>
@@ -81,7 +82,7 @@
             <div class="text-base sm:text-xl font-extrabold text-slate-900 mt-1 whitespace-nowrap">
                 Rp {{ number_format($petani->total_modal, 0, ',', '.') }}
             </div>
-            <span class="text-[11px] text-slate-400 mt-0.5 block">{{ $petani->modals->count() }} kali pemberian modal</span>
+            <span class="text-[11px] text-slate-600 mt-0.5 block">{{ $petani->modals->count() }} kali pemberian modal</span>
         </div>
 
         <div class="bg-white p-3 sm:p-4 rounded-2xl border border-slate-200/80 shadow-xs">
@@ -89,7 +90,7 @@
             <div class="text-base sm:text-xl font-extrabold text-[#14532d] mt-1 whitespace-nowrap">
                 Rp {{ number_format($petani->transaksiPanens->sum('potongan_kewajiban'), 0, ',', '.') }}
             </div>
-            <span class="text-[11px] text-slate-400 mt-0.5 block">Dari {{ $petani->transaksiPanens->count() }} transaksi panen</span>
+            <span class="text-[11px] text-slate-600 mt-0.5 block">Dari {{ $petani->transaksiPanens->count() }} transaksi panen</span>
         </div>
 
         <div class="bg-white p-3 sm:p-4 rounded-2xl border border-slate-200/80 shadow-xs">
@@ -97,7 +98,7 @@
             <div class="text-base sm:text-xl font-extrabold text-[#14532d] mt-1 whitespace-nowrap">
                 Rp {{ number_format($petani->pembayaranKewajibans->sum('jumlah_bayar'), 0, ',', '.') }}
             </div>
-            <span class="text-[11px] text-slate-400 mt-0.5 block">{{ $petani->pembayaranKewajibans->count() }} kali bayar langsung</span>
+            <span class="text-[11px] text-slate-600 mt-0.5 block">{{ $petani->pembayaranKewajibans->count() }} kali bayar langsung</span>
         </div>
 
         <div class="bg-white p-3 sm:p-4 rounded-2xl border border-rose-200 shadow-xs">
@@ -105,7 +106,7 @@
             <div class="text-base sm:text-2xl font-extrabold text-rose-600 mt-1 whitespace-nowrap">
                 Rp {{ number_format($petani->sisa_kewajiban, 0, ',', '.') }}
             </div>
-            <span class="text-[11px] text-rose-500 mt-0.5 block font-medium">
+            <span class="text-[11px] text-rose-700 mt-0.5 block font-medium">
                 {{ $petani->sisa_kewajiban == 0 ? 'Kewajiban telah LUNAS' : 'Wajib diselesaikan dari panen / kas' }}
             </span>
         </div>
@@ -146,7 +147,7 @@
         <div x-show="tab === 'panen'" class="p-4 sm:p-6">
             <div>
                 <table class="riwayat-table w-full text-left text-sm">
-                    <thead class="text-[11px] font-bold uppercase tracking-wider text-slate-400 border-b border-slate-100">
+                    <thead class="text-[11px] font-bold uppercase tracking-wider text-slate-600 border-b border-slate-100">
                         <tr>
                             <th class="py-2.5">No. Transaksi & Tanggal</th>
                             <th class="py-2.5">Rincian Komoditas & Timbangan</th>
@@ -164,7 +165,7 @@
                                     <a href="{{ route('pengepul.transaksi.show', $trx) }}" class="text-[#14532d] hover:underline">
                                         {{ $trx->nomor_transaksi }}
                                     </a>
-                                    <span class="block text-xs text-slate-400 font-normal">
+                                    <span class="block text-xs text-slate-500 font-normal">
                                         {{ \Carbon\Carbon::parse($trx->tanggal_transaksi)->translatedFormat('d M Y') }}
                                     </span>
                                 </td>
@@ -199,7 +200,7 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="7" class="py-8 text-center text-slate-400 text-xs kosong">
+                                <td colspan="7" class="py-8 text-center text-slate-500 text-xs kosong">
                                     Belum ada transaksi hasil panen untuk petani ini.
                                 </td>
                             </tr>
@@ -213,7 +214,7 @@
         <div x-show="tab === 'modal'" class="p-4 sm:p-6" style="display:none;">
             <div>
                 <table class="riwayat-table w-full text-left text-sm">
-                    <thead class="text-[11px] font-bold uppercase tracking-wider text-slate-400 border-b border-slate-100">
+                    <thead class="text-[11px] font-bold uppercase tracking-wider text-slate-600 border-b border-slate-100">
                         <tr>
                             <th class="py-2.5">Kode & Tanggal</th>
                             <th class="py-2.5">Jenis Modal</th>
@@ -228,7 +229,7 @@
                             <tr class="hover:bg-slate-50/70 transition">
                                 <td class="py-3 font-semibold text-slate-900 kode" data-label="Kode Modal">
                                     {{ $m->kode_modal }}
-                                    <span class="block text-xs text-slate-400 font-normal">
+                                    <span class="block text-xs text-slate-500 font-normal">
                                         {{ \Carbon\Carbon::parse($m->tanggal_pemberian)->translatedFormat('d M Y') }}
                                     </span>
                                 </td>
@@ -246,13 +247,13 @@
                                 <td class="py-3 text-right font-extrabold text-slate-900" data-label="Nominal Modal">
                                     Rp {{ number_format($m->nominal, 0, ',', '.') }}
                                 </td>
-                                <td class="py-3 text-xs text-slate-400" data-label="Catatan">
+                                <td class="py-3 text-xs text-slate-500" data-label="Catatan">
                                     {{ $m->catatan ?? '-' }}
                                 </td>
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="6" class="py-8 text-center text-slate-400 text-xs kosong">
+                                <td colspan="6" class="py-8 text-center text-slate-500 text-xs kosong">
                                     Belum ada data pemberian modal.
                                 </td>
                             </tr>
@@ -266,7 +267,7 @@
         <div x-show="tab === 'tunai'" class="p-4 sm:p-6" style="display:none;">
             <div>
                 <table class="riwayat-table w-full text-left text-sm">
-                    <thead class="text-[11px] font-bold uppercase tracking-wider text-slate-400 border-b border-slate-100">
+                    <thead class="text-[11px] font-bold uppercase tracking-wider text-slate-600 border-b border-slate-100">
                         <tr>
                             <th class="py-2.5">No. Kwitansi & Tanggal</th>
                             <th class="py-2.5">Metode Bayar</th>
@@ -280,7 +281,7 @@
                             <tr class="hover:bg-slate-50/70 transition">
                                 <td class="py-3 font-semibold text-slate-900 kode" data-label="No. Kwitansi">
                                     {{ $b->kode_pembayaran }}
-                                    <span class="block text-xs text-slate-400 font-normal">
+                                    <span class="block text-xs text-slate-500 font-normal">
                                         {{ \Carbon\Carbon::parse($b->tanggal_bayar)->translatedFormat('d M Y') }}
                                     </span>
                                 </td>
@@ -293,13 +294,13 @@
                                 <td class="py-3 text-right font-medium text-slate-600" data-label="Sisa Kewajiban Akhir">
                                     Rp {{ number_format($b->sisa_kewajiban_sesudah, 0, ',', '.') }}
                                 </td>
-                                <td class="py-3 text-xs text-slate-400" data-label="Catatan">
+                                <td class="py-3 text-xs text-slate-500" data-label="Catatan">
                                     {{ $b->catatan ?? '-' }}
                                 </td>
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="5" class="py-8 text-center text-slate-400 text-xs kosong">
+                                <td colspan="5" class="py-8 text-center text-slate-500 text-xs kosong">
                                     Belum ada catatan pembayaran tunai langsung di luar panen.
                                 </td>
                             </tr>
@@ -308,12 +309,6 @@
                 </table>
             </div>
         </div>
-    </div>
-
-    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-        <a href="{{ $backUrl }}" class="w-full sm:w-auto px-4 py-2.5 sm:py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 text-xs font-bold transition flex items-center justify-center">
-            &larr; Kembali
-        </a>
     </div>
 
 </div>

@@ -15,7 +15,7 @@
                 Harga pasar default digunakan sebagai referensi awal saat penimbangan panen dan dapat disesuaikan pada setiap transaksi.
             </p>
         </div>
-        <a href="{{ route('pengepul.komoditas.create') }}" class="inline-flex items-center space-x-2 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs shadow-md transition shrink-0">
+        <a href="{{ route('pengepul.komoditas.create') }}" class="inline-flex items-center space-x-2 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs shadow-md transition shrink-0 min-h-11">
             <span>+ Tambah Komoditas</span>
         </a>
     </div>
@@ -29,16 +29,16 @@
                         <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
                             {{ $k->kategori }}
                         </span>
-                        <span class="text-xs font-mono text-slate-400">/{{ $k->satuan }}</span>
+                        <span class="text-xs font-mono text-slate-500">/{{ $k->satuan }}</span>
                     </div>
 
                     <h4 class="font-bold text-slate-900 text-base mb-1">{{ $k->nama_komoditas }}</h4>
-                    <p class="text-xs text-slate-400 mb-4">{{ $k->deskripsi ?? 'Komoditas sayuran mitra' }}</p>
+                    <p class="text-xs text-slate-500 mb-4">{{ $k->deskripsi ?? 'Komoditas sayuran mitra' }}</p>
                 </div>
 
                 <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
                     <div>
-                        <span class="text-[10px] text-slate-400 block font-medium">Harga Referensi:</span>
+                        <span class="text-[10px] text-slate-600 block font-medium">Harga Referensi:</span>
                         <span class="text-sm font-extrabold text-emerald-700">
                             Rp {{ number_format($k->harga_pasar_default, 0, ',', '.') }}
                         </span>

@@ -11,15 +11,15 @@
     <div class="grid grid-cols-3 gap-3">
         <div class="bg-purple-50 border border-purple-200 rounded-xl p-3 text-center">
             <p class="text-lg font-extrabold text-purple-700">{{ $totalAdmin }}</p>
-            <p class="text-[11px] text-purple-500 font-medium">Admin</p>
+            <p class="text-[11px] text-purple-700 font-medium">Admin</p>
         </div>
         <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-center">
             <p class="text-lg font-extrabold text-amber-700">{{ $totalPengepul }}</p>
-            <p class="text-[11px] text-amber-500 font-medium">Pengepul</p>
+            <p class="text-[11px] text-amber-700 font-medium">Pengepul</p>
         </div>
         <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 text-center">
             <p class="text-lg font-extrabold text-emerald-700">{{ $totalPetani }}</p>
-            <p class="text-[11px] text-emerald-500 font-medium">Petani</p>
+            <p class="text-[11px] text-emerald-700 font-medium">Petani</p>
         </div>
     </div>
 
@@ -28,10 +28,10 @@
         <form method="GET" action="{{ route('admin.users.index') }}" class="flex flex-col sm:flex-row gap-3">
             <div class="flex-1">
                 <input type="text" name="search" value="{{ $search }}" placeholder="Cari nama, username, email, atau no. telepon..."
-                    class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-transparent">
+                    class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-transparent">
             </div>
             <div>
-                <select name="role" onchange="this.form.submit()" class="w-full sm:w-auto px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-transparent">
+                <select name="role" onchange="this.form.submit()" class="w-full sm:w-auto px-4 py-2.5 rounded-xl border border-slate-200 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-transparent">
                     <option value="">Semua Role</option>
                     <option value="admin" {{ $roleFilter === 'admin' ? 'selected' : '' }}>Admin</option>
                     <option value="pengepul" {{ $roleFilter === 'pengepul' ? 'selected' : '' }}>Pengepul</option>
@@ -39,9 +39,9 @@
                 </select>
             </div>
             <div class="flex gap-2">
-                <button type="submit" class="px-4 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 transition">Cari</button>
+                <button type="submit" class="px-4 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 transition min-h-11 inline-flex items-center justify-center">Cari</button>
                 @if($search || $roleFilter)
-                    <a href="{{ route('admin.users.index') }}" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-sm font-semibold hover:bg-slate-200 transition">Reset</a>
+                    <a href="{{ route('admin.users.index') }}" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-sm font-semibold hover:bg-slate-200 transition min-h-11 inline-flex items-center justify-center">Reset</a>
                 @endif
             </div>
         </form>
@@ -50,7 +50,7 @@
     <!-- Action Bar -->
     <div class="flex items-center justify-between">
         <p class="text-sm text-slate-500">Menampilkan {{ $users->count() }} dari {{ $users->total() }} akun</p>
-        <a href="{{ route('admin.users.create') }}" class="inline-flex items-center space-x-1.5 px-4 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-bold hover:bg-indigo-700 shadow-md transition">
+        <a href="{{ route('admin.users.create') }}" class="inline-flex items-center space-x-1.5 px-4 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-bold hover:bg-indigo-700 shadow-md transition min-h-11">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/></svg>
             <span>Tambah Akun Baru</span>
         </a>
@@ -91,7 +91,7 @@
                                                 </span>
                                             @endif
                                         </div>
-                                        <p class="text-[11px] text-slate-400">Bergabung {{ $user->created_at->diffForHumans() }}</p>
+                                        <p class="text-[11px] text-slate-600">Bergabung {{ $user->created_at->diffForHumans() }}</p>
                                     </div>
                                 </div>
                             </td>
@@ -128,7 +128,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="6" class="px-5 py-12 text-center text-slate-400">
+                            <td colspan="6" class="px-5 py-12 text-center text-slate-500">
                                 <div class="flex flex-col items-center">
                                     <svg class="w-12 h-12 text-slate-300 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
                                     <p class="text-sm font-medium">Tidak ada akun ditemukan.</p>

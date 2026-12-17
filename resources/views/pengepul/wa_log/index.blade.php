@@ -35,7 +35,7 @@
 
             <div class="flex items-center space-x-2 text-xs">
                 <div class="bg-white/5 p-2.5 sm:p-3 rounded-xl border border-white/10 text-center">
-                    <span class="text-slate-400 block text-[10px]">Total</span>
+                    <span class="text-emerald-100 block text-[10px]">Total</span>
                     <strong class="text-white text-sm">{{ $totalLogs }}</strong>
                 </div>
                 <div class="bg-white/5 p-2.5 sm:p-3 rounded-xl border border-white/10 text-center">
@@ -60,21 +60,21 @@
             <div>
                 <label class="block text-xs font-semibold text-slate-700 mb-1">Nomor WhatsApp Tujuan *</label>
                 <input type="text" name="target_phone" placeholder="Contoh: 08123456789" required
-                    class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-emerald-500">
+                    class="w-full px-3 py-2 rounded-xl border border-slate-200 text-base sm:text-xs focus:ring-2 focus:ring-emerald-500">
             </div>
 
             <div>
                 <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Penerima *</label>
                 <input type="text" name="recipient_name" placeholder="Contoh: Pak Penguji" required
-                    class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-emerald-500">
+                    class="w-full px-3 py-2 rounded-xl border border-slate-200 text-base sm:text-xs focus:ring-2 focus:ring-emerald-500">
             </div>
 
             <div>
                 <label class="block text-xs font-semibold text-slate-700 mb-1">Isi Pesan Uji Coba *</label>
                 <div class="flex space-x-2">
                     <input type="text" name="message" value="Halo, ini adalah pesan uji coba dari Sistem Informasi TaniKelola Bajuin." required
-                        class="flex-1 px-3 py-2 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-emerald-500">
-                    <button type="submit" class="px-4 py-2 rounded-xl bg-green-600 hover:bg-green-700 text-white font-bold text-xs shrink-0 transition">
+                        class="flex-1 px-3 py-2 rounded-xl border border-slate-200 text-base sm:text-xs focus:ring-2 focus:ring-emerald-500">
+                    <button type="submit" class="px-4 py-2 rounded-xl bg-green-700 hover:bg-green-800 text-white font-bold text-xs shrink-0 transition min-h-11 inline-flex items-center justify-center">
                         Kirim Tes
                     </button>
                 </div>
@@ -87,9 +87,9 @@
         <div class="p-5 border-b border-slate-100 flex items-center justify-between">
             <h4 class="font-bold text-sm text-slate-900">Riwayat Pengiriman Pesan WhatsApp</h4>
             <div class="flex items-center space-x-2">
-                <a href="{{ route('pengepul.wa_log.index') }}" class="px-2.5 py-1 rounded-lg text-xs {{ !$status ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-600' }}">Semua</a>
-                <a href="{{ route('pengepul.wa_log.index', ['status' => 'simulasi']) }}" class="px-2.5 py-1 rounded-lg text-xs {{ $status === 'simulasi' ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-600' }}">Simulasi</a>
-                <a href="{{ route('pengepul.wa_log.index', ['status' => 'sukses']) }}" class="px-2.5 py-1 rounded-lg text-xs {{ $status === 'sukses' ? 'bg-green-600 text-white' : 'bg-slate-100 text-slate-600' }}">Sukses</a>
+                <a href="{{ route('pengepul.wa_log.index') }}" class="px-2.5 py-1 rounded-lg text-xs {{ !$status ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-600' }} min-h-11 inline-flex items-center justify-center">Semua</a>
+                <a href="{{ route('pengepul.wa_log.index', ['status' => 'simulasi']) }}" class="px-2.5 py-1 rounded-lg text-xs {{ $status === 'simulasi' ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-600' }} min-h-11 inline-flex items-center justify-center">Simulasi</a>
+                <a href="{{ route('pengepul.wa_log.index', ['status' => 'sukses']) }}" class="px-2.5 py-1 rounded-lg text-xs {{ $status === 'sukses' ? 'bg-green-700 text-white' : 'bg-slate-100 text-slate-600' }} min-h-11 inline-flex items-center justify-center">Sukses</a>
             </div>
         </div>
 
@@ -107,7 +107,7 @@
                 <tbody class="divide-y divide-slate-100">
                     @forelse($logs as $log)
                         <tr class="hover:bg-slate-50/70 transition">
-                            <td class="py-3.5 px-6 font-mono text-xs text-slate-400">
+                            <td class="py-3.5 px-6 font-mono text-xs text-slate-500">
                                 {{ $log->created_at->format('d/m/Y H:i') }}
                             </td>
                             <td class="py-3.5 px-6">
@@ -136,7 +136,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="5" class="py-12 text-center text-slate-400 text-sm">
+                            <td colspan="5" class="py-12 text-center text-slate-500 text-sm">
                                 Belum ada log pesan WhatsApp tercatat.
                             </td>
                         </tr>

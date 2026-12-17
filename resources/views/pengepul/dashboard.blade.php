@@ -23,10 +23,10 @@
             </div>
             <div class="flex shrink-0 flex-col gap-2 sm:items-end">
                 <div class="flex flex-wrap gap-2">
-                    <a href="{{ route('pengepul.transaksi.create') }}" class="inline-flex items-center px-4 py-2.5 rounded-md bg-[#eab308] text-[#14532d] text-sm font-extrabold hover:bg-[#facc15] transition">Catat Panen</a>
-                    <a href="{{ route('pengepul.modal.create') }}" class="inline-flex items-center px-4 py-2.5 rounded-md border border-white/60 text-white text-sm font-bold hover:bg-white/10 transition">Beri Modal</a>
+                    <a href="{{ route('pengepul.transaksi.create') }}" class="inline-flex items-center px-4 py-2.5 rounded-md bg-[#eab308] text-[#14532d] text-sm font-extrabold hover:bg-[#facc15] transition min-h-11">Catat Panen</a>
+                    <a href="{{ route('pengepul.modal.create') }}" class="inline-flex items-center px-4 py-2.5 rounded-md border border-white/60 text-white text-sm font-bold hover:bg-white/10 transition min-h-11">Beri Modal</a>
                 </div>
-                <a href="{{ route('pengepul.pembayaran.create') }}" class="text-xs font-bold text-[#eab308] hover:underline">Bayar tunai &rarr;</a>
+                <a href="{{ route('pengepul.pembayaran.create') }}" class="inline-flex min-h-11 items-center text-xs font-bold text-[#eab308] hover:underline">Bayar tunai &rarr;</a>
             </div>
         </div>
     </section>
@@ -56,7 +56,7 @@
         <section class="lg:col-span-2">
             <div class="flex items-baseline justify-between border-b-2 border-[#14532d] pb-2">
                 <h3 class="text-base font-extrabold text-[#14532d]">Aktivitas Terkini</h3>
-                <a href="{{ route('pengepul.transaksi.index') }}" class="text-xs font-bold text-[#14532d] hover:underline">Lihat semua transaksi &rarr;</a>
+                <a href="{{ route('pengepul.transaksi.index') }}" class="inline-flex min-h-11 items-center text-xs font-bold text-[#14532d] hover:underline">Lihat semua transaksi &rarr;</a>
             </div>
             <p class="mt-2 text-xs text-slate-500">Panen, pemberian modal, dan bayar tunai terbaru.</p>
 
@@ -64,7 +64,7 @@
             <div class="mt-3 hidden md:block">
                 <table class="w-full text-left text-sm">
                     <thead>
-                        <tr class="text-[11px] font-bold uppercase tracking-wider text-slate-400 border-b border-slate-200">
+                        <tr class="text-[11px] font-bold uppercase tracking-wider text-slate-600 border-b border-slate-200">
                             <th class="py-2 pr-3">Tanggal</th>
                             <th class="py-2 pr-3">Petani</th>
                             <th class="py-2 pr-3">Keterangan</th>
@@ -81,13 +81,13 @@
                                 </td>
                                 <td class="py-3 pr-3 text-xs leading-relaxed text-slate-600">
                                     {{ $item['detail'] }}
-                                    <span class="block text-[11px] text-slate-400">{{ $item['sub'] }}</span>
+                                    <span class="block text-[11px] text-slate-600">{{ $item['sub'] }}</span>
                                 </td>
                                 <td class="py-3 text-right text-sm font-extrabold text-slate-900 whitespace-nowrap">Rp {{ number_format($item['nominal'], 0, ',', '.') }}</td>
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="4" class="py-8 text-center text-sm text-slate-400">Belum ada aktivitas.</td>
+                                <td colspan="4" class="py-8 text-center text-sm text-slate-500">Belum ada aktivitas.</td>
                             </tr>
                         @endforelse
                     </tbody>
@@ -103,10 +103,10 @@
                             <span class="text-xs font-extrabold text-slate-900 whitespace-nowrap">Rp {{ number_format($item['nominal'], 0, ',', '.') }}</span>
                         </div>
                         <p class="mt-0.5 text-xs text-slate-600">{{ $item['detail'] }}</p>
-                        <p class="mt-0.5 text-[11px] text-slate-400">{{ \Carbon\Carbon::parse($item['tanggal'])->translatedFormat('d M Y') }} &middot; {{ $item['label'] }} &middot; {{ $item['sub'] }}</p>
+                        <p class="mt-0.5 text-[11px] text-slate-600">{{ \Carbon\Carbon::parse($item['tanggal'])->translatedFormat('d M Y') }} &middot; {{ $item['label'] }} &middot; {{ $item['sub'] }}</p>
                     </a>
                 @empty
-                    <p class="py-8 text-center text-sm text-slate-400">Belum ada aktivitas.</p>
+                    <p class="py-8 text-center text-sm text-slate-500">Belum ada aktivitas.</p>
                 @endforelse
             </div>
         </section>
@@ -116,7 +116,7 @@
             <section>
                 <div class="flex items-baseline justify-between border-b-2 border-[#eab308] pb-2">
                     <h3 class="text-base font-extrabold text-[#14532d]">Sisa Utang Terbesar</h3>
-                    <a href="{{ route('pengepul.petani.index') }}" class="text-xs font-bold text-[#14532d] hover:underline">Semua petani &rarr;</a>
+                    <a href="{{ route('pengepul.petani.index') }}" class="inline-flex min-h-11 items-center text-xs font-bold text-[#14532d] hover:underline">Semua petani &rarr;</a>
                 </div>
                 <ol class="mt-1 divide-y divide-slate-200">
                     @forelse($petaniKewajiban as $index => $ptn)
@@ -129,7 +129,7 @@
                             <span class="shrink-0 text-sm font-extrabold text-[#14532d] whitespace-nowrap">Rp {{ number_format($ptn->sisa_kewajiban, 0, ',', '.') }}</span>
                         </li>
                     @empty
-                        <li class="py-8 text-center text-sm text-slate-400">Semua utang sudah lunas.</li>
+                        <li class="py-8 text-center text-sm text-slate-500">Semua utang sudah lunas.</li>
                     @endforelse
                 </ol>
             </section>
@@ -137,7 +137,7 @@
             <section class="rounded-lg border-2 border-[#14532d] p-4">
                 <h3 class="text-base font-extrabold text-[#14532d]">Pesan WhatsApp</h3>
                 <p class="mt-2 text-xs leading-relaxed text-slate-500">{{ $waSukses }} pesan tercatat, {{ $waPending }} menunggu. Pengiriman masih tahap simulasi sampai Fonnte diaktifkan di akhir.</p>
-                <a href="{{ route('pengepul.wa_log.index') }}" class="mt-3 inline-block text-xs font-bold text-[#14532d] hover:underline">Lihat riwayat WA &rarr;</a>
+                <a href="{{ route('pengepul.wa_log.index') }}" class="mt-1 inline-flex min-h-11 items-center text-xs font-bold text-[#14532d] hover:underline">Lihat riwayat WA &rarr;</a>
             </section>
         </aside>
 

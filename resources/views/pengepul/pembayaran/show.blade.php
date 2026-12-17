@@ -4,7 +4,6 @@
 @section('page_title', 'Bukti Kwitansi Pembayaran Tunai')
 @section('page_subtitle', 'Pelunasan / cicilan utang kewajiban ' . $pembayaran->kode_pembayaran)
 
-@section('content')
 @php
     // Kembali ke halaman sebelumnya (daftar modal / detail petani / dashboard, dst).
     // Kalau tidak ada halaman sebelumnya yang aman (misal dibuka langsung,
@@ -15,17 +14,20 @@
         $backUrl = $previousUrl;
     }
 @endphp
+
+@section('back_button')
+    <a href="{{ $backUrl }}" aria-label="Kembali" title="Kembali" class="shrink-0 -ml-2 w-11 h-11 inline-flex items-center justify-center rounded-xl text-slate-800 hover:bg-slate-50 transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+    </a>
+@endsection
+
+@section('content')
 <div class="max-w-xl mx-auto">
-    <div class="mb-4">
-        <a href="{{ $backUrl }}" aria-label="Kembali" title="Kembali" class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 transition">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
-        </a>
-    </div>
     <div class="bg-white rounded-3xl border border-slate-200/80 shadow-xs p-6 sm:p-8 space-y-6">
 
         <div class="flex items-center justify-between border-b-2 border-[#eab308] pb-4">
             <div>
-                <span class="text-xs text-slate-400 font-mono font-medium block">NO. KWITANSI TUNAI</span>
+                <span class="text-xs text-slate-500 font-mono font-medium block">NO. KWITANSI TUNAI</span>
                 <h3 class="text-xl font-black text-slate-900">{{ $pembayaran->kode_pembayaran }}</h3>
             </div>
             <span class="px-3 py-1 rounded-full text-xs font-bold bg-[#14532d] text-white">
@@ -76,11 +78,11 @@
 
             <div class="grid grid-cols-2 gap-3 pt-2 text-xs">
                 <div class="p-3 bg-slate-50 rounded-xl">
-                    <span class="text-slate-400 block">Sisa Utang Sebelum:</span>
+                    <span class="text-slate-500 block">Sisa Utang Sebelum:</span>
                     <strong class="text-slate-700 font-bold">Rp {{ number_format($pembayaran->sisa_kewajiban_sebelum, 0, ',', '.') }}</strong>
                 </div>
                 <div class="p-3 bg-slate-50 rounded-xl">
-                    <span class="text-slate-400 block">Sisa Utang Terkini:</span>
+                    <span class="text-slate-500 block">Sisa Utang Terkini:</span>
                     <strong class="text-rose-600 font-bold">Rp {{ number_format($pembayaran->sisa_kewajiban_sesudah, 0, ',', '.') }}</strong>
                 </div>
             </div>
@@ -97,14 +99,11 @@
             <form action="{{ route('pengepul.pembayaran.destroy', $pembayaran) }}" method="POST" class="w-full sm:w-auto" onsubmit="return confirm('Hapus catatan pembayaran ini? Kewajiban petani akan disesuaikan kembali.');">
                 @csrf
                 @method('DELETE')
-                <button type="submit" class="w-full sm:w-auto px-3.5 py-2.5 sm:py-2 rounded-xl text-rose-600 hover:bg-rose-50 text-xs font-bold transition text-left">
+                <button type="submit" class="w-full sm:w-auto px-3.5 py-2.5 sm:py-2 rounded-xl text-rose-600 hover:bg-rose-50 text-xs font-bold transition text-left min-h-11 inline-flex items-center justify-center">
                     Hapus Kwitansi
                 </button>
             </form>
 
-            <a href="{{ $backUrl }}" class="w-full sm:w-auto px-4 py-2.5 sm:py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 text-xs font-bold transition flex items-center justify-center">
-                &larr; Kembali
-            </a>
         </div>
     </div>
 </div>

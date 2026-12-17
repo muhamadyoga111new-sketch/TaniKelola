@@ -40,8 +40,8 @@
         <h3 class="text-base font-extrabold text-[#14532d]">Kelola Akun</h3>
         <p class="mt-1 text-xs text-slate-500">Ubah data atau ganti password lewat halaman tersendiri.</p>
         <div class="mt-4 flex flex-wrap gap-2">
-            <a href="{{ route('profile.edit') }}" class="inline-flex items-center px-4 py-2.5 rounded-md bg-[#14532d] text-white text-sm font-bold hover:bg-[#0f3d21] transition">Ubah Data Profil</a>
-            <a href="{{ route('profile.password.edit') }}" class="inline-flex items-center px-4 py-2.5 rounded-md border border-[#14532d] text-[#14532d] text-sm font-bold hover:bg-[#14532d]/5 transition">Ganti Password</a>
+            <a href="{{ route('profile.edit') }}" class="inline-flex items-center px-4 py-2.5 rounded-md bg-[#14532d] text-white text-sm font-bold hover:bg-[#0f3d21] transition min-h-11">Ubah Data Profil</a>
+            <a href="{{ route('profile.password.edit') }}" class="inline-flex items-center px-4 py-2.5 rounded-md border border-[#14532d] text-[#14532d] text-sm font-bold hover:bg-[#14532d]/5 transition min-h-11">Ganti Password</a>
         </div>
     </section>
 
@@ -51,7 +51,7 @@
         <p class="mt-1 text-xs text-slate-500">Keluar dari akun {{ str_replace([' (Pengepul)', ' (Admin)', ' (Petani)'], '', $user->name) }} di perangkat ini.</p>
         <form action="{{ route('logout') }}" method="POST" class="mt-4">
             @csrf
-            <button type="submit" class="inline-flex items-center px-4 py-2.5 rounded-md bg-rose-600 text-white text-sm font-bold hover:bg-rose-700 transition">Keluar dari Akun</button>
+            <button type="submit" class="inline-flex items-center px-4 py-2.5 rounded-md bg-rose-600 text-white text-sm font-bold hover:bg-rose-700 transition min-h-11">Keluar dari Akun</button>
         </form>
     </section>
 

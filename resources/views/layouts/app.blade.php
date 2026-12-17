@@ -20,6 +20,8 @@
             #mainScroll { padding-bottom: calc(6rem + env(safe-area-inset-bottom)); }
             #bottomNav { padding-bottom: env(safe-area-inset-bottom); }
             #mobileMorePanel { bottom: calc(84px + env(safe-area-inset-bottom)); }
+            /* Petani tidak punya menu bawah: ruang bawah konten cukup lega saja. */
+            #mainScroll.no-bottom-nav { padding-bottom: calc(1.5rem + env(safe-area-inset-bottom)); }
         }
         @media (min-width: 768px) {
             .md\:block, [class~="md:block"] { display: block !important; }
@@ -55,8 +57,8 @@
                 <span class="text-[10px] block text-slate-500 font-medium">Bajuin, Tanah Laut</span>
             </div>
         </div>
-        <a href="{{ route('profile.show') }}" class="w-8 h-8 rounded-full bg-[#14532d] text-white flex items-center justify-center font-bold text-xs uppercase">
-            {{ substr(auth()->user()->name ?? 'U', 0, 1) }}
+        <a href="{{ route('profile.show') }}" aria-label="Profil Saya" class="w-11 h-11 -my-1.5 flex items-center justify-center shrink-0">
+            <span class="w-8 h-8 rounded-full bg-[#14532d] text-white flex items-center justify-center font-bold text-xs uppercase">{{ substr(auth()->user()->name ?? 'U', 0, 1) }}</span>
         </a>
     </header>
 
@@ -118,12 +120,12 @@
         @if(auth()->user()->role === 'pengepul')
             <a href="{{ route('pengepul.transaksi.create') }}" class="ml-1 shrink-0 inline-flex items-center px-3 py-2 rounded-full bg-[#eab308] text-[#14532d] text-xs font-extrabold hover:bg-[#facc15] transition whitespace-nowrap">+ Catat Panen</a>
         @endif
-        <a href="{{ route('profile.show') }}" title="Profil Saya" class="ml-1 shrink-0 w-8 h-8 rounded-full bg-white text-[#14532d] flex items-center justify-center font-extrabold text-xs uppercase">{{ substr(auth()->user()->name ?? 'U', 0, 1) }}</a>
+        <a href="{{ route('profile.show') }}" title="Profil Saya" class="ml-1 shrink-0 w-11 h-11 -my-1.5 flex items-center justify-center"><span class="w-8 h-8 rounded-full bg-white text-[#14532d] flex items-center justify-center font-extrabold text-xs uppercase">{{ substr(auth()->user()->name ?? 'U', 0, 1) }}</span></a>
     </nav>
 
     {{-- Panel "Lainnya" di bawah floating pill, laptop saja. --}}
     <div id="pillMorePanel" class="fixed top-[76px] left-1/2 -translate-x-1/2 z-50 w-72 rounded-lg bg-white border border-slate-200 shadow-xl p-2" style="display:none;">
-        <p class="px-3 pt-2 pb-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">{{ auth()->user()->name ?? '' }} &middot; {{ auth()->user()->role ?? '' }}</p>
+        <p class="px-3 pt-2 pb-1 text-[11px] font-bold uppercase tracking-wider text-slate-600">{{ auth()->user()->name ?? '' }} &middot; {{ auth()->user()->role ?? '' }}</p>
         @if(auth()->user()->role === 'pengepul')
             <a href="{{ route('pengepul.komoditas.index') }}" class="block px-3 py-2 rounded-md text-sm font-medium text-slate-700 hover:bg-[#f7faf7]">Komoditas Sayur</a>
             <a href="{{ route('pengepul.wa_log.index') }}" class="block px-3 py-2 rounded-md text-sm font-medium text-slate-700 hover:bg-[#f7faf7]">WhatsApp Gateway</a>
@@ -131,10 +133,11 @@
     </div>
 
     <!-- Main Content Area -->
-    <main id="mainScroll" class="flex-1 flex flex-col min-w-0 overflow-y-auto pt-4 md:pt-28 pb-24 md:pb-0">
+    <main id="mainScroll" class="flex-1 flex flex-col min-w-0 overflow-y-auto pt-4 md:pt-28 pb-24 md:pb-0{{ auth()->user()->role === 'petani' ? ' no-bottom-nav' : '' }}">
         <!-- Top Banner Header -->
-        <div class="px-4 sm:px-6 max-w-7xl mx-auto w-full">
-            <div class="bg-white border border-slate-200 rounded-lg px-4 sm:px-6 py-3 sm:py-4 flex items-center justify-between">
+        <div class="px-4 sm:px-6 max-w-7xl mx-auto w-full @hasSection('back_button') sticky top-2 z-30 md:static shrink-0 @endif">
+            <div class="bg-white border border-slate-200 rounded-lg px-4 sm:px-6 py-3 sm:py-4 flex items-center justify-between gap-2 @hasSection('back_button') shadow-sm @endif">
+                @yield('back_button')
                 <div class="min-w-0 flex-1">
                     <h2 class="text-base sm:text-xl font-bold text-slate-900 tracking-tight truncate">@yield('page_title', 'TaniKelola')</h2>
                     <p class="text-[10px] sm:text-xs text-slate-500 hidden sm:block truncate">@yield('page_subtitle', 'Sistem Informasi Pengelolaan Modal & Penjualan Hasil Panen')</p>
@@ -186,20 +189,21 @@
         </div>
 
         <!-- Footer -->
-        <footer class="mt-auto px-6 py-4 text-center text-xs text-slate-400 border-t border-slate-200">
+        <footer class="mt-auto px-6 py-4 text-center text-xs text-slate-500 border-t border-slate-200">
             &copy; {{ date('Y') }} TaniKelola &bull; Muhammad Yoga &bull; TI Politeknik Negeri Tanah Laut
         </footer>
     </main>
 
-    {{-- Bottom nav, HP saja. --}}
+    {{-- Bottom nav, HP saja. Petani tidak punya menu bawah: profil lewat avatar atas. --}}
+    @if(auth()->user()->role !== 'petani')
     <nav id="bottomNav" class="md:hidden fixed bottom-0 left-0 right-0 w-full z-50 bg-white border-t border-slate-200">
         @if(auth()->user()->role === 'pengepul')
             <div class="grid grid-cols-5 w-full items-end pb-2 pt-1">
-                <a href="{{ route('pengepul.dashboard') }}" class="flex flex-col items-center gap-0.5 text-[11px] font-bold {{ request()->routeIs('pengepul.dashboard') ? 'text-[#14532d]' : 'text-slate-500' }}">
+                <a href="{{ route('pengepul.dashboard') }}" class="flex flex-col items-center justify-center min-h-11 gap-0.5 text-[11px] font-bold {{ request()->routeIs('pengepul.dashboard') ? 'text-[#14532d]' : 'text-slate-500' }}">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
                     Beranda
                 </a>
-                <a href="{{ route('pengepul.transaksi.index') }}" class="flex flex-col items-center gap-0.5 text-[11px] font-bold {{ request()->routeIs('pengepul.transaksi.*') ? 'text-[#14532d]' : 'text-slate-500' }}">
+                <a href="{{ route('pengepul.transaksi.index') }}" class="flex flex-col items-center justify-center min-h-11 gap-0.5 text-[11px] font-bold {{ request()->routeIs('pengepul.transaksi.*') ? 'text-[#14532d]' : 'text-slate-500' }}">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
                     Panen
                 </a>
@@ -207,43 +211,41 @@
                     <span class="w-12 h-12 rounded-full bg-[#eab308] text-[#14532d] border-4 border-white shadow-lg flex items-center justify-center text-2xl font-extrabold leading-none">+</span>
                     <span class="text-[11px] font-bold text-[#14532d] mt-0.5">Catat</span>
                 </a>
-                <a href="{{ route('pengepul.modal.index') }}" class="flex flex-col items-center gap-0.5 text-[11px] font-bold {{ request()->routeIs('pengepul.modal.*') ? 'text-[#14532d]' : 'text-slate-500' }}">
+                <a href="{{ route('pengepul.modal.index') }}" class="flex flex-col items-center justify-center min-h-11 gap-0.5 text-[11px] font-bold {{ request()->routeIs('pengepul.modal.*') ? 'text-[#14532d]' : 'text-slate-500' }}">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                     Modal
                 </a>
-                <button type="button" id="mobileMoreBtn" class="flex flex-col items-center gap-0.5 text-[11px] font-bold text-slate-500">
+                <button type="button" id="mobileMoreBtn" class="flex flex-col items-center justify-center min-h-11 gap-0.5 text-[11px] font-bold text-slate-500">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
                     Lainnya
                 </button>
             </div>
         @elseif(auth()->user()->role === 'admin')
-            <div class="grid grid-cols-3 w-full items-end pb-2 pt-1">
-                <a href="{{ route('admin.dashboard') }}" class="flex flex-col items-center gap-0.5 text-[11px] font-bold text-[#14532d]">Beranda</a>
-                <a href="{{ route('admin.users.index') }}" class="flex flex-col items-center gap-0.5 text-[11px] font-bold text-slate-500">Akun</a>
-                <button type="button" id="mobileMoreBtn" class="flex flex-col items-center gap-0.5 text-[11px] font-bold text-slate-500">Lainnya</button>
-            </div>
-        @else
             <div class="grid grid-cols-2 w-full items-end pb-2 pt-1">
-                <a href="{{ route('petani.dashboard') }}" class="flex flex-col items-center gap-0.5 text-[11px] font-bold text-[#14532d]">Status Saya</a>
-                <button type="button" id="mobileMoreBtn" class="flex flex-col items-center gap-0.5 text-[11px] font-bold text-slate-500">Lainnya</button>
+                <a href="{{ route('admin.dashboard') }}" class="flex flex-col items-center justify-center min-h-11 gap-0.5 text-[11px] font-bold text-[#14532d]">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+                    Beranda
+                </a>
+                <a href="{{ route('admin.users.index') }}" class="flex flex-col items-center justify-center min-h-11 gap-0.5 text-[11px] font-bold text-slate-500">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                    Akun
+                </a>
             </div>
         @endif
     </nav>
+    @endif
 
-    {{-- Panel "Lainnya", HP saja, muncul di atas bottom nav. --}}
+    {{-- Panel "Lainnya", HP saja, muncul di atas bottom nav. Hanya pengepul:
+         isi panel admin/petani dulu duplikat menu bawah mereka. --}}
+    @if(auth()->user()->role === 'pengepul')
     <div id="mobileMorePanel" class="md:hidden fixed bottom-[84px] left-4 right-4 z-50 rounded-lg bg-white border border-slate-200 shadow-xl p-2" style="display:none;">
-        @if(auth()->user()->role === 'pengepul')
-            <a href="{{ route('pengepul.pembayaran.index') }}" class="block px-3 py-2.5 rounded-md text-sm font-medium text-slate-700 hover:bg-[#f7faf7]">Pembayaran Kewajiban</a>
-            <a href="{{ route('pengepul.petani.index') }}" class="block px-3 py-2.5 rounded-md text-sm font-medium text-slate-700 hover:bg-[#f7faf7]">Data Petani Mitra</a>
-            <a href="{{ route('pengepul.komoditas.index') }}" class="block px-3 py-2.5 rounded-md text-sm font-medium text-slate-700 hover:bg-[#f7faf7]">Komoditas Sayur</a>
-            <a href="{{ route('pengepul.laporan.index') }}" class="block px-3 py-2.5 rounded-md text-sm font-medium text-slate-700 hover:bg-[#f7faf7]">Laporan &amp; Rekapitulasi</a>
-            <a href="{{ route('pengepul.wa_log.index') }}" class="block px-3 py-2.5 rounded-md text-sm font-medium text-slate-700 hover:bg-[#f7faf7]">WhatsApp Gateway</a>
-        @elseif(auth()->user()->role === 'admin')
-            <a href="{{ route('admin.dashboard') }}" class="block px-3 py-2.5 rounded-md text-sm font-medium text-slate-700 hover:bg-[#f7faf7]">Dashboard</a>
-        @else
-            <a href="{{ route('petani.dashboard') }}" class="block px-3 py-2.5 rounded-md text-sm font-medium text-slate-700 hover:bg-[#f7faf7]">Status &amp; Riwayat Saya</a>
-        @endif
+            <a href="{{ route('pengepul.pembayaran.index') }}" class="flex px-3 py-2.5 rounded-md text-sm font-medium text-slate-700 hover:bg-[#f7faf7] min-h-11 items-center">Pembayaran Kewajiban</a>
+            <a href="{{ route('pengepul.petani.index') }}" class="flex px-3 py-2.5 rounded-md text-sm font-medium text-slate-700 hover:bg-[#f7faf7] min-h-11 items-center">Data Petani Mitra</a>
+            <a href="{{ route('pengepul.komoditas.index') }}" class="flex px-3 py-2.5 rounded-md text-sm font-medium text-slate-700 hover:bg-[#f7faf7] min-h-11 items-center">Komoditas Sayur</a>
+            <a href="{{ route('pengepul.laporan.index') }}" class="flex px-3 py-2.5 rounded-md text-sm font-medium text-slate-700 hover:bg-[#f7faf7] min-h-11 items-center">Laporan &amp; Rekapitulasi</a>
+            <a href="{{ route('pengepul.wa_log.index') }}" class="flex px-3 py-2.5 rounded-md text-sm font-medium text-slate-700 hover:bg-[#f7faf7] min-h-11 items-center">WhatsApp Gateway</a>
     </div>
+    @endif
 
     <script>
         // Floating pill mengecil saat konten di-scroll, melebar lagi saat di-hover (CSS).

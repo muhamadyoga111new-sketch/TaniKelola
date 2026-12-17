@@ -10,7 +10,7 @@
     <!-- Top Filter & Add Bar -->
     <div class="bg-white p-4 sm:p-5 rounded-2xl sm:rounded-3xl border border-slate-200/80 shadow-xs space-y-3 sm:space-y-0 sm:flex sm:flex-wrap sm:items-center sm:justify-between sm:gap-4">
         <form method="GET" action="{{ route('pengepul.modal.index') }}" class="flex flex-wrap items-center gap-2 sm:gap-3">
-            <select name="petani_id" onchange="this.form.submit()" class="flex-1 min-w-0 sm:flex-none sm:w-auto px-3 py-2 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-[#15803d]">
+            <select name="petani_id" onchange="this.form.submit()" class="flex-1 min-w-0 sm:flex-none sm:w-auto px-3 py-2 rounded-xl border border-slate-200 text-base sm:text-xs focus:ring-2 focus:ring-[#15803d]">
                 <option value="">Semua Petani</option>
                 @foreach($petanis as $p)
                     <option value="{{ $p->id }}" {{ $petaniId == $p->id ? 'selected' : '' }}>
@@ -19,7 +19,7 @@
                 @endforeach
             </select>
 
-            <select name="jenis_modal" onchange="this.form.submit()" class="flex-1 min-w-0 sm:flex-none sm:w-auto px-3 py-2 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-[#15803d]">
+            <select name="jenis_modal" onchange="this.form.submit()" class="flex-1 min-w-0 sm:flex-none sm:w-auto px-3 py-2 rounded-xl border border-slate-200 text-base sm:text-xs focus:ring-2 focus:ring-[#15803d]">
                 <option value="">Semua Jenis</option>
                 <option value="barang" {{ $jenisModal === 'barang' ? 'selected' : '' }}>Barang / Bahan</option>
                 <option value="uang" {{ $jenisModal === 'uang' ? 'selected' : '' }}>Uang Tunai</option>
@@ -27,7 +27,7 @@
 
         </form>
 
-        <a href="{{ route('pengepul.modal.create') }}" class="w-full sm:w-auto inline-flex items-center justify-center space-x-2 px-4 py-2.5 rounded-xl bg-[#eab308] hover:bg-[#facc15] text-[#1a2e22] font-extrabold text-xs shadow-md transition">
+        <a href="{{ route('pengepul.modal.create') }}" class="w-full sm:w-auto inline-flex items-center justify-center space-x-2 px-4 py-2.5 rounded-xl bg-[#eab308] hover:bg-[#facc15] text-[#1a2e22] font-extrabold text-xs shadow-md transition min-h-11">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
             <span>Beri Modal Baru</span>
         </a>
@@ -64,7 +64,7 @@
                         <tr class="hover:bg-slate-50/70 transition">
                             <td class="py-3 px-4">
                                 <a href="{{ route('pengepul.modal.show', $m) }}" class="text-[#14532d] hover:underline font-semibold text-xs">{{ $m->kode_modal }}</a>
-                                <span class="block text-[11px] text-slate-400">{{ \Carbon\Carbon::parse($m->tanggal_pemberian)->translatedFormat('d M Y') }}</span>
+                                <span class="block text-[11px] text-slate-600">{{ \Carbon\Carbon::parse($m->tanggal_pemberian)->translatedFormat('d M Y') }}</span>
                             </td>
                             <td class="py-3 px-4 text-xs">
                                 <span class="font-bold text-slate-800">{{ $m->petani->nama_petani }}</span>
@@ -87,7 +87,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="6" class="py-12 text-center text-slate-400 text-sm">Belum ada data pemberian modal.</td>
+                            <td colspan="6" class="py-12 text-center text-slate-500 text-sm">Belum ada data pemberian modal.</td>
                         </tr>
                     @endforelse
                 </tbody>
@@ -104,7 +104,7 @@
             <a href="{{ route('pengepul.modal.show', $m) }}" class="block bg-white rounded-xl border border-slate-200/80 border-l-4 border-l-[#14532d] shadow-xs p-4">
                 <div class="flex items-center justify-between mb-2">
                     <span class="text-xs font-bold text-[#14532d]">{{ $m->kode_modal }}</span>
-                    <span class="text-[10px] text-slate-400">{{ \Carbon\Carbon::parse($m->tanggal_pemberian)->translatedFormat('d M Y') }}</span>
+                    <span class="text-[10px] text-slate-600">{{ \Carbon\Carbon::parse($m->tanggal_pemberian)->translatedFormat('d M Y') }}</span>
                 </div>
                 <p class="text-xs font-medium text-slate-800">{{ $m->petani->nama_petani }}</p>
                 <div class="flex items-center gap-2 mt-1.5">
@@ -119,7 +119,7 @@
                 </div>
             </a>
         @empty
-            <div class="py-12 text-center text-slate-400 text-sm bg-white rounded-xl border border-slate-200/80">Belum ada data pemberian modal.</div>
+            <div class="py-12 text-center text-slate-500 text-sm bg-white rounded-xl border border-slate-200/80">Belum ada data pemberian modal.</div>
         @endforelse
         @if($modals->hasPages())
             <div class="p-3">{{ $modals->links() }}</div>

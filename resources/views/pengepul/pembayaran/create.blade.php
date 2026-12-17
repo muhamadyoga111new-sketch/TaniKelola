@@ -4,13 +4,14 @@
 @section('page_title', 'Catat Pembayaran Tunai Kewajiban')
 @section('page_subtitle', 'Pencatatan uang tunai langsung dari petani untuk mencicil atau melunasi sisa kewajiban modal')
 
+@section('back_button')
+    <a href="{{ $selectedPetaniId ? route('pengepul.petani.show', $selectedPetaniId) : route('pengepul.pembayaran.index') }}" aria-label="Kembali" title="Kembali" class="shrink-0 -ml-2 w-11 h-11 inline-flex items-center justify-center rounded-xl text-slate-800 hover:bg-slate-50 transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+    </a>
+@endsection
+
 @section('content')
 <div class="max-w-2xl mx-auto">
-    <div class="mb-4">
-        <a href="{{ $selectedPetaniId ? route('pengepul.petani.show', $selectedPetaniId) : route('pengepul.pembayaran.index') }}" aria-label="Kembali" title="Kembali" class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 transition">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
-        </a>
-    </div>
     <div class="bg-white rounded-3xl border border-slate-200/80 shadow-xs p-6 sm:p-8">
         <form action="{{ route('pengepul.pembayaran.store') }}" method="POST" class="space-y-5">
             @csrf
@@ -19,21 +20,21 @@
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 mb-1">Nomor Kwitansi Pembayaran *</label>
                     <input type="text" name="kode_pembayaran" value="{{ old('kode_pembayaran', $kodeOtomatis) }}" required
-                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-[#15803d] bg-slate-50 font-mono font-bold">
-                    @error('kode_pembayaran') <p class="text-rose-500 text-[11px] mt-1">{{ $message }}</p> @enderror
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-base sm:text-sm focus:ring-2 focus:ring-[#15803d] bg-slate-50 font-mono font-bold">
+                    @error('kode_pembayaran') <p class="text-rose-700 text-[11px] mt-1">{{ $message }}</p> @enderror
                 </div>
 
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 mb-1">Tanggal Pembayaran *</label>
                     <input type="date" name="tanggal_bayar" value="{{ old('tanggal_bayar', date('Y-m-d')) }}" required
-                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-[#15803d]">
-                    @error('tanggal_bayar') <p class="text-rose-500 text-[11px] mt-1">{{ $message }}</p> @enderror
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-base sm:text-sm focus:ring-2 focus:ring-[#15803d]">
+                    @error('tanggal_bayar') <p class="text-rose-700 text-[11px] mt-1">{{ $message }}</p> @enderror
                 </div>
             </div>
 
             <div>
                 <label class="block text-xs font-semibold text-slate-700 mb-1">Pilih Petani Pembayar *</label>
-                <select name="petani_id" id="petaniSelect" required onchange="updateDebtInfo()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-[#15803d]">
+                <select name="petani_id" id="petaniSelect" required onchange="updateDebtInfo()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-base sm:text-sm focus:ring-2 focus:ring-[#15803d]">
                     <option value="">Pilih Petani yang Memiliki Kewajiban</option>
                     @foreach($petanis as $p)
                         <option value="{{ $p->id }}" data-debt="{{ $p->sisa_kewajiban }}" {{ (old('petani_id', $selectedPetaniId) == $p->id) ? 'selected' : '' }}>
@@ -41,7 +42,7 @@
                         </option>
                     @endforeach
                 </select>
-                @error('petani_id') <p class="text-rose-500 text-[11px] mt-1">{{ $message }}</p> @enderror
+                @error('petani_id') <p class="text-rose-700 text-[11px] mt-1">{{ $message }}</p> @enderror
                 <div class="mt-2 p-3 rounded-xl bg-[#f7faf7] border border-slate-200 flex items-center justify-between text-xs">
                     <span class="text-slate-600 font-medium">Sisa Utang Petani Saat Ini:</span>
                     <span id="displayDebt" class="font-extrabold text-rose-600 text-sm">Rp 0</span>
@@ -55,7 +56,7 @@
                     <input type="text" name="jumlah_bayar_display" id="bayarDisplay" value="{{ old('jumlah_bayar_display') }}" required placeholder="0" oninput="formatRupiahBayar(this)" class="w-full pl-11 pr-4 py-2.5 rounded-xl border border-slate-200 text-base font-extrabold text-slate-900 focus:ring-2 focus:ring-[#15803d]" />
                     <input type="hidden" name="jumlah_bayar" id="bayarInput" value="{{ old('jumlah_bayar') }}" />
                 </div>
-                @error('jumlah_bayar') <p class="text-rose-500 text-[11px] mt-1">{{ $message }}</p> @enderror
+                @error('jumlah_bayar') <p class="text-rose-700 text-[11px] mt-1">{{ $message }}</p> @enderror
                 <div class="flex justify-between items-center text-[11px] text-slate-500 mt-1">
                     <span>Estimasi sisa kewajiban setelah bayar:</span>
                     <strong id="displayNewDebt" class="text-rose-600 font-bold">Rp 0</strong>
@@ -65,15 +66,15 @@
             <div>
                 <label class="block text-xs font-semibold text-slate-700 mb-1">Metode Pembayaran *</label>
                 <input type="text" name="metode_bayar" value="{{ old('metode_bayar', 'Tunai / Cash Langsung') }}" required
-                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-[#15803d]">
-                @error('metode_bayar') <p class="text-rose-500 text-[11px] mt-1">{{ $message }}</p> @enderror
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-base sm:text-sm focus:ring-2 focus:ring-[#15803d]">
+                @error('metode_bayar') <p class="text-rose-700 text-[11px] mt-1">{{ $message }}</p> @enderror
             </div>
 
             <div>
                 <label class="block text-xs font-semibold text-slate-700 mb-1">Catatan Tambahan</label>
                 <textarea name="catatan" rows="2" placeholder="Contoh: Pembayaran dititipkan di rumah pengepul"
-                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-[#15803d]">{{ old('catatan') }}</textarea>
-                @error('catatan') <p class="text-rose-500 text-[11px] mt-1">{{ $message }}</p> @enderror
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-base sm:text-sm focus:ring-2 focus:ring-[#15803d]">{{ old('catatan') }}</textarea>
+                @error('catatan') <p class="text-rose-700 text-[11px] mt-1">{{ $message }}</p> @enderror
             </div>
 
             <!-- WhatsApp Notify -->
@@ -86,10 +87,7 @@
             </div>
 
             <div class="flex items-center justify-end space-x-3 pt-4 border-t border-slate-100">
-                <a href="{{ $selectedPetaniId ? route('pengepul.petani.show', $selectedPetaniId) : route('pengepul.pembayaran.index') }}" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
-                    Batal
-                </a>
-                <button type="submit" class="px-6 py-2.5 rounded-xl bg-[#eab308] hover:bg-[#facc15] text-[#1a2e22] text-xs font-extrabold shadow-md transition">
+                <button type="submit" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-[#eab308] hover:bg-[#facc15] text-[#1a2e22] text-xs font-extrabold shadow-md transition min-h-11 inline-flex items-center justify-center">
                     Simpan Pembayaran Tunai
                 </button>
             </div>

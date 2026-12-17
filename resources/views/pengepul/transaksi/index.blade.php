@@ -10,7 +10,7 @@
     <!-- Filter and Add Bar -->
     <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-xs space-y-3 sm:space-y-0 sm:flex sm:flex-wrap sm:items-center sm:justify-between sm:gap-4">
         <form method="GET" action="{{ route('pengepul.transaksi.index') }}" class="flex flex-wrap items-center gap-2 sm:gap-3">
-            <select name="petani_id" onchange="this.form.submit()" class="w-full sm:w-auto px-3 py-2 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-[#15803d] focus:border-transparent">
+            <select name="petani_id" onchange="this.form.submit()" class="w-full sm:w-auto px-3 py-2 rounded-xl border border-slate-200 text-base sm:text-xs focus:ring-2 focus:ring-[#15803d] focus:border-transparent">
                 <option value="">Semua Petani</option>
                 @foreach($petanis as $p)
                     <option value="{{ $p->id }}" {{ $petaniId == $p->id ? 'selected' : '' }}>
@@ -20,13 +20,13 @@
             </select>
 
             <div class="flex items-center space-x-1 text-xs text-slate-500">
-                <input type="date" name="start_date" value="{{ $startDate }}" onchange="this.form.submit()" class="px-2 py-2 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-[#15803d] focus:border-transparent">
+                <input type="date" name="start_date" value="{{ $startDate }}" onchange="this.form.submit()" class="px-2 py-2 rounded-xl border border-slate-200 text-base sm:text-xs focus:ring-2 focus:ring-[#15803d] focus:border-transparent">
                 <span>-</span>
-                <input type="date" name="end_date" value="{{ $endDate }}" onchange="this.form.submit()" class="px-2 py-2 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-[#15803d] focus:border-transparent">
+                <input type="date" name="end_date" value="{{ $endDate }}" onchange="this.form.submit()" class="px-2 py-2 rounded-xl border border-slate-200 text-base sm:text-xs focus:ring-2 focus:ring-[#15803d] focus:border-transparent">
             </div>
         </form>
 
-        <a href="{{ route('pengepul.transaksi.create') }}" class="w-full sm:w-auto inline-flex items-center justify-center space-x-2 px-4 py-2.5 rounded-xl bg-[#eab308] hover:bg-[#facc15] text-[#1a2e22] font-bold text-xs shadow-md transition">
+        <a href="{{ route('pengepul.transaksi.create') }}" class="w-full sm:w-auto inline-flex items-center justify-center space-x-2 px-4 py-2.5 rounded-xl bg-[#eab308] hover:bg-[#facc15] text-[#1a2e22] font-bold text-xs shadow-md transition min-h-11">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
             <span>Catat Transaksi Baru</span>
         </a>
@@ -71,7 +71,7 @@
                                 <a href="{{ route('pengepul.transaksi.show', $t) }}" class="text-[#14532d] hover:underline font-semibold text-xs">
                                     {{ $t->nomor_transaksi }}
                                 </a>
-                                <span class="block text-[11px] text-slate-400">{{ \Carbon\Carbon::parse($t->tanggal_transaksi)->translatedFormat('d M Y') }}</span>
+                                <span class="block text-[11px] text-slate-600">{{ \Carbon\Carbon::parse($t->tanggal_transaksi)->translatedFormat('d M Y') }}</span>
                             </td>
                             <td class="py-3 px-4 text-xs">
                                 <span class="font-bold text-slate-800">{{ $t->petani->nama_petani }}</span>
@@ -110,7 +110,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="8" class="py-12 text-center text-slate-400 text-sm">
+                            <td colspan="8" class="py-12 text-center text-slate-500 text-sm">
                                 Belum ada transaksi panen.
                             </td>
                         </tr>
@@ -132,7 +132,7 @@
             <div class="bg-white rounded-xl border border-slate-200 border-l-4 border-l-[#14532d] shadow-xs p-4">
                 <div class="flex items-center justify-between mb-2">
                     <a href="{{ route('pengepul.transaksi.show', $t) }}" class="text-xs font-bold text-[#14532d] hover:underline">{{ $t->nomor_transaksi }}</a>
-                    <span class="text-[10px] text-slate-400">{{ \Carbon\Carbon::parse($t->tanggal_transaksi)->translatedFormat('d M Y') }}</span>
+                    <span class="text-[10px] text-slate-600">{{ \Carbon\Carbon::parse($t->tanggal_transaksi)->translatedFormat('d M Y') }}</span>
                 </div>
                 <p class="text-xs font-medium text-slate-800">{{ $t->petani->nama_petani }}</p>
                 <div class="flex flex-wrap gap-1 mt-1.5">
@@ -143,7 +143,7 @@
                 <div class="flex items-center justify-between mt-3 pt-2 border-t border-slate-100">
                     <div class="text-[10px] text-slate-500">
                         Bruto: <span class="font-semibold">Rp {{ number_format($t->total_bruto, 0, ',', '.') }}</span>
-                        <span class="text-rose-500 ml-1">-{{ number_format($t->potongan_kewajiban, 0, ',', '.') }}</span>
+                        <span class="text-rose-700 ml-1">-{{ number_format($t->potongan_kewajiban, 0, ',', '.') }}</span>
                     </div>
                     <span class="text-xs font-bold text-[#14532d]">Rp {{ number_format($t->uang_diterima_petani, 0, ',', '.') }}</span>
                 </div>
@@ -156,13 +156,13 @@
                         <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600">Menunggu</span>
                     @endif
                     <div class="flex items-center gap-2">
-                        <a href="{{ route('pengepul.transaksi.show', $t) }}" class="px-4 py-2 rounded-lg bg-[#14532d] text-white text-xs font-bold">Detail</a>
-                        <a href="{{ route('pengepul.transaksi.cetak', $t) }}" target="_blank" class="px-4 py-2 rounded-lg border border-slate-300 text-slate-700 text-xs font-bold">Nota</a>
+                        <a href="{{ route('pengepul.transaksi.show', $t) }}" class="px-4 py-2 rounded-lg bg-[#14532d] text-white text-xs font-bold min-h-11 inline-flex items-center justify-center">Detail</a>
+                        <a href="{{ route('pengepul.transaksi.cetak', $t) }}" target="_blank" class="px-4 py-2 rounded-lg border border-slate-300 text-slate-700 text-xs font-bold min-h-11 inline-flex items-center justify-center">Nota</a>
                     </div>
                 </div>
             </div>
         @empty
-            <div class="py-12 text-center text-slate-400 text-sm bg-white rounded-xl border border-slate-200">
+            <div class="py-12 text-center text-slate-500 text-sm bg-white rounded-xl border border-slate-200">
                 Belum ada transaksi panen.
             </div>
         @endforelse
