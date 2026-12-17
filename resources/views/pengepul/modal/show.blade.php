@@ -80,7 +80,7 @@
         </div>
 
         <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-3 pt-4 border-t border-slate-100">
-            <form action="{{ route('pengepul.modal.destroy', $modal) }}" method="POST" class="w-full sm:w-auto" onsubmit="return confirm('Hapus catatan modal ini? Kewajiban petani akan otomatis dihitung ulang.');">
+            <form action="{{ route('pengepul.modal.destroy', $modal) }}" method="POST" class="w-full sm:w-auto" data-konfirmasi-judul="Hapus catatan modal?" data-konfirmasi-pesan="Catatan modal {{ $modal->kode_modal }} akan dihapus. Kewajiban petani akan otomatis dihitung ulang.">
                 @csrf
                 @method('DELETE')
                 <button type="submit" class="w-full sm:w-auto px-3.5 py-2.5 sm:py-2 rounded-xl text-rose-600 hover:bg-rose-50 text-xs font-bold transition text-left min-h-11 inline-flex items-center justify-center">

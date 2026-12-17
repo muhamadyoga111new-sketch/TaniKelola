@@ -102,7 +102,7 @@
         </div>
 
         <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-3 pt-4 border-t border-slate-100">
-            <form action="{{ route('pengepul.pembayaran.destroy', $pembayaran) }}" method="POST" class="w-full sm:w-auto" onsubmit="return confirm('Hapus catatan pembayaran ini? Kewajiban petani akan disesuaikan kembali.');">
+            <form action="{{ route('pengepul.pembayaran.destroy', $pembayaran) }}" method="POST" class="w-full sm:w-auto" data-konfirmasi-judul="Hapus catatan pembayaran?" data-konfirmasi-pesan="Catatan pembayaran {{ $pembayaran->kode_pembayaran }} akan dihapus. Kewajiban petani akan disesuaikan kembali.">
                 @csrf
                 @method('DELETE')
                 <button type="submit" class="w-full sm:w-auto px-3.5 py-2.5 sm:py-2 rounded-xl text-rose-600 hover:bg-rose-50 text-xs font-bold transition text-left min-h-11 inline-flex items-center justify-center">

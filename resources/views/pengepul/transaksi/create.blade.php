@@ -383,7 +383,7 @@
         calculateAll();
     }
 
-    function removeRow(idx) {
+    async function removeRow(idx) {
         const row = document.getElementById('row-' + idx);
         if (!row) return;
         // Minta konfirmasi hanya kalau barisnya sudah terisi, supaya tidak sengaja
@@ -392,7 +392,13 @@
         const qty = document.getElementById('qty-' + idx);
         const harga = document.getElementById('harga-' + idx);
         const terisi = (select && select.value) || (qty && parseDecimal(qty.value) > 0) || (harga && parseRupiah(harga.value) > 0);
-        if (terisi && !confirm('Hapus baris komoditas ini?')) return;
+        if (terisi) {
+            const ok = await window.konfirmasiHapus({
+                judul: 'Hapus baris komoditas?',
+                pesan: 'Baris komoditas yang sudah terisi ini akan dihapus dari formulir.'
+            });
+            if (!ok) return;
+        }
         row.remove();
         calculateAll();
     }
