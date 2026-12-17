@@ -21,7 +21,7 @@
         .hint { max-width: 560px; margin: 16px auto; background: #fff; border: 1px solid #cbd5e1; border-left: 4px solid #eab308; border-radius: 10px; padding: 14px 16px; font-family: Arial, sans-serif; font-size: 13px; line-height: 1.6; color: #334155; }
         .hint b { color: #0f172a; }
         .hint .actions { margin-top: 10px; display: flex; gap: 8px; }
-        .hint button { padding: 8px 14px; border-radius: 8px; font-weight: bold; font-size: 13px; cursor: pointer; border: none; }
+        .hint button, .hint a.btn-grey { padding: 8px 14px; border-radius: 8px; font-weight: bold; font-size: 13px; cursor: pointer; border: none; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; box-sizing: border-box; }
         .hint .btn-green { background: #14532d; color: #fff; }
         .hint .btn-grey { background: #e2e8f0; color: #334155; }
         @media print {
@@ -40,7 +40,7 @@
         Kalau belum ada printer thermal, pilih <b>Save as PDF</b> dulu untuk melihat hasil struknya.
         <div class="actions">
             <button type="button" class="btn-green" onclick="window.print()">Cetak Struk</button>
-            <button type="button" class="btn-grey" onclick="window.history.back()">&larr; Kembali</button>
+            <a class="btn-grey" href="{{ route('pengepul.transaksi.show', $transaksi) }}">&larr; Kembali</a>
         </div>
     </div>
 
