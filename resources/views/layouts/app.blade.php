@@ -2,7 +2,7 @@
 <html lang="id" class="h-full bg-[#f7faf7]">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>@yield('title', 'TaniKelola') - Sistem Pengelolaan Modal & Panen</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -10,6 +10,17 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         body { font-family: 'Plus Jakarta Sans', sans-serif; font-feature-settings: "liga" 0, "calt" 0; }
+        /* Umpan balik sentuh: tombol/link merespons saat ditekan di layar sentuh. */
+        a, button { -webkit-tap-highlight-color: transparent; }
+        @media (hover: none) {
+            a:active, button:active { opacity: .7; }
+        }
+        /* Safe-area: menu bawah tidak mepet garis gesture HP layar penuh. */
+        @media (max-width: 767px) {
+            #mainScroll { padding-bottom: calc(6rem + env(safe-area-inset-bottom)); }
+            #bottomNav { padding-bottom: env(safe-area-inset-bottom); }
+            #mobileMorePanel { bottom: calc(84px + env(safe-area-inset-bottom)); }
+        }
         @media (min-width: 768px) {
             .md\:block, [class~="md:block"] { display: block !important; }
             .md\:flex, [class~="md:flex"] { display: flex !important; }
@@ -181,7 +192,7 @@
     </main>
 
     {{-- Bottom nav, HP saja. --}}
-    <nav class="md:hidden fixed bottom-0 left-0 right-0 w-full z-50 bg-white border-t border-slate-200">
+    <nav id="bottomNav" class="md:hidden fixed bottom-0 left-0 right-0 w-full z-50 bg-white border-t border-slate-200">
         @if(auth()->user()->role === 'pengepul')
             <div class="grid grid-cols-5 w-full items-end pb-2 pt-1">
                 <a href="{{ route('pengepul.dashboard') }}" class="flex flex-col items-center gap-0.5 text-[11px] font-bold {{ request()->routeIs('pengepul.dashboard') ? 'text-[#14532d]' : 'text-slate-500' }}">
@@ -273,5 +284,26 @@
         }
     </script>
     @stack('scripts')
+    @if ($errors->any())
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                var fieldName = @json(array_key_first($errors->getMessages()));
+                var parts = fieldName.split('.');
+                var inputName = parts[0] + parts.slice(1).map(function (part) {
+                    return '[' + part + ']';
+                }).join('');
+                var field = document.querySelector('[name="' + inputName + '"]');
+                if (field && field.type === 'hidden') {
+                    var container = field.closest('div');
+                    var visible = container ? container.querySelector('input:not([type="hidden"]), select, textarea') : null;
+                    if (visible) field = visible;
+                }
+                if (field) {
+                    field.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    field.focus({ preventScroll: true });
+                }
+            });
+        </script>
+    @endif
 </body>
 </html>

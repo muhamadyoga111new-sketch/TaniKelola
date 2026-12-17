@@ -8,6 +8,7 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\Rules\Password;
 
 class PetaniController extends Controller
 {
@@ -55,16 +56,17 @@ class PetaniController extends Controller
             'luas_lahan' => ['nullable', 'string', 'max:50'],
             'komoditas_utama' => ['nullable', 'string', 'max:100'],
             'username' => ['nullable', 'string', 'max:50', 'unique:pengguna,username'],
-            'password' => ['nullable', 'string', 'min:6'],
+            'password' => ['required', 'string', Password::min(8)->mixedCase()->numbers()],
         ], [
             'kode_petani.unique' => 'Kode petani sudah terdaftar.',
             'no_wa.required' => 'Nomor WhatsApp wajib diisi untuk notifikasi.',
+            'password.required' => 'Kata sandi petani wajib diisi.',
         ]);
 
         DB::transaction(function () use ($validated, $request) {
             // Buat akun login untuk petani
             $username = $validated['username'] ?? strtolower(preg_replace('/[^a-zA-Z0-9]/', '', $validated['nama_petani'])) . rand(10, 99);
-            $password = !empty($validated['password']) ? $validated['password'] : 'password';
+            $password = $validated['password'];
 
             $user = User::create([
                 'nama' => $validated['nama_petani'],
@@ -123,7 +125,7 @@ class PetaniController extends Controller
             'luas_lahan' => ['nullable', 'string', 'max:50'],
             'komoditas_utama' => ['nullable', 'string', 'max:100'],
             'status' => ['required', 'in:aktif,nonaktif'],
-            'password' => ['nullable', 'string', 'min:6'],
+            'password' => ['nullable', 'string', Password::min(8)->mixedCase()->numbers()],
         ]);
 
         $petani->update([

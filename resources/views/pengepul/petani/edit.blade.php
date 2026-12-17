@@ -6,6 +6,11 @@
 
 @section('content')
 <div class="max-w-3xl mx-auto">
+    <div class="mb-4">
+        <a href="{{ route('pengepul.petani.index') }}" aria-label="Kembali" title="Kembali" class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+        </a>
+    </div>
     <div class="bg-white rounded-3xl border border-slate-200/80 shadow-xs p-6 sm:p-8">
         <form id="petaniForm" action="{{ route('pengepul.petani.update', $petani) }}" method="POST" class="space-y-6">
             @csrf
@@ -21,18 +26,21 @@
                     <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Lengkap Petani *</label>
                     <input type="text" name="nama_petani" value="{{ old('nama_petani', $petani->nama_petani) }}" required
                         class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-[#15803d]">
+                    @error('nama_petani') <p class="text-rose-500 text-[11px] mt-1">{{ $message }}</p> @enderror
                 </div>
 
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 mb-1">Nomor WhatsApp Aktif *</label>
                     <input type="text" name="no_wa" value="{{ old('no_wa', $petani->no_wa) }}" required inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9]/g,'')"
                         class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-[#15803d]">
+                    @error('no_wa') <p class="text-rose-500 text-[11px] mt-1">{{ $message }}</p> @enderror
                 </div>
 
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 mb-1">NIK</label>
                     <input type="text" name="nik" value="{{ old('nik', $petani->nik) }}" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9]/g,'')"
                         class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-[#15803d]">
+                    @error('nik') <p class="text-rose-500 text-[11px] mt-1">{{ $message }}</p> @enderror
                 </div>
 
                 <div>
@@ -41,18 +49,21 @@
                         <option value="aktif" {{ $petani->status === 'aktif' ? 'selected' : '' }}>Aktif</option>
                         <option value="nonaktif" {{ $petani->status === 'nonaktif' ? 'selected' : '' }}>Nonaktif</option>
                     </select>
+                    @error('status') <p class="text-rose-500 text-[11px] mt-1">{{ $message }}</p> @enderror
                 </div>
 
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 mb-1">Estimasi Luas Lahan</label>
                     <input type="text" name="luas_lahan" value="{{ old('luas_lahan', $petani->luas_lahan) }}" inputmode="decimal" oninput="this.value=bersihkanDesimal(this.value)"
                         class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-[#15803d]">
+                    @error('luas_lahan') <p class="text-rose-500 text-[11px] mt-1">{{ $message }}</p> @enderror
                 </div>
 
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 mb-1">Komoditas Utama Sayuran</label>
                     <input type="text" name="komoditas_utama" value="{{ old('komoditas_utama', $petani->komoditas_utama) }}"
                         class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-[#15803d]">
+                    @error('komoditas_utama') <p class="text-rose-500 text-[11px] mt-1">{{ $message }}</p> @enderror
                 </div>
             </div>
 
@@ -60,6 +71,7 @@
                 <label class="block text-xs font-semibold text-slate-700 mb-1">Alamat Lengkap Kebun</label>
                 <textarea name="alamat" rows="2"
                     class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-[#15803d]">{{ old('alamat', $petani->alamat) }}</textarea>
+                @error('alamat') <p class="text-rose-500 text-[11px] mt-1">{{ $message }}</p> @enderror
             </div>
 
             <div class="border-b border-slate-100 pb-4 pt-2">
@@ -77,6 +89,8 @@
                         <svg class="eye-off-icon w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l18 18"/></svg>
                     </button>
                 </div>
+                @error('password') <p class="text-rose-500 text-[11px] mt-1">{{ $message }}</p> @enderror
+                <span class="text-[11px] text-slate-400 mt-1 block">Kosongkan jika tidak ingin mengganti. Kata sandi baru minimal 8 karakter, ada huruf besar, kecil, dan angka.</span>
             </div>
 
             <div class="flex items-center justify-between pt-4 border-t border-slate-100">

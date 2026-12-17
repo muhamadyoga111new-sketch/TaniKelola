@@ -6,6 +6,11 @@
 
 @section('content')
 <div class="space-y-6 max-w-3xl mx-auto">
+    <div>
+        <a href="{{ route('profile.show') }}" aria-label="Kembali" title="Kembali" class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+        </a>
+    </div>
     <section class="rounded-lg bg-white border border-slate-200 p-5 sm:p-6">
         <p class="text-xs text-slate-500">Username tetap, karena dipakai untuk login.</p>
         <form action="{{ route('profile.update') }}" method="POST" class="mt-4 space-y-4">

@@ -61,6 +61,11 @@
     }
 </style>
 <div class="max-w-4xl mx-auto">
+    <div class="mb-4">
+        <a href="{{ $selectedPetaniId ? route('pengepul.petani.show', $selectedPetaniId) : route('pengepul.transaksi.index') }}" aria-label="Kembali" title="Kembali" class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+        </a>
+    </div>
     <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-6 sm:p-8">
         <form action="{{ route('pengepul.transaksi.store') }}" method="POST" id="transaksiForm" class="space-y-6">
             @csrf
@@ -71,12 +76,14 @@
                     <label class="block text-xs font-semibold text-slate-700 mb-1">Nomor Transaksi *</label>
                     <input type="text" name="nomor_transaksi" value="{{ old('nomor_transaksi', $nomorOtomatis) }}" required
                         class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-[#15803d] focus:border-transparent bg-slate-50 font-mono font-bold">
+                    @error('nomor_transaksi') <p class="text-rose-500 text-[11px] mt-1">{{ $message }}</p> @enderror
                 </div>
 
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 mb-1">Tanggal Transaksi Panen *</label>
                     <input type="date" name="tanggal_transaksi" value="{{ old('tanggal_transaksi', date('Y-m-d')) }}" required
                         class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-[#15803d] focus:border-transparent">
+                    @error('tanggal_transaksi') <p class="text-rose-500 text-[11px] mt-1">{{ $message }}</p> @enderror
                 </div>
             </div>
 
@@ -98,6 +105,7 @@
                                 </option>
                             @endforeach
                         </select>
+                        @error('petani_id') <p class="text-rose-500 text-[11px] mt-1">{{ $message }}</p> @enderror
                     </div>
 
                     <div class="p-3 bg-white rounded-xl border border-slate-200 border-l-4 border-l-rose-500 flex flex-col justify-center">
@@ -114,6 +122,7 @@
                     <h4 class="font-bold text-sm text-slate-900"><span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[#14532d] text-white text-[11px] font-bold mr-1.5">2</span> Rincian Komoditas Sayuran</h4>
                     <p class="text-xs text-slate-500 mt-1">Pilih sayuran, masukkan timbangan kg dan harga beli saat transaksi.</p>
                 </div>
+                @error('items') <p class="text-rose-500 text-[11px] mt-1">{{ $message }}</p> @enderror
                 {{-- Tombol menempel (sticky) selama masih di bagian komoditas: tetap terlihat
                      saat scroll lewat banyak baris, dan ikut hilang begitu masuk bagian Hitungan. --}}
                 <div class="sticky top-0 md:top-20 z-20 bg-white py-2 sm:flex sm:justify-end border-b border-slate-100">
@@ -167,6 +176,7 @@
                                     oninput="onPotonganInput()"
                                     class="w-full pl-9 pr-3 py-2 rounded-xl bg-white border border-white text-slate-900 font-black text-right text-sm focus:ring-2 focus:ring-[#eab308] focus:outline-none">
                             </div>
+                            @error('potongan_kewajiban') <p class="text-rose-500 text-[11px] mt-1">{{ $message }}</p> @enderror
                         </div>
                     </div>
 

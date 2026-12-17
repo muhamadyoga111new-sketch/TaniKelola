@@ -9,6 +9,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\Rules\Password;
 
 class UserManagementController extends Controller
 {
@@ -63,7 +64,7 @@ class UserManagementController extends Controller
             'email' => ['nullable', 'email', 'unique:pengguna,email'],
             'phone' => ['nullable', 'string', 'max:20'],
             'role' => ['required', 'in:admin,pengepul,petani'],
-            'password' => ['required', 'string', 'min:6', 'confirmed'],
+            'password' => ['required', 'string', Password::min(8)->mixedCase()->numbers(), 'confirmed'],
             // Field petani (conditional)
             'kode_petani' => ['required_if:role,petani', 'nullable', 'string', 'max:20', 'unique:petani,kode_petani'],
             'nik' => ['nullable', 'string', 'max:30'],
@@ -131,7 +132,7 @@ class UserManagementController extends Controller
             'email' => ['nullable', 'email', Rule::unique('pengguna', 'email')->ignore($user->id)],
             'phone' => ['nullable', 'string', 'max:20'],
             'role' => ['required', 'in:admin,pengepul,petani'],
-            'password' => ['nullable', 'string', 'min:6', 'confirmed'],
+            'password' => ['nullable', 'string', Password::min(8)->mixedCase()->numbers(), 'confirmed'],
         ], [
             'username.unique' => 'Username sudah digunakan.',
             'email.unique' => 'Email sudah terdaftar.',
