@@ -104,7 +104,7 @@
                             <td class="py-3 px-4 text-center">
                                 <div class="flex items-center justify-center space-x-1">
                                     <a href="{{ route('pengepul.transaksi.show', $t) }}" class="p-1.5 rounded-lg bg-[#14532d]/10 hover:bg-[#14532d]/20 text-[#14532d] text-xs font-semibold">Detail</a>
-                                    <a href="{{ route('pengepul.transaksi.cetak', $t) }}" target="_blank" class="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">Nota</a>
+                                    <a href="{{ route('pengepul.transaksi.cetak', $t) }}" class="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">Nota</a>
                                 </div>
                             </td>
                         </tr>
@@ -157,7 +157,7 @@
                     @endif
                     <div class="flex items-center gap-2">
                         <a href="{{ route('pengepul.transaksi.show', $t) }}" class="px-4 py-2 rounded-lg bg-[#14532d] text-white text-xs font-bold min-h-11 inline-flex items-center justify-center">Detail</a>
-                        <a href="{{ route('pengepul.transaksi.cetak', $t) }}" target="_blank" class="px-4 py-2 rounded-lg border border-slate-300 text-slate-700 text-xs font-bold min-h-11 inline-flex items-center justify-center">Nota</a>
+                        <a href="{{ route('pengepul.transaksi.cetak', $t) }}" class="px-4 py-2 rounded-lg border border-slate-300 text-slate-700 text-xs font-bold min-h-11 inline-flex items-center justify-center">Nota</a>
                     </div>
                 </div>
             </div>
