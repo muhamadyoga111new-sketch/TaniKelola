@@ -29,7 +29,7 @@
         <form method="GET" action="{{ route('pengepul.laporan.index') }}" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-end">
             <div>
                 <label for="jenis" class="block text-xs font-semibold text-slate-700 mb-1">Jenis Laporan *</label>
-                <select id="jenis" name="jenis" onchange="this.form.submit()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-400 text-sm sm:text-xs focus:ring-2 focus:ring-[#15803d] font-medium min-h-11">
+                <select id="jenis" name="jenis" data-dropdown-custom onchange="this.form.submit()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-400 text-sm sm:text-xs focus:ring-2 focus:ring-[#15803d] font-medium min-h-11">
                     <option value="kewajiban" {{ $jenisLaporan === 'kewajiban' ? 'selected' : '' }}>Rekap Kewajiban & Piutang Petani</option>
                     <option value="transaksi" {{ $jenisLaporan === 'transaksi' ? 'selected' : '' }}>Rekap Transaksi Penjualan Panen</option>
                     <option value="modal" {{ $jenisLaporan === 'modal' ? 'selected' : '' }}>Rekap Pemberian Modal Tani</option>
@@ -49,7 +49,7 @@
             @else
                 <div class="sm:col-span-2">
                     <label for="petani_id" class="block text-xs font-semibold text-slate-700 mb-1">Filter Petani Spesifik</label>
-                    <select id="petani_id" name="petani_id" onchange="this.form.submit()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-400 text-sm sm:text-xs focus:ring-2 focus:ring-[#15803d] min-h-11">
+                    <select id="petani_id" name="petani_id" data-dropdown-custom onchange="this.form.submit()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-400 text-sm sm:text-xs focus:ring-2 focus:ring-[#15803d] min-h-11">
                         <option value="">Semua Petani Mitra</option>
                         @foreach($petanis as $p)
                             <option value="{{ $p->id }}" {{ $petaniId == $p->id ? 'selected' : '' }}>
