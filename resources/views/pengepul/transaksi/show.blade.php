@@ -210,12 +210,12 @@
                     <span>Unduh PDF</span>
                 </a>
 
-                <a href="{{ route('pengepul.transaksi.cetak', [$transaksi, 'print' => 1, 'autoprint' => 1]) }}" target="_blank" class="order-2 sm:order-none w-full sm:w-auto px-4 py-2.5 sm:py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 font-bold text-xs flex items-center justify-center space-x-1.5 transition shadow-sm min-h-11">
+                <a href="{{ route('pengepul.transaksi.cetak', [$transaksi, 'print' => 1, 'autoprint' => 1]) }}" class="order-2 sm:order-none w-full sm:w-auto px-4 py-2.5 sm:py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 font-bold text-xs flex items-center justify-center space-x-1.5 transition shadow-sm min-h-11">
                     <svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
                     <span>Cetak</span>
                 </a>
 
-                <a href="{{ route('pengepul.transaksi.cetak', [$transaksi, 'struk' => 1, 'autoprint' => 1]) }}" target="_blank" class="order-3 sm:order-none w-full sm:w-auto px-4 py-2.5 sm:py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 font-bold text-xs flex items-center justify-center space-x-1.5 transition shadow-sm min-h-11">
+                <a href="{{ route('pengepul.transaksi.cetak', [$transaksi, 'struk' => 1, 'autoprint' => 1]) }}" class="order-3 sm:order-none w-full sm:w-auto px-4 py-2.5 sm:py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 font-bold text-xs flex items-center justify-center space-x-1.5 transition shadow-sm min-h-11">
                     <svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>
                     <span>Cetak Struk</span>
                 </a>
