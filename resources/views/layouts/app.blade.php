@@ -125,7 +125,6 @@
 
     {{-- Panel "Lainnya" di bawah floating pill, laptop saja. --}}
     <div id="pillMorePanel" class="fixed top-[76px] left-1/2 -translate-x-1/2 z-50 w-72 rounded-lg bg-white border border-slate-200 shadow-xl p-2" style="display:none;">
-        <p class="px-3 pt-2 pb-1 text-[11px] font-bold uppercase tracking-wider text-slate-600">{{ auth()->user()->name ?? '' }} &middot; {{ auth()->user()->role ?? '' }}</p>
         @if(auth()->user()->role === 'pengepul')
             <a href="{{ route('pengepul.komoditas.index') }}" class="block px-3 py-2 rounded-md text-sm font-medium text-slate-700 hover:bg-[#f7faf7]">Komoditas Sayur</a>
             <a href="{{ route('pengepul.wa_log.index') }}" class="block px-3 py-2 rounded-md text-sm font-medium text-slate-700 hover:bg-[#f7faf7]">WhatsApp Gateway</a>
