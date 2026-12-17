@@ -20,12 +20,12 @@
                     {{ $totalPetani }} petani aktif.
                 </p>
             </div>
-            <div class="flex shrink-0 flex-col gap-2 sm:items-end">
-                <div class="flex flex-wrap gap-2">
-                    <a href="{{ route('pengepul.transaksi.create', ['dari' => 'beranda']) }}" class="inline-flex items-center px-4 py-2.5 rounded-md bg-[#eab308] text-[#14532d] text-sm font-extrabold hover:bg-[#facc15] transition min-h-11">Catat Panen</a>
-                    <a href="{{ route('pengepul.modal.create', ['dari' => 'beranda']) }}" class="inline-flex items-center px-4 py-2.5 rounded-md border border-white/60 text-white text-sm font-bold hover:bg-white/10 transition min-h-11">Beri Modal</a>
+            <div class="flex w-full shrink-0 flex-col gap-2 sm:w-auto sm:flex-none sm:items-end">
+                <div class="grid w-full grid-cols-3 gap-2 sm:flex sm:w-auto sm:grid-cols-none">
+                    <a href="{{ route('pengepul.transaksi.create', ['dari' => 'beranda']) }}" class="inline-flex w-full shrink-0 items-center justify-center text-center px-1 py-2.5 rounded-md text-xs tracking-tight whitespace-nowrap transition min-h-11 sm:w-auto sm:px-5 sm:text-sm sm:tracking-normal bg-[#eab308] text-[#14532d] font-extrabold hover:bg-[#facc15]">Catat Panen</a>
+                    <a href="{{ route('pengepul.modal.create', ['dari' => 'beranda']) }}" class="inline-flex w-full shrink-0 items-center justify-center text-center px-1 py-2.5 rounded-md text-xs tracking-tight whitespace-nowrap transition min-h-11 sm:w-auto sm:px-5 sm:text-sm sm:tracking-normal bg-white text-[#14532d] font-bold hover:bg-emerald-50">Beri Modal</a>
+                    <a href="{{ route('pengepul.pembayaran.create', ['dari' => 'beranda']) }}" class="inline-flex w-full shrink-0 items-center justify-center text-center px-1 py-2.5 rounded-md text-xs tracking-tight whitespace-nowrap transition min-h-11 sm:w-auto sm:px-5 sm:text-sm sm:tracking-normal bg-white text-[#14532d] font-bold hover:bg-emerald-50">Bayar Tunai</a>
                 </div>
-                <a href="{{ route('pengepul.pembayaran.create', ['dari' => 'beranda']) }}" class="inline-flex min-h-11 items-center text-xs font-bold text-[#eab308] hover:underline">Bayar tunai &rarr;</a>
             </div>
         </div>
     </section>
