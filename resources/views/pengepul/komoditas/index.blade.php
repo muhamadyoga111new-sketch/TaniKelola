@@ -2,17 +2,20 @@
 
 @section('title', 'Komoditas Sayuran')
 @section('page_title', 'Komoditas Sayuran')
-@section('page_subtitle', $komoditas->count() . ' jenis komoditas sayuran mitra pengepul')
+@section('page_subtitle', $totalKomoditas . ' jenis komoditas sayuran mitra pengepul')
 
 @section('content')
 <div class="space-y-4 sm:space-y-6">
 
-    {{-- Baris aksi: penjelasan harga referensi dan CTA tambah, pola halaman daftar lain. --}}
-    <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <p class="text-xs text-slate-600 max-w-xl leading-relaxed">
-            Harga referensi dipakai sebagai saran awal saat penimbangan panen dan dapat disesuaikan pada setiap transaksi.
-        </p>
-        <a href="{{ route('pengepul.komoditas.create') }}" class="w-full sm:w-auto inline-flex items-center justify-center space-x-2 px-4 py-2.5 rounded-xl bg-[#eab308] hover:bg-[#facc15] text-[#1a2e22] font-extrabold text-xs shadow-md transition shrink-0 min-h-11">
+    {{-- Pencarian dan CTA tambah, pola halaman petani. --}}
+    <div class="bg-white p-4 sm:p-5 rounded-2xl sm:rounded-3xl border border-slate-200/80 shadow-xs space-y-3 sm:space-y-0 sm:flex sm:items-center sm:justify-between sm:gap-4">
+        <form method="GET" action="{{ route('pengepul.komoditas.index') }}" class="flex-1 max-w-md relative">
+            <input aria-label="Cari komoditas" type="text" name="search" value="{{ $search }}" placeholder="Cari nama atau kategori komoditas..."
+                class="w-full pl-9 pr-4 py-2 rounded-xl border border-slate-200 text-base sm:text-xs focus:ring-2 focus:ring-[#15803d] min-h-11">
+            <svg aria-hidden="true" class="w-4 h-4 text-slate-500 absolute left-3 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </form>
+
+        <a href="{{ route('pengepul.komoditas.create') }}" class="w-full sm:w-auto inline-flex items-center justify-center space-x-2 px-4 py-2.5 rounded-xl bg-[#eab308] hover:bg-[#facc15] text-[#1a2e22] font-extrabold text-xs shadow-md transition min-h-11">
             <svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
             <span>Tambah Komoditas</span>
         </a>
@@ -58,12 +61,18 @@
                     @empty
                         <tr>
                             <td colspan="4" class="py-12 px-4 text-center">
-                                <p class="text-sm font-bold text-slate-800">Belum ada komoditas</p>
-                                <p class="text-xs text-slate-600 mt-1">Tambahkan jenis sayuran yang dibeli dari petani mitra, lengkap dengan harga referensinya.</p>
-                                <a href="{{ route('pengepul.komoditas.create') }}" class="mt-4 inline-flex items-center justify-center space-x-2 px-4 py-2.5 rounded-xl bg-[#eab308] hover:bg-[#facc15] text-[#1a2e22] font-extrabold text-xs shadow-md transition min-h-11">
-                                    <svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-                                    <span>Tambah Komoditas</span>
-                                </a>
+                                @if($search)
+                                    <p class="text-sm font-bold text-slate-800">Komoditas tidak ditemukan</p>
+                                    <p class="text-xs text-slate-600 mt-1">Tidak ada komoditas yang cocok dengan pencarian &ldquo;{{ $search }}&rdquo;.</p>
+                                    <a href="{{ route('pengepul.komoditas.index') }}" class="mt-4 inline-flex items-center justify-center px-4 py-2.5 rounded-xl border border-[#14532d] text-[#14532d] hover:bg-[#14532d]/5 font-extrabold text-xs transition min-h-11">Tampilkan Semua Komoditas</a>
+                                @else
+                                    <p class="text-sm font-bold text-slate-800">Belum ada komoditas</p>
+                                    <p class="text-xs text-slate-600 mt-1">Tambahkan jenis sayuran yang dibeli dari petani mitra, lengkap dengan harga referensinya.</p>
+                                    <a href="{{ route('pengepul.komoditas.create') }}" class="mt-4 inline-flex items-center justify-center space-x-2 px-4 py-2.5 rounded-xl bg-[#eab308] hover:bg-[#facc15] text-[#1a2e22] font-extrabold text-xs shadow-md transition min-h-11">
+                                        <svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                                        <span>Tambah Komoditas</span>
+                                    </a>
+                                @endif
                             </td>
                         </tr>
                     @endforelse
@@ -101,12 +110,18 @@
             </div>
         @empty
             <div class="py-12 px-4 text-center bg-white rounded-xl border border-slate-200/80">
-                <p class="text-sm font-bold text-slate-800">Belum ada komoditas</p>
-                <p class="text-xs text-slate-600 mt-1">Tambahkan jenis sayuran yang dibeli dari petani mitra, lengkap dengan harga referensinya.</p>
-                <a href="{{ route('pengepul.komoditas.create') }}" class="mt-4 inline-flex items-center justify-center space-x-2 px-4 py-2.5 rounded-xl bg-[#eab308] hover:bg-[#facc15] text-[#1a2e22] font-extrabold text-xs shadow-md transition min-h-11">
-                    <svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-                    <span>Tambah Komoditas</span>
-                </a>
+                @if($search)
+                    <p class="text-sm font-bold text-slate-800">Komoditas tidak ditemukan</p>
+                    <p class="text-xs text-slate-600 mt-1">Tidak ada komoditas yang cocok dengan pencarian &ldquo;{{ $search }}&rdquo;.</p>
+                    <a href="{{ route('pengepul.komoditas.index') }}" class="mt-4 inline-flex items-center justify-center px-4 py-2.5 rounded-xl border border-[#14532d] text-[#14532d] font-extrabold text-xs transition min-h-11">Tampilkan Semua Komoditas</a>
+                @else
+                    <p class="text-sm font-bold text-slate-800">Belum ada komoditas</p>
+                    <p class="text-xs text-slate-600 mt-1">Tambahkan jenis sayuran yang dibeli dari petani mitra, lengkap dengan harga referensinya.</p>
+                    <a href="{{ route('pengepul.komoditas.create') }}" class="mt-4 inline-flex items-center justify-center space-x-2 px-4 py-2.5 rounded-xl bg-[#eab308] hover:bg-[#facc15] text-[#1a2e22] font-extrabold text-xs shadow-md transition min-h-11">
+                        <svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                        <span>Tambah Komoditas</span>
+                    </a>
+                @endif
             </div>
         @endforelse
     </div>

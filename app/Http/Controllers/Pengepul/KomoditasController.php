@@ -8,10 +8,24 @@ use Illuminate\Http\Request;
 
 class KomoditasController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $komoditas = Komoditas::orderBy('kategori')->orderBy('nama_komoditas')->get();
-        return view('pengepul.komoditas.index', compact('komoditas'));
+        $search = $request->query('search');
+
+        $query = Komoditas::query();
+
+        if ($search) {
+            $query->where(function ($q) use ($search) {
+                $q->where('nama_komoditas', 'like', "%{$search}%")
+                  ->orWhere('kategori', 'like', "%{$search}%")
+                  ->orWhere('deskripsi', 'like', "%{$search}%");
+            });
+        }
+
+        $komoditas = $query->orderBy('kategori')->orderBy('nama_komoditas')->get();
+        $totalKomoditas = Komoditas::count();
+
+        return view('pengepul.komoditas.index', compact('komoditas', 'totalKomoditas', 'search'));
     }
 
     public function create()
