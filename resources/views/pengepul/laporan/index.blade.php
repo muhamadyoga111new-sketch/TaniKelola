@@ -24,40 +24,6 @@
 @endphp
 <div class="space-y-4 sm:space-y-6">
 
-    {{-- Banner identitas: hijau tua solid, garis emas, judul mengikuti jenis laporan. --}}
-    <div class="rounded-2xl bg-[#14532d] border-b-4 border-[#eab308] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-            <h3 class="font-bold text-base text-white">
-                @if($jenisLaporan === 'kewajiban')
-                    Laporan Rekapitulasi Kewajiban & Piutang Petani
-                @elseif($jenisLaporan === 'transaksi')
-                    Laporan Rekapitulasi Penjualan Panen
-                @else
-                    Laporan Rekapitulasi Pemberian Modal Tani
-                @endif
-            </h3>
-            <p class="text-xs text-white/80 mt-0.5 max-w-xl leading-relaxed">
-                @if($jenisLaporan === 'kewajiban')
-                    Sisa kewajiban petani mitra
-                @elseif($jenisLaporan === 'transaksi')
-                    Transaksi penjualan panen pada periode {{ \Carbon\Carbon::parse($startDate)->format('d/m/Y') }} - {{ \Carbon\Carbon::parse($endDate)->format('d/m/Y') }}
-                @else
-                    Pemberian modal tani pada periode {{ \Carbon\Carbon::parse($startDate)->format('d/m/Y') }} - {{ \Carbon\Carbon::parse($endDate)->format('d/m/Y') }}
-                @endif
-            </p>
-        </div>
-        <div class="flex gap-2 w-full sm:w-auto shrink-0">
-            <a href="{{ route('pengepul.laporan.cetak', request()->query()) }}" class="flex-1 sm:flex-none inline-flex items-center justify-center space-x-2 px-4 py-2.5 rounded-xl bg-white hover:bg-[#e8f3ec] text-[#14532d] font-bold text-xs transition min-h-11 whitespace-nowrap">
-                <svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
-                <span>Cetak</span>
-            </a>
-            <a href="{{ route('pengepul.laporan.pdf', request()->query()) }}" class="flex-1 sm:flex-none inline-flex items-center justify-center space-x-2 px-4 py-2.5 rounded-xl bg-[#eab308] hover:bg-[#facc15] text-[#14532d] font-extrabold text-xs shadow-md transition min-h-11 whitespace-nowrap">
-                <svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-                <span>Unduh PDF</span>
-            </a>
-        </div>
-    </div>
-
     {{-- Filter --}}
     <div class="bg-white p-4 sm:p-6 rounded-2xl border border-slate-200 shadow-xs">
         <form method="GET" action="{{ route('pengepul.laporan.index') }}" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-end">
@@ -93,6 +59,16 @@
                     </select>
                 </div>
             @endif
+            <div class="flex gap-2 sm:col-span-2 lg:col-span-1">
+                <a href="{{ route('pengepul.laporan.cetak', request()->query()) }}" class="flex-1 inline-flex items-center justify-center space-x-2 px-4 py-2.5 rounded-xl bg-[#14532d] hover:bg-[#166534] text-white font-bold text-xs transition min-h-11 whitespace-nowrap">
+                    <svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+                    <span>Cetak</span>
+                </a>
+                <a href="{{ route('pengepul.laporan.pdf', request()->query()) }}" class="flex-1 inline-flex items-center justify-center space-x-2 px-4 py-2.5 rounded-xl bg-[#eab308] hover:bg-[#facc15] text-[#14532d] font-extrabold text-xs shadow-md transition min-h-11 whitespace-nowrap">
+                    <svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                    <span>Unduh PDF</span>
+                </a>
+            </div>
         </form>
     </div>
 
