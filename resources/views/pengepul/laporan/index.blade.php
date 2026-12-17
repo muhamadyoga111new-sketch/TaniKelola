@@ -146,10 +146,10 @@
                             <tr class="hover:bg-slate-50/70 transition">
                                 <td class="py-3 px-4 text-slate-600 text-xs">{{ $i + 1 }}</td>
                                 <td class="py-3 px-4 font-bold text-xs text-[#14532d]">{{ $row->nama_petani }}</td>
-                                <td class="py-3 px-4 text-xs text-slate-600">{{ $row->no_wa }}</td>
-                                <td class="py-3 px-4 text-right text-xs font-medium">Rp {{ number_format($row->total_modal, 0, ',', '.') }}</td>
-                                <td class="py-3 px-4 text-right text-xs font-medium text-[#15803d]">Rp {{ number_format($potonganPanen, 0, ',', '.') }}</td>
-                                <td class="py-3 px-4 text-right text-xs font-medium text-[#15803d]">Rp {{ number_format($bayarTunai, 0, ',', '.') }}</td>
+                                <td class="py-3 px-4 text-xs text-slate-800">{{ $row->no_wa }}</td>
+                                <td class="py-3 px-4 text-right text-xs font-medium text-slate-800">Rp {{ number_format($row->total_modal, 0, ',', '.') }}</td>
+                                <td class="py-3 px-4 text-right text-xs font-medium text-slate-800">Rp {{ number_format($potonganPanen, 0, ',', '.') }}</td>
+                                <td class="py-3 px-4 text-right text-xs font-medium text-slate-800">Rp {{ number_format($bayarTunai, 0, ',', '.') }}</td>
                                 <td class="py-3 px-4 text-right text-xs font-bold text-slate-800">Rp {{ number_format($row->total_terbayar, 0, ',', '.') }}</td>
                                 <td class="py-3 px-4 text-right text-xs font-black {{ $row->sisa_kewajiban > 0 ? 'text-rose-700' : 'text-[#15803d]' }}">Rp {{ number_format($row->sisa_kewajiban, 0, ',', '.') }}</td>
                             </tr>
@@ -172,8 +172,8 @@
                         <tr>
                             <td colspan="3" class="py-3 px-4 text-slate-700">TOTAL KESELURUHAN:</td>
                             <td class="py-3 px-4 text-right text-slate-900">Rp {{ number_format($sumModal, 0, ',', '.') }}</td>
-                            <td class="py-3 px-4 text-right text-[#14532d]">Rp {{ number_format($sumPotongan, 0, ',', '.') }}</td>
-                            <td class="py-3 px-4 text-right text-[#14532d]">Rp {{ number_format($sumTunai, 0, ',', '.') }}</td>
+                            <td class="py-3 px-4 text-right text-slate-900">Rp {{ number_format($sumPotongan, 0, ',', '.') }}</td>
+                            <td class="py-3 px-4 text-right text-slate-900">Rp {{ number_format($sumTunai, 0, ',', '.') }}</td>
                             <td class="py-3 px-4 text-right text-slate-900">Rp {{ number_format($sumPotongan + $sumTunai, 0, ',', '.') }}</td>
                             <td class="py-3 px-4 text-right text-rose-700 font-black">Rp {{ number_format($sumSisa, 0, ',', '.') }}</td>
                         </tr>
@@ -204,9 +204,9 @@
                                         <div>{{ $d->komoditas->nama_komoditas }}: {{ rtrim(rtrim(number_format($d->jumlah_panen, 3, ',', '.'), '0'), ',') }} {{ $d->komoditas->satuan }} × Rp {{ number_format($d->harga_beli, 0, ',', '.') }}</div>
                                     @endforeach
                                 </td>
-                                <td class="py-3 px-4 text-right text-xs font-medium">Rp {{ number_format($trx->total_bruto, 0, ',', '.') }}</td>
-                                <td class="py-3 px-4 text-right text-xs font-bold text-rose-700">-Rp {{ number_format($trx->potongan_kewajiban, 0, ',', '.') }}</td>
-                                <td class="py-3 px-4 text-right text-xs font-black text-[#15803d]">Rp {{ number_format($trx->uang_diterima_petani, 0, ',', '.') }}</td>
+                                <td class="py-3 px-4 text-right text-xs font-medium text-slate-800">Rp {{ number_format($trx->total_bruto, 0, ',', '.') }}</td>
+                                <td class="py-3 px-4 text-right text-xs font-bold text-slate-800">-Rp {{ number_format($trx->potongan_kewajiban, 0, ',', '.') }}</td>
+                                <td class="py-3 px-4 text-right text-xs font-black text-slate-800">Rp {{ number_format($trx->uang_diterima_petani, 0, ',', '.') }}</td>
                             </tr>
                         @empty
                             <tr>
@@ -227,8 +227,8 @@
                         <tr>
                             <td colspan="3" class="py-3 px-4 text-slate-700">TOTAL:</td>
                             <td class="py-3 px-4 text-right text-slate-900">Rp {{ number_format($sumBruto, 0, ',', '.') }}</td>
-                            <td class="py-3 px-4 text-right text-rose-700">-Rp {{ number_format($sumPotong, 0, ',', '.') }}</td>
-                            <td class="py-3 px-4 text-right text-[#14532d] font-black">Rp {{ number_format($sumBersih, 0, ',', '.') }}</td>
+                            <td class="py-3 px-4 text-right text-slate-900">-Rp {{ number_format($sumPotong, 0, ',', '.') }}</td>
+                            <td class="py-3 px-4 text-right text-slate-900 font-black">Rp {{ number_format($sumBersih, 0, ',', '.') }}</td>
                         </tr>
                     </tfoot>
                 </table>
@@ -296,7 +296,7 @@
                     <div class="flex items-start justify-between gap-3">
                         <div class="min-w-0 flex-1">
                             <p class="text-sm font-bold text-[#14532d]">{{ $row->nama_petani }}</p>
-                            <p class="text-[10px] text-slate-600">{{ $row->no_wa }}</p>
+                            <p class="text-[10px] text-slate-800">{{ $row->no_wa }}</p>
                         </div>
                         <div class="text-right shrink-0">
                             <span class="text-[10px] text-slate-600 block">Sisa Kewajiban</span>
@@ -304,10 +304,10 @@
                         </div>
                     </div>
                     <dl class="mt-3 pt-3 border-t border-slate-100 space-y-1 text-xs">
-                        <div class="flex justify-between gap-3"><dt class="text-slate-600">Total Modal Diterima</dt><dd class="font-semibold">Rp {{ number_format($row->total_modal, 0, ',', '.') }}</dd></div>
-                        <div class="flex justify-between gap-3"><dt class="text-slate-600">Potongan Panen</dt><dd class="font-semibold text-[#15803d]">Rp {{ number_format($potonganPanen, 0, ',', '.') }}</dd></div>
-                        <div class="flex justify-between gap-3"><dt class="text-slate-600">Bayar Tunai</dt><dd class="font-semibold text-[#15803d]">Rp {{ number_format($bayarTunai, 0, ',', '.') }}</dd></div>
-                        <div class="flex justify-between gap-3"><dt class="text-slate-600">Total Terbayar</dt><dd class="font-bold">Rp {{ number_format($row->total_terbayar, 0, ',', '.') }}</dd></div>
+                        <div class="flex justify-between gap-3"><dt class="text-slate-600">Total Modal Diterima</dt><dd class="font-semibold text-slate-800">Rp {{ number_format($row->total_modal, 0, ',', '.') }}</dd></div>
+                        <div class="flex justify-between gap-3"><dt class="text-slate-600">Potongan Panen</dt><dd class="font-semibold text-slate-800">Rp {{ number_format($potonganPanen, 0, ',', '.') }}</dd></div>
+                        <div class="flex justify-between gap-3"><dt class="text-slate-600">Bayar Tunai</dt><dd class="font-semibold text-slate-800">Rp {{ number_format($bayarTunai, 0, ',', '.') }}</dd></div>
+                        <div class="flex justify-between gap-3"><dt class="text-slate-600">Total Terbayar</dt><dd class="font-bold text-slate-800">Rp {{ number_format($row->total_terbayar, 0, ',', '.') }}</dd></div>
                     </dl>
                 </div>
             @empty
@@ -332,7 +332,7 @@
                         </div>
                         <div class="text-right shrink-0">
                             <span class="text-[10px] text-slate-600 block">Uang Diterima</span>
-                            <span class="text-sm font-extrabold text-[#15803d]">Rp {{ number_format($trx->uang_diterima_petani, 0, ',', '.') }}</span>
+                            <span class="text-sm font-extrabold text-slate-800">Rp {{ number_format($trx->uang_diterima_petani, 0, ',', '.') }}</span>
                         </div>
                     </div>
                     <div class="mt-3 pt-3 border-t border-slate-100 text-xs text-slate-600 space-y-0.5">
@@ -341,8 +341,8 @@
                         @endforeach
                     </div>
                     <dl class="mt-3 pt-3 border-t border-slate-100 space-y-1 text-xs">
-                        <div class="flex justify-between gap-3"><dt class="text-slate-600">Nilai Bruto</dt><dd class="font-semibold">Rp {{ number_format($trx->total_bruto, 0, ',', '.') }}</dd></div>
-                        <div class="flex justify-between gap-3"><dt class="text-slate-600">Potongan Utang</dt><dd class="font-semibold text-rose-700">-Rp {{ number_format($trx->potongan_kewajiban, 0, ',', '.') }}</dd></div>
+                        <div class="flex justify-between gap-3"><dt class="text-slate-600">Nilai Bruto</dt><dd class="font-semibold text-slate-800">Rp {{ number_format($trx->total_bruto, 0, ',', '.') }}</dd></div>
+                        <div class="flex justify-between gap-3"><dt class="text-slate-600">Potongan Utang</dt><dd class="font-semibold text-slate-800">-Rp {{ number_format($trx->potongan_kewajiban, 0, ',', '.') }}</dd></div>
                     </dl>
                 </div>
             @empty
@@ -367,7 +367,7 @@
                         </div>
                         <div class="text-right shrink-0">
                             <span class="text-[10px] text-slate-600 block">Nominal Modal</span>
-                            <span class="text-sm font-extrabold text-[#14532d]">Rp {{ number_format($m->nominal, 0, ',', '.') }}</span>
+                            <span class="text-sm font-extrabold text-slate-800">Rp {{ number_format($m->nominal, 0, ',', '.') }}</span>
                         </div>
                     </div>
                     <dl class="mt-3 pt-3 border-t border-slate-100 space-y-1 text-xs">
