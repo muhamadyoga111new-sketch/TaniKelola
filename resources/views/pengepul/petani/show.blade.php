@@ -54,7 +54,7 @@
                 </div>
                 <div class="flex gap-3 py-1">
                     <span class="w-32 shrink-0 pt-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-600">Alamat</span>
-                    <span class="flex-1 min-w-0 text-xs font-bold text-slate-800 break-words">{{ $petani->alamat ?? 'Desa Bajuin' }}</span>
+                    <span class="flex-1 min-w-0 text-xs font-bold text-slate-800 break-words">{{ $petani->alamat ?? 'Alamat belum diisi' }}</span>
                 </div>
             </div>
         </div>

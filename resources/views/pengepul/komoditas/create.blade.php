@@ -40,10 +40,10 @@
 
             <div>
                 <label class="block text-xs font-semibold text-slate-700 mb-1">Harga Beli Standar (Rp) *</label>
-                <input type="text" id="hargaDisplay" value="{{ number_format(old('harga_pasar_default', 10000), 0, ',', '.') }}" required placeholder="0" oninput="formatHarga(this)"
+                <input type="text" id="hargaDisplay" value="{{ old('harga_pasar_default') !== null && old('harga_pasar_default') !== '' ? number_format(old('harga_pasar_default'), 0, ',', '.') : '' }}" required placeholder="Contoh: 10.000" oninput="formatHarga(this)"
                     class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-base sm:text-sm focus:ring-2 focus:ring-emerald-500 font-bold text-emerald-800">
                 @error('harga_pasar_default') <p class="text-rose-700 text-[11px] mt-1">{{ $message }}</p> @enderror
-                <input type="hidden" name="harga_pasar_default" id="hargaInput" value="{{ old('harga_pasar_default', 10000) }}">
+                <input type="hidden" name="harga_pasar_default" id="hargaInput" value="{{ old('harga_pasar_default') }}">
             </div>
 
             <div>

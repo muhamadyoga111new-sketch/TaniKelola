@@ -30,9 +30,15 @@
                 <span class="text-xs text-slate-500 font-mono font-medium block">NO. KWITANSI TUNAI</span>
                 <h3 class="text-xl font-black text-slate-900">{{ $pembayaran->kode_pembayaran }}</h3>
             </div>
-            <span class="px-3 py-1 rounded-full text-xs font-bold bg-[#14532d] text-white">
-                Lunas Kas / Tunai
-            </span>
+            @if($pembayaran->sisa_kewajiban_sesudah <= 0)
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-[#14532d] text-white">
+                    Lunas
+                </span>
+            @else
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-[#eab308]/15 text-[#92400e]">
+                    Cicilan Tunai
+                </span>
+            @endif
         </div>
 
         <div class="space-y-3 text-sm">

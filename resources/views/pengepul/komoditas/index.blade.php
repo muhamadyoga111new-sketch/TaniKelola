@@ -2,7 +2,7 @@
 
 @section('title', 'Master Komoditas Sayuran')
 @section('page_title', 'Komoditas Sayuran')
-@section('page_subtitle', '14 jenis komoditas sayuran yang dibeli oleh pengepul (Batasan Masalah Proposal)')
+@section('page_subtitle', $komoditas->count() . ' jenis komoditas sayuran mitra pengepul')
 
 @section('content')
 <div class="space-y-6">
@@ -33,7 +33,9 @@
                     </div>
 
                     <h4 class="font-bold text-slate-900 text-base mb-1">{{ $k->nama_komoditas }}</h4>
-                    <p class="text-xs text-slate-500 mb-4">{{ $k->deskripsi ?? 'Komoditas sayuran mitra' }}</p>
+                    @if($k->deskripsi)
+                        <p class="text-xs text-slate-500 mb-4">{{ $k->deskripsi }}</p>
+                    @endif
                 </div>
 
                 <div class="pt-3 border-t border-slate-100 flex items-center justify-between">

@@ -12,8 +12,7 @@
     <section class="rounded-lg bg-[#14532d] border-b-4 border-[#eab308] px-5 py-6 sm:px-7">
         <div class="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
             <div>
-                <p class="text-xs font-bold uppercase tracking-widest text-[#eab308]">Pengepul &middot; Bpk. Mohtar &mdash; Bajuin, Tanah Laut</p>
-                <p class="mt-1 text-xs text-white/70">{{ \Carbon\Carbon::now()->translatedFormat('l, d F Y') }}</p>
+                <p class="text-xs text-white/70">{{ \Carbon\Carbon::now()->translatedFormat('l, d F Y') }}</p>
                 <h2 class="mt-4 text-sm font-semibold text-white/85">Sisa utang petani, semua petani</h2>
                 <p class="mt-1 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Rp {{ number_format($totalSisaKewajiban, 0, ',', '.') }}</p>
                 <p class="mt-2 max-w-md text-xs leading-relaxed text-white/75">

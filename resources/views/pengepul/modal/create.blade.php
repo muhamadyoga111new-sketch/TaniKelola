@@ -83,7 +83,7 @@
 
             <div>
                 <label class="block text-xs font-semibold text-slate-700 mb-1">Kategori Kebutuhan Budidaya *</label>
-                <input type="text" name="kategori_kebutuhan" id="kategoriInput" value="{{ old('kategori_kebutuhan', 'Pupuk & Nutrisi') }}" required
+                <input type="text" name="kategori_kebutuhan" id="kategoriInput" value="{{ old('kategori_kebutuhan') }}" placeholder="Pilih kategori di bawah atau ketik sendiri" required
                     class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-base sm:text-sm focus:ring-2 focus:ring-[#15803d] focus:border-transparent">
                 @error('kategori_kebutuhan') <p class="text-rose-700 text-[11px] mt-1">{{ $message }}</p> @enderror
                 <div class="flex flex-wrap gap-1.5 mt-2">
@@ -126,8 +126,8 @@
             <div class="p-4 rounded-2xl bg-white border border-slate-200 border-l-4 border-l-[#eab308] flex items-start space-x-3">
                 <input type="checkbox" name="kirim_wa" value="1" id="kirimWa" checked class="mt-1 rounded border-slate-400 text-[#14532d] focus:ring-[#15803d]">
                 <label for="kirimWa" class="text-xs text-slate-700 cursor-pointer">
-                    <strong class="block font-bold text-slate-900">Kirim Bukti via WhatsApp</strong>
-                    <span class="text-slate-500">Mode simulasi &mdash; pesan hanya tercatat di log, belum terkirim ke petani. WhatsApp live dipasang di tahap akhir.</span>
+                    <strong class="block font-bold text-slate-900">Catat notifikasi WhatsApp</strong>
+                    <span class="text-slate-500">Mode simulasi: pesan hanya masuk log dan belum terkirim ke petani.</span>
                 </label>
             </div>
 

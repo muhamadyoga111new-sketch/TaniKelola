@@ -53,7 +53,7 @@
                         <tr class="hover:bg-slate-50/70 transition">
                             <td class="py-3 px-4">
                                 <a href="{{ route('pengepul.petani.show', $petani) }}" class="text-[#14532d] hover:underline font-bold text-xs">{{ $petani->nama_petani }}</a>
-                                <span class="block text-[11px] text-slate-600">{{ $petani->alamat ?? 'Desa Bajuin' }}</span>
+                                <span class="block text-[11px] text-slate-600">{{ $petani->alamat ?? 'Alamat belum diisi' }}</span>
                             </td>
                             <td class="py-3 px-4 text-xs text-slate-600">{{ $petani->no_wa }}</td>
                             <td class="py-3 px-4 text-right text-xs font-medium text-slate-800">Rp {{ number_format($petani->total_modal, 0, ',', '.') }}</td>
@@ -97,7 +97,7 @@
                 <div class="flex items-center justify-between mb-2">
                     <div class="min-w-0 flex-1">
                         <a href="{{ route('pengepul.petani.show', $petani) }}" class="text-sm font-bold text-[#14532d] hover:underline truncate block">{{ $petani->nama_petani }}</a>
-                        <p class="text-[10px] text-slate-600">{{ $petani->alamat ?? 'Desa Bajuin' }} &bull; {{ $petani->no_wa }}</p>
+                        <p class="text-[10px] text-slate-600">{{ $petani->alamat ?? 'Alamat belum diisi' }} &bull; {{ $petani->no_wa }}</p>
                     </div>
                     <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold {{ $petani->status === 'aktif' ? 'bg-[#14532d]/10 text-[#14532d]' : 'bg-slate-100 text-slate-600' }} shrink-0 ml-2">
                         {{ ucfirst($petani->status) }}

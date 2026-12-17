@@ -81,8 +81,8 @@
             <div class="p-4 rounded-2xl bg-white border border-slate-200 border-l-4 border-l-[#eab308] flex items-start space-x-3">
                 <input type="checkbox" name="kirim_wa" value="1" id="kirimWa" checked class="mt-1 rounded text-[#14532d] focus:ring-[#15803d]">
                 <label for="kirimWa" class="text-xs text-slate-700 cursor-pointer">
-                    <strong class="block font-bold text-slate-900">Kirim Kwitansi via WhatsApp</strong>
-                    <span class="text-slate-500">Mode simulasi &mdash; pesan hanya tercatat di log, belum terkirim ke petani. WhatsApp live dipasang di tahap akhir.</span>
+                    <strong class="block font-bold text-slate-900">Catat notifikasi WhatsApp</strong>
+                    <span class="text-slate-500">Mode simulasi: pesan hanya masuk log dan belum terkirim ke petani.</span>
                 </label>
             </div>
 

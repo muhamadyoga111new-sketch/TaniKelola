@@ -65,7 +65,15 @@
                         Laporan Rekapitulasi Pemberian Modal Tani (Periode: {{ \Carbon\Carbon::parse($startDate)->format('d/m/Y') }} - {{ \Carbon\Carbon::parse($endDate)->format('d/m/Y') }})
                     @endif
                 </h3>
-                <p class="text-xs text-slate-500 hidden sm:block">Data petani mitra aktif</p>
+                <p class="text-xs text-slate-500 hidden sm:block">
+                    @if($jenisLaporan === 'kewajiban')
+                        Sisa kewajiban petani mitra
+                    @elseif($jenisLaporan === 'transaksi')
+                        Transaksi penjualan panen pada periode terpilih
+                    @else
+                        Pemberian modal tani pada periode terpilih
+                    @endif
+                </p>
             </div>
         </div>
 

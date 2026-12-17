@@ -103,7 +103,7 @@
                 <span class="font-bold text-slate-500 uppercase tracking-wider block mb-1">Petani Penjual:</span>
                 <p class="text-sm font-bold text-slate-900">{{ $transaksi->petani->nama_petani }}</p>
                 <p class="text-slate-500">WA: {{ $transaksi->petani->no_wa }}</p>
-                <p class="text-slate-500 mt-0.5">{{ $transaksi->petani->alamat ?? 'Desa Bajuin' }}</p>
+                <p class="text-slate-500 mt-0.5">{{ $transaksi->petani->alamat ?? 'Alamat belum diisi' }}</p>
             </div>
 
             <div class="p-4 rounded-2xl bg-[#f7faf7] border border-slate-200 border-l-4 border-l-[#eab308]">
@@ -201,7 +201,7 @@
                 <form action="{{ route('pengepul.transaksi.kirim_wa', $transaksi) }}" method="POST" class="w-full sm:w-auto order-4 sm:order-none">
                     @csrf
                     <button type="submit" class="w-full sm:w-auto px-3.5 py-2.5 sm:py-2 rounded-xl bg-white hover:bg-[#f7faf7] text-[#14532d] border border-[#14532d]/30 font-bold text-xs transition flex items-center justify-center min-h-11">
-                        Kirim Ulang Notifikasi WhatsApp
+                        Catat Ulang Notifikasi WhatsApp
                     </button>
                 </form>
 

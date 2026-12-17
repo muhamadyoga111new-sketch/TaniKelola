@@ -16,18 +16,22 @@
                 </span>
                 <h3 class="text-2xl font-black tracking-tight">Halo, {{ $petani->nama_petani }}!</h3>
                 <p class="text-xs text-emerald-200/90 mt-1">
-                    Kode Petani: <strong class="font-mono">{{ $petani->kode_petani }}</strong> &bull; Lahan: {{ $petani->luas_lahan ?? 'Bajuin' }} &bull; Komoditas: {{ $petani->komoditas_utama ?? 'Sayuran' }}
+                    Kode Petani: <strong class="font-mono">{{ $petani->kode_petani }}</strong> &bull; Lahan: {{ $petani->luas_lahan ?? 'belum diisi' }} &bull; Komoditas: {{ $petani->komoditas_utama ?? 'belum diisi' }}
                 </p>
             </div>
 
             <!-- Quick WhatsApp Hubungi Pengepul -->
-            @if($pengepul)
-                <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $pengepul->phone ?? '081234567890') }}?text=Halo%20Bapak%20Mohtar,%20saya%20{{ urlencode($petani->nama_petani) }}%20ingin%20bertanya%20mengenai%20transaksi/modal%20tani"
-                    target="_blank"
+            @if($pengepul && $pengepul->phone)
+                <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $pengepul->phone) }}?text=Halo%20Bapak%20Mohtar,%20saya%20{{ urlencode($petani->nama_petani) }}%20ingin%20bertanya%20mengenai%20transaksi/modal%20tani"
+                    target="_blank" rel="noopener"
                     class="inline-flex items-center space-x-2 px-4 py-3 rounded-2xl bg-white text-emerald-950 font-extrabold text-xs shadow-md hover:bg-emerald-50 transition shrink-0">
                     <span>💬</span>
                     <span>Hubungi Pengepul (Bpk. Mohtar)</span>
                 </a>
+            @elseif($pengepul)
+                <span class="inline-flex items-center px-4 py-3 rounded-2xl bg-white/10 text-emerald-100 border border-emerald-400/30 font-semibold text-xs shrink-0">
+                    Nomor WA pengepul belum diisi
+                </span>
             @endif
         </div>
     </div>
