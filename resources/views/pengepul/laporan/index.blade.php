@@ -169,13 +169,13 @@
                             @endphp
                             <tr class="hover:bg-slate-50/70 transition">
                                 <td class="py-3 px-4 text-slate-600 text-xs">{{ $i + 1 }}</td>
-                                <td class="py-3 px-4 font-bold text-[#14532d]">{{ $row->nama_petani }}</td>
+                                <td class="py-3 px-4 font-bold text-xs text-[#14532d]">{{ $row->nama_petani }}</td>
                                 <td class="py-3 px-4 text-xs text-slate-600">{{ $row->no_wa }}</td>
-                                <td class="py-3 px-4 text-right font-medium">Rp {{ number_format($row->total_modal, 0, ',', '.') }}</td>
-                                <td class="py-3 px-4 text-right font-medium text-[#15803d]">Rp {{ number_format($potonganPanen, 0, ',', '.') }}</td>
-                                <td class="py-3 px-4 text-right font-medium text-[#15803d]">Rp {{ number_format($bayarTunai, 0, ',', '.') }}</td>
-                                <td class="py-3 px-4 text-right font-bold text-slate-800">Rp {{ number_format($row->total_terbayar, 0, ',', '.') }}</td>
-                                <td class="py-3 px-4 text-right font-black {{ $row->sisa_kewajiban > 0 ? 'text-rose-700' : 'text-[#15803d]' }}">Rp {{ number_format($row->sisa_kewajiban, 0, ',', '.') }}</td>
+                                <td class="py-3 px-4 text-right text-xs font-medium">Rp {{ number_format($row->total_modal, 0, ',', '.') }}</td>
+                                <td class="py-3 px-4 text-right text-xs font-medium text-[#15803d]">Rp {{ number_format($potonganPanen, 0, ',', '.') }}</td>
+                                <td class="py-3 px-4 text-right text-xs font-medium text-[#15803d]">Rp {{ number_format($bayarTunai, 0, ',', '.') }}</td>
+                                <td class="py-3 px-4 text-right text-xs font-bold text-slate-800">Rp {{ number_format($row->total_terbayar, 0, ',', '.') }}</td>
+                                <td class="py-3 px-4 text-right text-xs font-black {{ $row->sisa_kewajiban > 0 ? 'text-rose-700' : 'text-[#15803d]' }}">Rp {{ number_format($row->sisa_kewajiban, 0, ',', '.') }}</td>
                             </tr>
                         @empty
                             <tr>
@@ -218,19 +218,19 @@
                     <tbody class="divide-y divide-slate-100">
                         @forelse($dataLaporan as $trx)
                             <tr class="hover:bg-slate-50/70 transition">
-                                <td class="py-3 px-4 font-semibold text-slate-900">
+                                <td class="py-3 px-4 text-xs font-semibold text-slate-900">
                                     {{ $trx->nomor_transaksi }}
-                                    <span class="block text-xs text-slate-600 font-normal">{{ \Carbon\Carbon::parse($trx->tanggal_transaksi)->translatedFormat('d M Y') }}</span>
+                                    <span class="block text-[11px] text-slate-600 font-normal">{{ \Carbon\Carbon::parse($trx->tanggal_transaksi)->translatedFormat('d M Y') }}</span>
                                 </td>
-                                <td class="py-3 px-4 font-bold text-[#14532d]">{{ $trx->petani->nama_petani }}</td>
+                                <td class="py-3 px-4 text-xs font-bold text-[#14532d]">{{ $trx->petani->nama_petani }}</td>
                                 <td class="py-3 px-4 text-xs text-slate-600">
                                     @foreach($trx->details as $d)
                                         <div>{{ $d->komoditas->nama_komoditas }}: {{ rtrim(rtrim(number_format($d->jumlah_panen, 3, ',', '.'), '0'), ',') }} {{ $d->komoditas->satuan }} × Rp {{ number_format($d->harga_beli, 0, ',', '.') }}</div>
                                     @endforeach
                                 </td>
-                                <td class="py-3 px-4 text-right font-medium">Rp {{ number_format($trx->total_bruto, 0, ',', '.') }}</td>
-                                <td class="py-3 px-4 text-right font-bold text-rose-700">-Rp {{ number_format($trx->potongan_kewajiban, 0, ',', '.') }}</td>
-                                <td class="py-3 px-4 text-right font-black text-[#15803d]">Rp {{ number_format($trx->uang_diterima_petani, 0, ',', '.') }}</td>
+                                <td class="py-3 px-4 text-right text-xs font-medium">Rp {{ number_format($trx->total_bruto, 0, ',', '.') }}</td>
+                                <td class="py-3 px-4 text-right text-xs font-bold text-rose-700">-Rp {{ number_format($trx->potongan_kewajiban, 0, ',', '.') }}</td>
+                                <td class="py-3 px-4 text-right text-xs font-black text-[#15803d]">Rp {{ number_format($trx->uang_diterima_petani, 0, ',', '.') }}</td>
                             </tr>
                         @empty
                             <tr>
@@ -270,17 +270,17 @@
                     <tbody class="divide-y divide-slate-100">
                         @forelse($dataLaporan as $m)
                             <tr class="hover:bg-slate-50/70 transition">
-                                <td class="py-3 px-4 font-semibold text-slate-900">
+                                <td class="py-3 px-4 text-xs font-semibold text-slate-900">
                                     {{ $m->kode_modal }}
-                                    <span class="block text-xs text-slate-600 font-normal">{{ \Carbon\Carbon::parse($m->tanggal_pemberian)->translatedFormat('d M Y') }}</span>
+                                    <span class="block text-[11px] text-slate-600 font-normal">{{ \Carbon\Carbon::parse($m->tanggal_pemberian)->translatedFormat('d M Y') }}</span>
                                 </td>
-                                <td class="py-3 px-4 font-bold text-[#14532d]">{{ $m->petani->nama_petani }}</td>
+                                <td class="py-3 px-4 text-xs font-bold text-[#14532d]">{{ $m->petani->nama_petani }}</td>
                                 <td class="py-3 px-4 text-xs">
                                     <span class="font-bold block">{{ ucfirst($m->jenis_modal) }}</span>
                                     <span class="text-slate-600">{{ $m->kategori_kebutuhan }}</span>
                                 </td>
                                 <td class="py-3 px-4 text-xs text-slate-600">{{ $m->rincian_barang ?? '-' }}</td>
-                                <td class="py-3 px-4 text-right font-extrabold text-slate-900">Rp {{ number_format($m->nominal, 0, ',', '.') }}</td>
+                                <td class="py-3 px-4 text-right text-xs font-extrabold text-slate-900">Rp {{ number_format($m->nominal, 0, ',', '.') }}</td>
                             </tr>
                         @empty
                             <tr>
@@ -320,11 +320,11 @@
                     <div class="flex items-start justify-between gap-3">
                         <div class="min-w-0 flex-1">
                             <p class="text-sm font-bold text-[#14532d]">{{ $row->nama_petani }}</p>
-                            <p class="text-[11px] text-slate-600">{{ $row->no_wa }}</p>
+                            <p class="text-[10px] text-slate-600">{{ $row->no_wa }}</p>
                         </div>
                         <div class="text-right shrink-0">
                             <span class="text-[10px] text-slate-600 block">Sisa Kewajiban</span>
-                            <span class="text-base font-extrabold {{ $row->sisa_kewajiban > 0 ? 'text-rose-700' : 'text-[#15803d]' }}">Rp {{ number_format($row->sisa_kewajiban, 0, ',', '.') }}</span>
+                            <span class="text-sm font-extrabold {{ $row->sisa_kewajiban > 0 ? 'text-rose-700' : 'text-[#15803d]' }}">Rp {{ number_format($row->sisa_kewajiban, 0, ',', '.') }}</span>
                         </div>
                     </div>
                     <dl class="mt-3 pt-3 border-t border-slate-100 space-y-1 text-xs">
@@ -352,11 +352,11 @@
                     <div class="flex items-start justify-between gap-3">
                         <div class="min-w-0 flex-1">
                             <p class="text-sm font-bold text-[#14532d]">{{ $trx->petani->nama_petani }}</p>
-                            <p class="text-[11px] text-slate-600">{{ $trx->nomor_transaksi }} · {{ \Carbon\Carbon::parse($trx->tanggal_transaksi)->translatedFormat('d M Y') }}</p>
+                            <p class="text-[10px] text-slate-600">{{ $trx->nomor_transaksi }} · {{ \Carbon\Carbon::parse($trx->tanggal_transaksi)->translatedFormat('d M Y') }}</p>
                         </div>
                         <div class="text-right shrink-0">
                             <span class="text-[10px] text-slate-600 block">Uang Diterima</span>
-                            <span class="text-base font-extrabold text-[#15803d]">Rp {{ number_format($trx->uang_diterima_petani, 0, ',', '.') }}</span>
+                            <span class="text-sm font-extrabold text-[#15803d]">Rp {{ number_format($trx->uang_diterima_petani, 0, ',', '.') }}</span>
                         </div>
                     </div>
                     <div class="mt-3 pt-3 border-t border-slate-100 text-xs text-slate-600 space-y-0.5">
@@ -387,11 +387,11 @@
                     <div class="flex items-start justify-between gap-3">
                         <div class="min-w-0 flex-1">
                             <p class="text-sm font-bold text-[#14532d]">{{ $m->petani->nama_petani }}</p>
-                            <p class="text-[11px] text-slate-600">{{ $m->kode_modal }} · {{ \Carbon\Carbon::parse($m->tanggal_pemberian)->translatedFormat('d M Y') }}</p>
+                            <p class="text-[10px] text-slate-600">{{ $m->kode_modal }} · {{ \Carbon\Carbon::parse($m->tanggal_pemberian)->translatedFormat('d M Y') }}</p>
                         </div>
                         <div class="text-right shrink-0">
                             <span class="text-[10px] text-slate-600 block">Nominal Modal</span>
-                            <span class="text-base font-extrabold text-[#14532d]">Rp {{ number_format($m->nominal, 0, ',', '.') }}</span>
+                            <span class="text-sm font-extrabold text-[#14532d]">Rp {{ number_format($m->nominal, 0, ',', '.') }}</span>
                         </div>
                     </div>
                     <dl class="mt-3 pt-3 border-t border-slate-100 space-y-1 text-xs">
