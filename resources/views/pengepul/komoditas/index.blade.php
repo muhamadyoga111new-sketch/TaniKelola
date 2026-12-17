@@ -44,7 +44,7 @@
                             </td>
                             <td class="py-3 px-4 text-xs text-slate-600">{{ $k->kategori }}</td>
                             <td class="py-3 px-4 text-right">
-                                <span class="text-sm font-extrabold text-[#14532d]">Rp {{ number_format($k->harga_pasar_default, 0, ',', '.') }}</span>
+                                <span class="text-xs font-extrabold text-[#14532d]">Rp {{ number_format($k->harga_pasar_default, 0, ',', '.') }}</span>
                                 <span class="text-[11px] text-slate-600">/{{ $k->satuan }}</span>
                             </td>
                             <td class="py-3 px-4">
@@ -82,15 +82,15 @@
                 <div class="flex items-start justify-between gap-3">
                     <div class="min-w-0 flex-1">
                         <p class="text-sm font-bold text-[#14532d]">{{ $k->nama_komoditas }}</p>
-                        <p class="text-[11px] text-slate-600">{{ $k->kategori }}</p>
+                        <p class="text-[10px] text-slate-600">{{ $k->kategori }}</p>
                         @if($k->deskripsi)
-                            <p class="text-[11px] text-slate-600 mt-1">{{ $k->deskripsi }}</p>
+                            <p class="text-[10px] text-slate-600 mt-1">{{ $k->deskripsi }}</p>
                         @endif
                     </div>
                     <div class="text-right shrink-0">
                         <span class="text-[10px] text-slate-600 block">Harga Referensi</span>
-                        <span class="text-base font-extrabold text-[#14532d]">Rp {{ number_format($k->harga_pasar_default, 0, ',', '.') }}</span>
-                        <span class="text-[11px] text-slate-600">/{{ $k->satuan }}</span>
+                        <span class="text-sm font-extrabold text-[#14532d]">Rp {{ number_format($k->harga_pasar_default, 0, ',', '.') }}</span>
+                        <span class="text-[10px] text-slate-600">/{{ $k->satuan }}</span>
                     </div>
                 </div>
                 <div class="flex items-center justify-end gap-2 mt-3 pt-3 border-t border-slate-100">
