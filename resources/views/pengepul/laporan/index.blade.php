@@ -150,7 +150,7 @@
                                 <td class="py-3 px-4 text-right text-xs font-medium text-slate-800">Rp {{ number_format($row->total_modal, 0, ',', '.') }}</td>
                                 <td class="py-3 px-4 text-right text-xs font-medium text-slate-800">Rp {{ number_format($potonganPanen, 0, ',', '.') }}</td>
                                 <td class="py-3 px-4 text-right text-xs font-medium text-slate-800">Rp {{ number_format($bayarTunai, 0, ',', '.') }}</td>
-                                <td class="py-3 px-4 text-right text-xs font-bold text-slate-800">Rp {{ number_format($row->total_terbayar, 0, ',', '.') }}</td>
+                                <td class="py-3 px-4 text-right text-xs font-medium text-slate-800">Rp {{ number_format($row->total_terbayar, 0, ',', '.') }}</td>
                                 <td class="py-3 px-4 text-right text-xs font-black {{ $row->sisa_kewajiban > 0 ? 'text-rose-700' : 'text-[#15803d]' }}">Rp {{ number_format($row->sisa_kewajiban, 0, ',', '.') }}</td>
                             </tr>
                         @empty
@@ -175,7 +175,7 @@
                             <td class="py-3 px-4 text-right text-slate-900">Rp {{ number_format($sumPotongan, 0, ',', '.') }}</td>
                             <td class="py-3 px-4 text-right text-slate-900">Rp {{ number_format($sumTunai, 0, ',', '.') }}</td>
                             <td class="py-3 px-4 text-right text-slate-900">Rp {{ number_format($sumPotongan + $sumTunai, 0, ',', '.') }}</td>
-                            <td class="py-3 px-4 text-right text-rose-700 font-black">Rp {{ number_format($sumSisa, 0, ',', '.') }}</td>
+                            <td class="py-3 px-4 text-right text-rose-700">Rp {{ number_format($sumSisa, 0, ',', '.') }}</td>
                         </tr>
                     </tfoot>
                 </table>
@@ -205,8 +205,8 @@
                                     @endforeach
                                 </td>
                                 <td class="py-3 px-4 text-right text-xs font-medium text-slate-800">Rp {{ number_format($trx->total_bruto, 0, ',', '.') }}</td>
-                                <td class="py-3 px-4 text-right text-xs font-bold text-slate-800">-Rp {{ number_format($trx->potongan_kewajiban, 0, ',', '.') }}</td>
-                                <td class="py-3 px-4 text-right text-xs font-black text-slate-800">Rp {{ number_format($trx->uang_diterima_petani, 0, ',', '.') }}</td>
+                                <td class="py-3 px-4 text-right text-xs font-medium text-slate-800">-Rp {{ number_format($trx->potongan_kewajiban, 0, ',', '.') }}</td>
+                                <td class="py-3 px-4 text-right text-xs font-medium text-slate-800">Rp {{ number_format($trx->uang_diterima_petani, 0, ',', '.') }}</td>
                             </tr>
                         @empty
                             <tr>
@@ -228,7 +228,7 @@
                             <td colspan="3" class="py-3 px-4 text-slate-700">TOTAL:</td>
                             <td class="py-3 px-4 text-right text-slate-900">Rp {{ number_format($sumBruto, 0, ',', '.') }}</td>
                             <td class="py-3 px-4 text-right text-slate-900">-Rp {{ number_format($sumPotong, 0, ',', '.') }}</td>
-                            <td class="py-3 px-4 text-right text-slate-900 font-black">Rp {{ number_format($sumBersih, 0, ',', '.') }}</td>
+                            <td class="py-3 px-4 text-right text-slate-900">Rp {{ number_format($sumBersih, 0, ',', '.') }}</td>
                         </tr>
                     </tfoot>
                 </table>
@@ -252,11 +252,11 @@
                                 </td>
                                 <td class="py-3 px-4 text-xs font-bold text-[#14532d]">{{ $m->petani->nama_petani }}</td>
                                 <td class="py-3 px-4 text-xs">
-                                    <span class="font-bold block">{{ ucfirst($m->jenis_modal) }}</span>
+                                    <span class="font-semibold block">{{ ucfirst($m->jenis_modal) }}</span>
                                     <span class="text-slate-600">{{ $m->kategori_kebutuhan }}</span>
                                 </td>
                                 <td class="py-3 px-4 text-xs text-slate-600">{{ $m->rincian_barang ?? '-' }}</td>
-                                <td class="py-3 px-4 text-right text-xs font-extrabold text-slate-900">Rp {{ number_format($m->nominal, 0, ',', '.') }}</td>
+                                <td class="py-3 px-4 text-right text-xs font-medium text-slate-800">Rp {{ number_format($m->nominal, 0, ',', '.') }}</td>
                             </tr>
                         @empty
                             <tr>
@@ -276,7 +276,7 @@
                     <tfoot class="bg-slate-100 font-bold text-xs border-t-2 border-slate-300">
                         <tr>
                             <td colspan="4" class="py-3 px-4 text-slate-700">TOTAL MODAL DIBERIKAN:</td>
-                            <td class="py-3 px-4 text-right text-slate-900 font-black">Rp {{ number_format($sumModalLap, 0, ',', '.') }}</td>
+                            <td class="py-3 px-4 text-right text-slate-900">Rp {{ number_format($sumModalLap, 0, ',', '.') }}</td>
                         </tr>
                     </tfoot>
                 </table>
@@ -307,7 +307,7 @@
                         <div class="flex justify-between gap-3"><dt class="text-slate-600">Total Modal Diterima</dt><dd class="font-semibold text-slate-800">Rp {{ number_format($row->total_modal, 0, ',', '.') }}</dd></div>
                         <div class="flex justify-between gap-3"><dt class="text-slate-600">Potongan Panen</dt><dd class="font-semibold text-slate-800">Rp {{ number_format($potonganPanen, 0, ',', '.') }}</dd></div>
                         <div class="flex justify-between gap-3"><dt class="text-slate-600">Bayar Tunai</dt><dd class="font-semibold text-slate-800">Rp {{ number_format($bayarTunai, 0, ',', '.') }}</dd></div>
-                        <div class="flex justify-between gap-3"><dt class="text-slate-600">Total Terbayar</dt><dd class="font-bold text-slate-800">Rp {{ number_format($row->total_terbayar, 0, ',', '.') }}</dd></div>
+                        <div class="flex justify-between gap-3"><dt class="text-slate-600">Total Terbayar</dt><dd class="font-semibold text-slate-800">Rp {{ number_format($row->total_terbayar, 0, ',', '.') }}</dd></div>
                     </dl>
                 </div>
             @empty
