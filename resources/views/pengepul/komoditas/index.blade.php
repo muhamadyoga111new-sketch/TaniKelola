@@ -10,7 +10,7 @@
     {{-- Pencarian dan CTA tambah, pola halaman petani. --}}
     <div class="bg-white p-4 sm:p-5 rounded-2xl sm:rounded-3xl border border-slate-200/80 shadow-xs space-y-3 sm:space-y-0 sm:flex sm:items-center sm:justify-between sm:gap-4">
         <form method="GET" action="{{ route('pengepul.komoditas.index') }}" class="flex-1 max-w-md relative">
-            <input aria-label="Cari komoditas" type="text" name="search" value="{{ $search }}" data-reset-url="{{ route('pengepul.komoditas.index') }}" placeholder="Cari nama atau kategori komoditas..."
+            <input aria-label="Cari komoditas" type="text" name="search" value="{{ $search }}" data-daftar-url="{{ route('pengepul.komoditas.index') }}" placeholder="Cari nama atau kategori komoditas..."
                 class="w-full pl-9 pr-4 py-2 rounded-xl border border-slate-200 text-base sm:text-xs focus:ring-2 focus:ring-[#15803d] min-h-11">
             <svg aria-hidden="true" class="w-4 h-4 text-slate-500 absolute left-3 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
         </form>
@@ -20,6 +20,8 @@
             <span>Tambah Komoditas</span>
         </a>
     </div>
+
+    <div id="daftarKomoditas" class="space-y-4 sm:space-y-6">
 
     {{-- Tabel laptop --}}
     <div class="hidden md:block bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
@@ -126,18 +128,77 @@
         @endforelse
     </div>
 
+    </div>
+
 </div>
 
-    {{-- Kosongkan kolom pencarian = kembali tampilkan semua. --}}
+    {{-- Pencarian langsung: mengetik menyaring daftar tanpa Enter dan tanpa
+         reload. Hasil diambil dari URL daftar yang sama, hanya wadah daftar
+         yang ditukar, jadi fokus dan kursor di kolom pencarian tidak hilang.
+         Mengosongkan teks mengembalikan semua data lewat cara yang sama. --}}
     <script>
-        document.querySelectorAll('input[name="search"][data-reset-url]').forEach(function (input) {
-            var aktif = new URLSearchParams(window.location.search).get('search');
-            if (!aktif || !aktif.trim()) return;
+        (function () {
+            var input = document.querySelector('input[name="search"][data-daftar-url]');
+            var wadah = document.getElementById('daftarKomoditas');
+            if (!input || !wadah || !window.fetch || !window.DOMParser) return;
+            var form = input.closest('form');
+            var timer = null;
+            var urutan = 0;
+
+            function urlUntuk(kata) {
+                var url = new URL(input.dataset.daftarUrl, window.location.origin);
+                if (kata) url.searchParams.set('search', kata);
+                return url;
+            }
+
+            function saring() {
+                var kata = input.value.trim();
+                var nomor = ++urutan;
+                var url = urlUntuk(kata);
+                fetch(url.toString(), { headers: { 'X-Requested-With': 'XMLHttpRequest' } })
+                    .then(function (res) {
+                        if (!res.ok) throw new Error('gagal');
+                        return res.text();
+                    })
+                    .then(function (html) {
+                        if (nomor !== urutan) return;
+                        var doc = new DOMParser().parseFromString(html, 'text/html');
+                        var baru = doc.getElementById('daftarKomoditas');
+                        if (!baru) throw new Error('wadah tidak ditemukan');
+                        wadah.innerHTML = baru.innerHTML;
+                        window.history.replaceState(null, '', url.toString());
+                    })
+                    .catch(function () {
+                        if (nomor !== urutan) return;
+                        if (form) form.submit();
+                    });
+            }
+
             input.addEventListener('input', function () {
-                if (!input.value.trim()) {
-                    window.location.href = input.dataset.resetUrl;
-                }
+                clearTimeout(timer);
+                timer = setTimeout(saring, 400);
             });
-        });
+
+            // Form hapus di dalam daftar hasil tukar tidak terikat listener
+            // dialog konfirmasi layout (diikat sekali saat halaman dimuat),
+            // jadi submit-nya dicegat di sini pada fase capture. Berlaku juga
+            // untuk form awal, dan stopPropagation mencegah dialog dobel.
+            wadah.addEventListener('submit', function (e) {
+                var formHapus = e.target.closest('form[data-konfirmasi-judul]');
+                if (!formHapus || formHapus.dataset.konfirmasiDisetujui === '1') return;
+                if (!window.konfirmasiHapus) return;
+                e.preventDefault();
+                e.stopPropagation();
+                window.konfirmasiHapus({
+                    judul: formHapus.dataset.konfirmasiJudul,
+                    pesan: formHapus.dataset.konfirmasiPesan,
+                    teksHapus: formHapus.dataset.konfirmasiTeks
+                }).then(function (ok) {
+                    if (!ok) return;
+                    formHapus.dataset.konfirmasiDisetujui = '1';
+                    formHapus.submit();
+                });
+            }, true);
+        })();
     </script>
 @endsection
