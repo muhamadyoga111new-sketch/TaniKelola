@@ -7,14 +7,11 @@
 @section('content')
 <div class="space-y-4 sm:space-y-6">
 
-    {{-- Banner identitas: hijau tua solid, garis emas, CTA emas. --}}
-    <div class="rounded-2xl bg-[#14532d] border-b-4 border-[#eab308] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-            <h3 class="font-bold text-base text-white">Daftar Komoditas Budidaya Petani</h3>
-            <p class="text-xs text-white/80 mt-0.5 max-w-xl leading-relaxed">
-                Harga referensi dipakai sebagai saran awal saat penimbangan panen dan dapat disesuaikan pada setiap transaksi.
-            </p>
-        </div>
+    {{-- Baris aksi: penjelasan harga referensi dan CTA tambah, pola halaman daftar lain. --}}
+    <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <p class="text-xs text-slate-600 max-w-xl leading-relaxed">
+            Harga referensi dipakai sebagai saran awal saat penimbangan panen dan dapat disesuaikan pada setiap transaksi.
+        </p>
         <a href="{{ route('pengepul.komoditas.create') }}" class="w-full sm:w-auto inline-flex items-center justify-center space-x-2 px-4 py-2.5 rounded-xl bg-[#eab308] hover:bg-[#facc15] text-[#1a2e22] font-extrabold text-xs shadow-md transition shrink-0 min-h-11">
             <svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
             <span>Tambah Komoditas</span>
