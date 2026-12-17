@@ -12,7 +12,7 @@
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div class="flex items-start space-x-3">
                 <div class="w-10 h-10 rounded-xl bg-green-500/20 text-green-400 border border-green-500/30 flex items-center justify-center shrink-0">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+                    <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
                 </div>
                 <div>
                     <div class="flex flex-wrap items-center gap-2">
@@ -58,22 +58,22 @@
         <form action="{{ route('pengepul.wa_log.test') }}" method="POST" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             @csrf
             <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Nomor WhatsApp Tujuan *</label>
-                <input type="text" name="target_phone" placeholder="Contoh: 08123456789" required
-                    class="w-full px-3 py-2 rounded-xl border border-slate-200 text-base sm:text-xs focus:ring-2 focus:ring-emerald-500">
+                <label for="target_phone" class="block text-xs font-semibold text-slate-700 mb-1">Nomor WhatsApp Tujuan *</label>
+                <input id="target_phone" type="text" name="target_phone" placeholder="Contoh: 08123456789" required
+                    class="w-full px-3 py-2 rounded-xl border border-slate-200 text-base sm:text-xs focus:ring-2 focus:ring-[#15803d]">
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Penerima *</label>
-                <input type="text" name="recipient_name" placeholder="Contoh: Pak Penguji" required
-                    class="w-full px-3 py-2 rounded-xl border border-slate-200 text-base sm:text-xs focus:ring-2 focus:ring-emerald-500">
+                <label for="recipient_name" class="block text-xs font-semibold text-slate-700 mb-1">Nama Penerima *</label>
+                <input id="recipient_name" type="text" name="recipient_name" placeholder="Contoh: Pak Penguji" required
+                    class="w-full px-3 py-2 rounded-xl border border-slate-200 text-base sm:text-xs focus:ring-2 focus:ring-[#15803d]">
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Isi Pesan Uji Coba *</label>
+                <label for="message" class="block text-xs font-semibold text-slate-700 mb-1">Isi Pesan Uji Coba *</label>
                 <div class="flex space-x-2">
-                    <input type="text" name="message" value="Halo, ini adalah pesan uji coba dari Sistem Informasi TaniKelola Bajuin." required
-                        class="flex-1 px-3 py-2 rounded-xl border border-slate-200 text-base sm:text-xs focus:ring-2 focus:ring-emerald-500">
+                    <input id="message" type="text" name="message" value="Halo, ini adalah pesan uji coba dari Sistem Informasi TaniKelola Bajuin." required
+                        class="flex-1 px-3 py-2 rounded-xl border border-slate-200 text-base sm:text-xs focus:ring-2 focus:ring-[#15803d]">
                     <button type="submit" class="px-4 py-2 rounded-xl bg-green-700 hover:bg-green-800 text-white font-bold text-xs shrink-0 transition min-h-11 inline-flex items-center justify-center">
                         Kirim Tes
                     </button>

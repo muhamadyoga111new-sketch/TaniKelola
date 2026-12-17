@@ -6,7 +6,7 @@
 
 @section('back_button')
     <a href="{{ route('pengepul.komoditas.index') }}" aria-label="Kembali" title="Kembali" class="shrink-0 -ml-2 w-11 h-11 inline-flex items-center justify-center rounded-xl text-slate-800 hover:bg-slate-50 transition">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+        <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
     </a>
 @endsection
 
@@ -17,39 +17,39 @@
             @csrf
 
             <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Komoditas *</label>
-                <input type="text" name="nama_komoditas" value="{{ old('nama_komoditas') }}" placeholder="Contoh: Pare Hijau" required
-                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-base sm:text-sm focus:ring-2 focus:ring-emerald-500">
+                <label for="nama_komoditas" class="block text-xs font-semibold text-slate-700 mb-1">Nama Komoditas *</label>
+                <input id="nama_komoditas" type="text" name="nama_komoditas" value="{{ old('nama_komoditas') }}" placeholder="Contoh: Pare Hijau" required
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-base sm:text-sm focus:ring-2 focus:ring-[#15803d]">
                 @error('nama_komoditas') <p class="text-rose-700 text-[11px] mt-1">{{ $message }}</p> @enderror
             </div>
 
             <div class="grid grid-cols-2 gap-4">
                 <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">Kategori *</label>
-                    <input type="text" name="kategori" value="{{ old('kategori', 'Sayuran Buah') }}" required
-                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-base sm:text-sm focus:ring-2 focus:ring-emerald-500">
+                    <label for="kategori" class="block text-xs font-semibold text-slate-700 mb-1">Kategori *</label>
+                    <input id="kategori" type="text" name="kategori" value="{{ old('kategori', 'Sayuran Buah') }}" required
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-base sm:text-sm focus:ring-2 focus:ring-[#15803d]">
                     @error('kategori') <p class="text-rose-700 text-[11px] mt-1">{{ $message }}</p> @enderror
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">Satuan Timbangan *</label>
-                    <input type="text" name="satuan" value="{{ old('satuan', 'kg') }}" required
-                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-base sm:text-sm focus:ring-2 focus:ring-emerald-500">
+                    <label for="satuan" class="block text-xs font-semibold text-slate-700 mb-1">Satuan Timbangan *</label>
+                    <input id="satuan" type="text" name="satuan" value="{{ old('satuan', 'kg') }}" required
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-base sm:text-sm focus:ring-2 focus:ring-[#15803d]">
                     @error('satuan') <p class="text-rose-700 text-[11px] mt-1">{{ $message }}</p> @enderror
                 </div>
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Harga Beli Standar (Rp) *</label>
+                <label for="hargaDisplay" class="block text-xs font-semibold text-slate-700 mb-1">Harga Beli Standar (Rp) *</label>
                 <input type="text" id="hargaDisplay" value="{{ old('harga_pasar_default') !== null && old('harga_pasar_default') !== '' ? number_format(old('harga_pasar_default'), 0, ',', '.') : '' }}" required placeholder="Contoh: 10.000" oninput="formatHarga(this)"
-                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-base sm:text-sm focus:ring-2 focus:ring-emerald-500 font-bold text-emerald-800">
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-base sm:text-sm focus:ring-2 focus:ring-[#15803d] font-bold text-emerald-800">
                 @error('harga_pasar_default') <p class="text-rose-700 text-[11px] mt-1">{{ $message }}</p> @enderror
                 <input type="hidden" name="harga_pasar_default" id="hargaInput" value="{{ old('harga_pasar_default') }}">
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Keterangan / Deskripsi</label>
-                <textarea name="deskripsi" rows="2" placeholder="Catatan mutu atau varietas"
-                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-base sm:text-sm focus:ring-2 focus:ring-emerald-500">{{ old('deskripsi') }}</textarea>
+                <label for="deskripsi" class="block text-xs font-semibold text-slate-700 mb-1">Keterangan / Deskripsi</label>
+                <textarea id="deskripsi" name="deskripsi" rows="2" placeholder="Catatan mutu atau varietas"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-base sm:text-sm focus:ring-2 focus:ring-[#15803d]">{{ old('deskripsi') }}</textarea>
                 @error('deskripsi') <p class="text-rose-700 text-[11px] mt-1">{{ $message }}</p> @enderror
             </div>
 

@@ -6,7 +6,7 @@
 
 @section('back_button')
     <a href="{{ $selectedPetaniId ? route('pengepul.petani.show', $selectedPetaniId) : route('pengepul.pembayaran.index') }}" aria-label="Kembali" title="Kembali" class="shrink-0 -ml-2 w-11 h-11 inline-flex items-center justify-center rounded-xl text-slate-800 hover:bg-slate-50 transition">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+        <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
     </a>
 @endsection
 
@@ -18,22 +18,22 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">Nomor Kwitansi Pembayaran *</label>
-                    <input type="text" name="kode_pembayaran" value="{{ old('kode_pembayaran', $kodeOtomatis) }}" required
+                    <label for="kode_pembayaran" class="block text-xs font-semibold text-slate-700 mb-1">Nomor Kwitansi Pembayaran *</label>
+                    <input id="kode_pembayaran" type="text" name="kode_pembayaran" value="{{ old('kode_pembayaran', $kodeOtomatis) }}" required
                         class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-base sm:text-sm focus:ring-2 focus:ring-[#15803d] bg-slate-50 font-mono font-bold">
                     @error('kode_pembayaran') <p class="text-rose-700 text-[11px] mt-1">{{ $message }}</p> @enderror
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">Tanggal Pembayaran *</label>
-                    <input type="date" name="tanggal_bayar" value="{{ old('tanggal_bayar', date('Y-m-d')) }}" required
+                    <label for="tanggal_bayar" class="block text-xs font-semibold text-slate-700 mb-1">Tanggal Pembayaran *</label>
+                    <input id="tanggal_bayar" type="date" name="tanggal_bayar" value="{{ old('tanggal_bayar', date('Y-m-d')) }}" required
                         class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-base sm:text-sm focus:ring-2 focus:ring-[#15803d]">
                     @error('tanggal_bayar') <p class="text-rose-700 text-[11px] mt-1">{{ $message }}</p> @enderror
                 </div>
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Pilih Petani Pembayar *</label>
+                <label for="petaniSelect" class="block text-xs font-semibold text-slate-700 mb-1">Pilih Petani Pembayar *</label>
                 <select name="petani_id" id="petaniSelect" required onchange="updateDebtInfo()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-base sm:text-sm focus:ring-2 focus:ring-[#15803d]">
                     <option value="">Pilih Petani yang Memiliki Kewajiban</option>
                     @foreach($petanis as $p)
@@ -50,7 +50,7 @@
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Jumlah Uang Pembayaran (Rp) *</label>
+                <label for="bayarDisplay" class="block text-xs font-semibold text-slate-700 mb-1">Jumlah Uang Pembayaran (Rp) *</label>
                 <div class="relative">
                     <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-500 font-bold text-sm">Rp</span>
                     <input type="text" name="jumlah_bayar_display" id="bayarDisplay" value="{{ old('jumlah_bayar_display') }}" required placeholder="0" oninput="formatRupiahBayar(this)" class="w-full pl-11 pr-4 py-2.5 rounded-xl border border-slate-200 text-base font-extrabold text-slate-900 focus:ring-2 focus:ring-[#15803d]" />
@@ -64,15 +64,15 @@
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Metode Pembayaran *</label>
-                <input type="text" name="metode_bayar" value="{{ old('metode_bayar', 'Tunai / Cash Langsung') }}" required
+                <label for="metode_bayar" class="block text-xs font-semibold text-slate-700 mb-1">Metode Pembayaran *</label>
+                <input id="metode_bayar" type="text" name="metode_bayar" value="{{ old('metode_bayar', 'Tunai / Cash Langsung') }}" required
                     class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-base sm:text-sm focus:ring-2 focus:ring-[#15803d]">
                 @error('metode_bayar') <p class="text-rose-700 text-[11px] mt-1">{{ $message }}</p> @enderror
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Catatan Tambahan</label>
-                <textarea name="catatan" rows="2" placeholder="Contoh: Pembayaran dititipkan di rumah pengepul"
+                <label for="catatan" class="block text-xs font-semibold text-slate-700 mb-1">Catatan Tambahan</label>
+                <textarea id="catatan" name="catatan" rows="2" placeholder="Contoh: Pembayaran dititipkan di rumah pengepul"
                     class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-base sm:text-sm focus:ring-2 focus:ring-[#15803d]">{{ old('catatan') }}</textarea>
                 @error('catatan') <p class="text-rose-700 text-[11px] mt-1">{{ $message }}</p> @enderror
             </div>

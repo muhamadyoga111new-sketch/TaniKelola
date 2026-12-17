@@ -11,8 +11,8 @@
     <div class="bg-white p-4 sm:p-6 rounded-2xl sm:rounded-3xl border border-slate-200/80 shadow-xs">
         <form method="GET" action="{{ route('pengepul.laporan.index') }}" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-end">
             <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Jenis Laporan *</label>
-                <select name="jenis" onchange="this.form.submit()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-base sm:text-xs focus:ring-2 focus:ring-emerald-500 font-medium">
+                <label for="jenis" class="block text-xs font-semibold text-slate-700 mb-1">Jenis Laporan *</label>
+                <select id="jenis" name="jenis" onchange="this.form.submit()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-base sm:text-xs focus:ring-2 focus:ring-[#15803d] font-medium">
                     <option value="kewajiban" {{ $jenisLaporan === 'kewajiban' ? 'selected' : '' }}>📑 Rekap Kewajiban & Piutang Petani</option>
                     <option value="transaksi" {{ $jenisLaporan === 'transaksi' ? 'selected' : '' }}>🌾 Rekap Transaksi Penjualan Panen</option>
                     <option value="modal" {{ $jenisLaporan === 'modal' ? 'selected' : '' }}>💰 Rekap Pemberian Modal Tani</option>
@@ -21,18 +21,18 @@
 
             @if($jenisLaporan !== 'kewajiban')
                 <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">Dari Tanggal</label>
-                    <input type="date" name="start_date" value="{{ $startDate }}" onchange="this.form.submit()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-base sm:text-xs focus:ring-2 focus:ring-emerald-500">
+                    <label for="start_date" class="block text-xs font-semibold text-slate-700 mb-1">Dari Tanggal</label>
+                    <input id="start_date" type="date" name="start_date" value="{{ $startDate }}" onchange="this.form.submit()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-base sm:text-xs focus:ring-2 focus:ring-[#15803d]">
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">Sampai Tanggal</label>
-                    <input type="date" name="end_date" value="{{ $endDate }}" onchange="this.form.submit()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-base sm:text-xs focus:ring-2 focus:ring-emerald-500">
+                    <label for="end_date" class="block text-xs font-semibold text-slate-700 mb-1">Sampai Tanggal</label>
+                    <input id="end_date" type="date" name="end_date" value="{{ $endDate }}" onchange="this.form.submit()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-base sm:text-xs focus:ring-2 focus:ring-[#15803d]">
                 </div>
             @else
                 <div class="sm:col-span-2">
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">Filter Petani Spesifik</label>
-                    <select name="petani_id" onchange="this.form.submit()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-base sm:text-xs focus:ring-2 focus:ring-emerald-500">
+                    <label for="petani_id" class="block text-xs font-semibold text-slate-700 mb-1">Filter Petani Spesifik</label>
+                    <select id="petani_id" name="petani_id" onchange="this.form.submit()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-base sm:text-xs focus:ring-2 focus:ring-[#15803d]">
                         <option value="">Semua Petani Mitra</option>
                         @foreach($petanis as $p)
                             <option value="{{ $p->id }}" {{ $petaniId == $p->id ? 'selected' : '' }}>
@@ -45,7 +45,7 @@
 
             <div class="flex space-x-2">
                 <a href="{{ route('pengepul.laporan.cetak', request()->query()) }}" target="_blank" class="py-2.5 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs transition flex items-center justify-center space-x-1 shrink-0 min-h-11">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+                    <svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
                     <span>Cetak PDF</span>
                 </a>
             </div>

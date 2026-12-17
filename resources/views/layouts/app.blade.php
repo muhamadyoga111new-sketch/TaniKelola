@@ -82,28 +82,28 @@
                 <span class="nav-label">Akun</span>
             </a>
         @elseif(auth()->user()->role === 'pengepul')
-            <a href="{{ route('pengepul.dashboard') }}" class="flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-bold whitespace-nowrap transition {{ request()->routeIs('pengepul.dashboard') ? 'bg-[#eab308] text-[#14532d]' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+            <a href="{{ route('pengepul.dashboard') }}" class="flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-bold whitespace-nowrap transition {{ request()->routeIs('pengepul.dashboard') ? 'bg-[#eab308] text-[#14532d]' : 'text-white/80 hover:bg-white/10 hover:text-white' }}" @if(request()->routeIs('pengepul.dashboard')) aria-current="page" @endif>
+                <svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
                 <span class="nav-label">Dashboard</span>
             </a>
-            <a href="{{ route('pengepul.transaksi.index') }}" class="flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-bold whitespace-nowrap transition {{ request()->routeIs('pengepul.transaksi.*') ? 'bg-[#eab308] text-[#14532d]' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+            <a href="{{ route('pengepul.transaksi.index') }}" class="flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-bold whitespace-nowrap transition {{ request()->routeIs('pengepul.transaksi.*') ? 'bg-[#eab308] text-[#14532d]' : 'text-white/80 hover:bg-white/10 hover:text-white' }}" @if(request()->routeIs('pengepul.transaksi.*')) aria-current="page" @endif>
+                <svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
                 <span class="nav-label">Panen</span>
             </a>
-            <a href="{{ route('pengepul.modal.index') }}" class="flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-bold whitespace-nowrap transition {{ request()->routeIs('pengepul.modal.*') ? 'bg-[#eab308] text-[#14532d]' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <a href="{{ route('pengepul.modal.index') }}" class="flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-bold whitespace-nowrap transition {{ request()->routeIs('pengepul.modal.*') ? 'bg-[#eab308] text-[#14532d]' : 'text-white/80 hover:bg-white/10 hover:text-white' }}" @if(request()->routeIs('pengepul.modal.*')) aria-current="page" @endif>
+                <svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                 <span class="nav-label">Modal</span>
             </a>
-            <a href="{{ route('pengepul.pembayaran.index') }}" class="flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-bold whitespace-nowrap transition {{ request()->routeIs('pengepul.pembayaran.*') ? 'bg-[#eab308] text-[#14532d]' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+            <a href="{{ route('pengepul.pembayaran.index') }}" class="flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-bold whitespace-nowrap transition {{ request()->routeIs('pengepul.pembayaran.*') ? 'bg-[#eab308] text-[#14532d]' : 'text-white/80 hover:bg-white/10 hover:text-white' }}" @if(request()->routeIs('pengepul.pembayaran.*')) aria-current="page" @endif>
+                <svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
                 <span class="nav-label">Bayar</span>
             </a>
-            <a href="{{ route('pengepul.petani.index') }}" class="flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-bold whitespace-nowrap transition {{ request()->routeIs('pengepul.petani.*') ? 'bg-[#eab308] text-[#14532d]' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            <a href="{{ route('pengepul.petani.index') }}" class="flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-bold whitespace-nowrap transition {{ request()->routeIs('pengepul.petani.*') ? 'bg-[#eab308] text-[#14532d]' : 'text-white/80 hover:bg-white/10 hover:text-white' }}" @if(request()->routeIs('pengepul.petani.*')) aria-current="page" @endif>
+                <svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
                 <span class="nav-label">Petani</span>
             </a>
-            <a href="{{ route('pengepul.laporan.index') }}" class="flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-bold whitespace-nowrap transition {{ request()->routeIs('pengepul.laporan.*') ? 'bg-[#eab308] text-[#14532d]' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            <a href="{{ route('pengepul.laporan.index') }}" class="flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-bold whitespace-nowrap transition {{ request()->routeIs('pengepul.laporan.*') ? 'bg-[#eab308] text-[#14532d]' : 'text-white/80 hover:bg-white/10 hover:text-white' }}" @if(request()->routeIs('pengepul.laporan.*')) aria-current="page" @endif>
+                <svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
                 <span class="nav-label">Laporan</span>
             </a>
             <button type="button" id="pillMoreBtn" class="flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-bold whitespace-nowrap text-white/80 hover:bg-white/10 hover:text-white transition shrink-0">
@@ -120,7 +120,7 @@
         @if(auth()->user()->role === 'pengepul')
             <a href="{{ route('pengepul.transaksi.create') }}" class="ml-1 shrink-0 inline-flex items-center px-3 py-2 rounded-full bg-[#eab308] text-[#14532d] text-xs font-extrabold hover:bg-[#facc15] transition whitespace-nowrap">+ Catat Panen</a>
         @endif
-        <a href="{{ route('profile.show') }}" title="Profil Saya" class="ml-1 shrink-0 w-11 h-11 -my-1.5 flex items-center justify-center"><span class="w-8 h-8 rounded-full bg-white text-[#14532d] flex items-center justify-center font-extrabold text-xs uppercase">{{ substr(auth()->user()->name ?? 'U', 0, 1) }}</span></a>
+        <a href="{{ route('profile.show') }}" title="Profil Saya" aria-label="Profil Saya" class="ml-1 shrink-0 w-11 h-11 -my-1.5 flex items-center justify-center"><span class="w-8 h-8 rounded-full bg-white text-[#14532d] flex items-center justify-center font-extrabold text-xs uppercase">{{ substr(auth()->user()->name ?? 'U', 0, 1) }}</span></a>
     </nav>
 
     {{-- Panel "Lainnya" di bawah floating pill, laptop saja. --}}
@@ -199,24 +199,24 @@
     <nav id="bottomNav" class="md:hidden fixed bottom-0 left-0 right-0 w-full z-50 bg-white border-t border-slate-200">
         @if(auth()->user()->role === 'pengepul')
             <div class="grid grid-cols-5 w-full items-end pb-2 pt-1">
-                <a href="{{ route('pengepul.dashboard') }}" class="flex flex-col items-center justify-center min-h-11 gap-0.5 text-[11px] font-bold {{ request()->routeIs('pengepul.dashboard') ? 'text-[#14532d]' : 'text-slate-500' }}">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+                <a href="{{ route('pengepul.dashboard') }}" class="flex flex-col items-center justify-center min-h-11 gap-0.5 text-[11px] font-bold {{ request()->routeIs('pengepul.dashboard') ? 'text-[#14532d]' : 'text-slate-500' }}" @if(request()->routeIs('pengepul.dashboard')) aria-current="page" @endif>
+                    <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
                     Beranda
                 </a>
-                <a href="{{ route('pengepul.transaksi.index') }}" class="flex flex-col items-center justify-center min-h-11 gap-0.5 text-[11px] font-bold {{ request()->routeIs('pengepul.transaksi.*') ? 'text-[#14532d]' : 'text-slate-500' }}">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+                <a href="{{ route('pengepul.transaksi.index') }}" class="flex flex-col items-center justify-center min-h-11 gap-0.5 text-[11px] font-bold {{ request()->routeIs('pengepul.transaksi.*') ? 'text-[#14532d]' : 'text-slate-500' }}" @if(request()->routeIs('pengepul.transaksi.*')) aria-current="page" @endif>
+                    <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
                     Panen
                 </a>
                 <a href="{{ route('pengepul.transaksi.create') }}" class="flex flex-col items-center -mt-2">
                     <span class="w-12 h-12 rounded-full bg-[#eab308] text-[#14532d] border-4 border-white shadow-lg flex items-center justify-center text-2xl font-extrabold leading-none">+</span>
                     <span class="text-[11px] font-bold text-[#14532d] mt-0.5">Catat</span>
                 </a>
-                <a href="{{ route('pengepul.modal.index') }}" class="flex flex-col items-center justify-center min-h-11 gap-0.5 text-[11px] font-bold {{ request()->routeIs('pengepul.modal.*') ? 'text-[#14532d]' : 'text-slate-500' }}">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                <a href="{{ route('pengepul.modal.index') }}" class="flex flex-col items-center justify-center min-h-11 gap-0.5 text-[11px] font-bold {{ request()->routeIs('pengepul.modal.*') ? 'text-[#14532d]' : 'text-slate-500' }}" @if(request()->routeIs('pengepul.modal.*')) aria-current="page" @endif>
+                    <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                     Modal
                 </a>
                 <button type="button" id="mobileMoreBtn" class="flex flex-col items-center justify-center min-h-11 gap-0.5 text-[11px] font-bold text-slate-500">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                    <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
                     Lainnya
                 </button>
             </div>

@@ -6,7 +6,7 @@
 
 @section('back_button')
     <a href="{{ $selectedPetaniId ? route('pengepul.petani.show', $selectedPetaniId) : route('pengepul.transaksi.index') }}" aria-label="Kembali" title="Kembali" class="shrink-0 -ml-2 w-11 h-11 inline-flex items-center justify-center rounded-xl text-slate-800 hover:bg-slate-50 transition">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+        <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
     </a>
 @endsection
 
@@ -74,15 +74,15 @@
             <!-- Header Info -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 border-b border-slate-100 pb-5">
                 <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">Nomor Transaksi *</label>
-                    <input type="text" name="nomor_transaksi" value="{{ old('nomor_transaksi', $nomorOtomatis) }}" required
+                    <label for="nomor_transaksi" class="block text-xs font-semibold text-slate-700 mb-1">Nomor Transaksi *</label>
+                    <input id="nomor_transaksi" type="text" name="nomor_transaksi" value="{{ old('nomor_transaksi', $nomorOtomatis) }}" required
                         class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-base sm:text-sm focus:ring-2 focus:ring-[#15803d] focus:border-transparent bg-slate-50 font-mono font-bold">
                     @error('nomor_transaksi') <p class="text-rose-700 text-[11px] mt-1">{{ $message }}</p> @enderror
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">Tanggal Transaksi Panen *</label>
-                    <input type="date" name="tanggal_transaksi" value="{{ old('tanggal_transaksi', date('Y-m-d')) }}" required
+                    <label for="tanggal_transaksi" class="block text-xs font-semibold text-slate-700 mb-1">Tanggal Transaksi Panen *</label>
+                    <input id="tanggal_transaksi" type="date" name="tanggal_transaksi" value="{{ old('tanggal_transaksi', date('Y-m-d')) }}" required
                         class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-base sm:text-sm focus:ring-2 focus:ring-[#15803d] focus:border-transparent">
                     @error('tanggal_transaksi') <p class="text-rose-700 text-[11px] mt-1">{{ $message }}</p> @enderror
                 </div>
@@ -93,7 +93,7 @@
                 <h4 class="font-bold text-sm text-slate-900 mb-3"><span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[#14532d] text-white text-[11px] font-bold mr-1.5">1</span> Petani Penjual Panen</h4>
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 p-4 rounded-2xl bg-[#f7faf7] border border-slate-200">
                     <div class="md:col-span-2">
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Pilih Petani *</label>
+                        <label for="petaniSelect" class="block text-xs font-semibold text-slate-700 mb-1">Pilih Petani *</label>
                         <select name="petani_id" id="petaniSelect" required onchange="updatePetaniInfo()"
                             class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-base sm:text-sm focus:ring-2 focus:ring-[#15803d] focus:border-transparent bg-white">
                             <option value="">Pilih Petani Binaan</option>
@@ -175,7 +175,7 @@
                                 <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-[#b45309] font-bold text-xs">Rp</span>
                                 <input type="text" inputmode="numeric" name="potongan_kewajiban" id="potonganInput" value="{{ old('potongan_kewajiban', 0) }}"
                                     oninput="onPotonganInput()"
-                                    class="w-full pl-9 pr-3 py-2 rounded-xl bg-white border border-white text-slate-900 font-black text-right text-base sm:text-sm focus:ring-2 focus:ring-[#eab308] focus:outline-none">
+                                    class="w-full pl-9 pr-3 py-2 rounded-xl bg-white border border-white text-slate-900 font-black text-right text-base sm:text-sm focus:ring-2 focus:ring-[#15803d]">
                             </div>
                             @error('potongan_kewajiban') <p class="text-rose-300 text-[11px] mt-1">{{ $message }}</p> @enderror
                         </div>
@@ -198,8 +198,8 @@
 
             <!-- Notes -->
             <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Catatan Tambahan Transaksi</label>
-                <textarea name="catatan" rows="2" placeholder="Contoh: Kondisi cabe petikan pagi, kualitas grade A mulus"
+                <label for="catatan" class="block text-xs font-semibold text-slate-700 mb-1">Catatan Tambahan Transaksi</label>
+                <textarea id="catatan" name="catatan" rows="2" placeholder="Contoh: Kondisi cabe petikan pagi, kualitas grade A mulus"
                     class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-base sm:text-sm focus:ring-2 focus:ring-[#15803d] focus:border-transparent">{{ old('catatan') }}</textarea>
             </div>
 
@@ -299,13 +299,13 @@
 
         tr.innerHTML = `
             <td class="p-2.5" data-label="Komoditas Sayuran">
-                <select name="items[${rowIndex}][komoditas_id]" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 text-base sm:text-xs focus:ring-1 focus:ring-[#15803d]" required onchange="onKomoditasChange(${rowIndex})">
+                <select name="items[${rowIndex}][komoditas_id]" aria-label="Komoditas sayuran" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 text-base sm:text-xs focus:ring-1 focus:ring-[#15803d]" required onchange="onKomoditasChange(${rowIndex})">
                     ${optionsHtml}
                 </select>
             </td>
             <td class="p-2.5" data-label="Berat / Timbangan">
                 <div class="relative">
-                    <input type="text" inputmode="decimal" name="items[${rowIndex}][jumlah_panen]" id="qty-${rowIndex}" required placeholder="0" oninput="calculateRow(${rowIndex})"
+                    <input type="text" inputmode="decimal" name="items[${rowIndex}][jumlah_panen]" id="qty-${rowIndex}" aria-label="Berat / timbangan" required placeholder="0" oninput="calculateRow(${rowIndex})"
                         class="w-full pr-7 pl-2 py-1.5 rounded-lg border border-slate-200 text-base sm:text-xs font-bold text-slate-800">
                     <span id="satuan-${rowIndex}" class="absolute right-2 top-2 text-[10px] text-slate-600">kg</span>
                 </div>
@@ -313,7 +313,7 @@
             <td class="p-2.5" data-label="Harga Beli / Satuan">
                 <div class="relative">
                     <span class="absolute left-2 top-2 text-[10px] text-slate-600 font-bold">Rp</span>
-                    <input type="text" inputmode="numeric" name="items[${rowIndex}][harga_beli]" id="harga-${rowIndex}" required placeholder="0" oninput="calculateRow(${rowIndex})"
+                    <input type="text" inputmode="numeric" name="items[${rowIndex}][harga_beli]" id="harga-${rowIndex}" aria-label="Harga beli / satuan" required placeholder="0" oninput="calculateRow(${rowIndex})"
                         class="w-full pl-7 pr-2 py-1.5 rounded-lg border border-slate-200 text-base sm:text-xs font-bold text-[#14532d]">
                 </div>
             </td>
@@ -322,7 +322,7 @@
                 <input type="hidden" id="raw-subtotal-${rowIndex}" value="0">
             </td>
             <td class="p-2.5 text-center" data-label="">
-                <button type="button" onclick="removeRow(${rowIndex})" class="text-rose-700 hover:text-rose-900 text-xs font-bold min-h-11 px-3 inline-flex items-center">Hapus</button>
+                <button type="button" onclick="removeRow(${rowIndex})" aria-label="Hapus baris komoditas" class="text-rose-700 hover:text-rose-900 text-xs font-bold min-h-11 px-3 inline-flex items-center">Hapus</button>
             </td>
         `;
 

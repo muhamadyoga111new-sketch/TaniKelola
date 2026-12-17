@@ -6,7 +6,7 @@
 
 @section('back_button')
     <a href="{{ $selectedPetaniId ? route('pengepul.petani.show', $selectedPetaniId) : route('pengepul.modal.index') }}" aria-label="Kembali" title="Kembali" class="shrink-0 -ml-2 w-11 h-11 inline-flex items-center justify-center rounded-xl text-slate-800 hover:bg-slate-50 transition">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+        <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
     </a>
 @endsection
 
@@ -18,22 +18,22 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">Nomor Bukti Modal *</label>
-                    <input type="text" name="kode_modal" value="{{ old('kode_modal', $kodeOtomatis) }}" required
+                    <label for="kode_modal" class="block text-xs font-semibold text-slate-700 mb-1">Nomor Bukti Modal *</label>
+                    <input id="kode_modal" type="text" name="kode_modal" value="{{ old('kode_modal', $kodeOtomatis) }}" required
                         class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-base sm:text-sm focus:ring-2 focus:ring-[#15803d] focus:border-transparent bg-slate-50 font-mono font-bold">
                     @error('kode_modal') <p class="text-rose-700 text-[11px] mt-1">{{ $message }}</p> @enderror
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">Tanggal Pemberian *</label>
-                    <input type="date" name="tanggal_pemberian" value="{{ old('tanggal_pemberian', date('Y-m-d')) }}" required
+                    <label for="tanggal_pemberian" class="block text-xs font-semibold text-slate-700 mb-1">Tanggal Pemberian *</label>
+                    <input id="tanggal_pemberian" type="date" name="tanggal_pemberian" value="{{ old('tanggal_pemberian', date('Y-m-d')) }}" required
                         class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-base sm:text-sm focus:ring-2 focus:ring-[#15803d] focus:border-transparent">
                     @error('tanggal_pemberian') <p class="text-rose-700 text-[11px] mt-1">{{ $message }}</p> @enderror
                 </div>
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Pilih Petani Penerima Modal *</label>
+                <label for="petaniSelect" class="block text-xs font-semibold text-slate-700 mb-1">Pilih Petani Penerima Modal *</label>
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 p-4 rounded-2xl bg-[#f7faf7] border border-slate-200">
                     <div class="md:col-span-2">
                         <select name="petani_id" id="petaniSelect" required onchange="updatePetaniInfo()"
@@ -63,7 +63,7 @@
                 <label class="block text-xs font-semibold text-slate-700 mb-2">Bentuk Modal *</label>
                 <div class="grid grid-cols-2 gap-3">
                     <label class="flex items-center space-x-3 p-3.5 rounded-2xl border border-slate-200 cursor-pointer hover:bg-slate-50 has-checked:border-[#14532d] has-checked:bg-[#f7faf7]">
-                        <input type="radio" name="jenis_modal" value="barang" checked class="text-[#14532d] focus:ring-[#15803d]">
+                        <input type="radio" name="jenis_modal" id="jenis_modal_barang" value="barang" checked class="text-[#14532d] focus:ring-[#15803d]">
                         <div>
                             <span class="font-bold text-xs text-slate-800 block">Bahan / Barang</span>
                             <span class="text-[11px] text-slate-500">Pupuk, racun, obat, bibit sayur</span>
@@ -71,7 +71,7 @@
                     </label>
 
                     <label class="flex items-center space-x-3 p-3.5 rounded-2xl border border-slate-200 cursor-pointer hover:bg-slate-50 has-checked:border-[#14532d] has-checked:bg-[#f7faf7]">
-                        <input type="radio" name="jenis_modal" value="uang" class="text-[#14532d] focus:ring-[#15803d]">
+                        <input type="radio" name="jenis_modal" id="jenis_modal_uang" value="uang" class="text-[#14532d] focus:ring-[#15803d]">
                         <div>
                             <span class="font-bold text-xs text-slate-800 block">Uang Tunai</span>
                             <span class="text-[11px] text-slate-500">Olah lahan, sewa traktor, upah kerja</span>
@@ -82,7 +82,7 @@
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Kategori Kebutuhan Budidaya *</label>
+                <label for="kategoriInput" class="block text-xs font-semibold text-slate-700 mb-1">Kategori Kebutuhan Budidaya *</label>
                 <input type="text" name="kategori_kebutuhan" id="kategoriInput" value="{{ old('kategori_kebutuhan') }}" placeholder="Pilih kategori di bawah atau ketik sendiri" required
                     class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-base sm:text-sm focus:ring-2 focus:ring-[#15803d] focus:border-transparent">
                 @error('kategori_kebutuhan') <p class="text-rose-700 text-[11px] mt-1">{{ $message }}</p> @enderror
@@ -96,14 +96,14 @@
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Rincian Barang / Keperluan</label>
-                <input type="text" name="rincian_barang" value="{{ old('rincian_barang') }}" placeholder="Contoh: Pupuk NPK Mutiara 50kg (1 sak)"
+                <label for="rincian_barang" class="block text-xs font-semibold text-slate-700 mb-1">Rincian Barang / Keperluan</label>
+                <input id="rincian_barang" type="text" name="rincian_barang" value="{{ old('rincian_barang') }}" placeholder="Contoh: Pupuk NPK Mutiara 50kg (1 sak)"
                     class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-base sm:text-sm focus:ring-2 focus:ring-[#15803d] focus:border-transparent">
                 @error('rincian_barang') <p class="text-rose-700 text-[11px] mt-1">{{ $message }}</p> @enderror
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Nominal Modal (Rp) *</label>
+                <label for="nominalDisplay" class="block text-xs font-semibold text-slate-700 mb-1">Nominal Modal (Rp) *</label>
                 <div class="relative">
                     <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-500 font-bold text-sm">
                         Rp
@@ -116,8 +116,8 @@
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Catatan Tambahan</label>
-                <textarea name="catatan" rows="2" placeholder="Catatan kesepakatan"
+                <label for="catatan" class="block text-xs font-semibold text-slate-700 mb-1">Catatan Tambahan</label>
+                <textarea id="catatan" name="catatan" rows="2" placeholder="Catatan kesepakatan"
                     class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-base sm:text-sm focus:ring-2 focus:ring-[#15803d] focus:border-transparent">{{ old('catatan') }}</textarea>
                 @error('catatan') <p class="text-rose-700 text-[11px] mt-1">{{ $message }}</p> @enderror
             </div>
