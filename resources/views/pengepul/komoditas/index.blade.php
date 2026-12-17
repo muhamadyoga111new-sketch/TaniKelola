@@ -10,7 +10,7 @@
     {{-- Pencarian dan CTA tambah, pola halaman petani. --}}
     <div class="bg-white p-4 sm:p-5 rounded-2xl sm:rounded-3xl border border-slate-200/80 shadow-xs space-y-3 sm:space-y-0 sm:flex sm:items-center sm:justify-between sm:gap-4">
         <form method="GET" action="{{ route('pengepul.komoditas.index') }}" class="flex-1 max-w-md relative">
-            <input aria-label="Cari komoditas" type="text" name="search" value="{{ $search }}" data-daftar-url="{{ route('pengepul.komoditas.index') }}" placeholder="Cari nama atau kategori komoditas..."
+            <input aria-label="Cari komoditas" type="text" name="search" value="{{ $search }}" data-daftar-url="{{ route('pengepul.komoditas.index') }}" placeholder="Cari nama komoditas..."
                 class="w-full pl-9 pr-4 py-2 rounded-xl border border-slate-200 text-base sm:text-xs focus:ring-2 focus:ring-[#15803d] min-h-11">
             <svg aria-hidden="true" class="w-4 h-4 text-slate-500 absolute left-3 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
         </form>

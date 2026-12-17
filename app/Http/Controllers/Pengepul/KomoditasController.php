@@ -17,10 +17,7 @@ class KomoditasController extends Controller
         $kataKunci = addcslashes(trim((string) $search), '%_\\');
 
         if ($kataKunci !== '') {
-            $query->where(function ($q) use ($kataKunci) {
-                $q->where('nama_komoditas', 'like', "{$kataKunci}%")
-                  ->orWhere('kategori', 'like', "{$kataKunci}%");
-            });
+            $query->where('nama_komoditas', 'like', "{$kataKunci}%");
         }
 
         $komoditas = $query->orderBy('kategori')->orderBy('nama_komoditas')->get();
