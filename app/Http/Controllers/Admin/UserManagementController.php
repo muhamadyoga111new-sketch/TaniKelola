@@ -23,13 +23,10 @@ class UserManagementController extends Controller
 
         $query = User::query();
 
-        if ($search) {
-            $query->where(function ($q) use ($search) {
-                $q->where('nama', 'like', "%{$search}%")
-                  ->orWhere('username', 'like', "%{$search}%")
-                  ->orWhere('email', 'like', "%{$search}%")
-                  ->orWhere('no_hp', 'like', "%{$search}%");
-            });
+        $kataKunci = addcslashes(trim((string) $search), '%_\\');
+
+        if ($kataKunci !== '') {
+            $query->where('nama', 'like', "{$kataKunci}%");
         }
 
         if ($roleFilter && in_array($roleFilter, ['admin', 'pengepul', 'petani'])) {
