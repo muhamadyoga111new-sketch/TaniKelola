@@ -193,7 +193,7 @@
                                     Rp {{ number_format($trx->sisa_kewajiban_sesudah, 0, ',', '.') }}
                                 </td>
                                 <td class="py-3 text-center" data-label="Nota">
-                                    <a href="{{ route('pengepul.transaksi.cetak', $trx) }}" target="_blank" class="px-2 py-1 rounded bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700">
+                                    <a href="{{ route('pengepul.transaksi.cetak', $trx) }}" class="px-2 py-1 rounded bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700">
                                         Cetak
                                     </a>
                                 </td>

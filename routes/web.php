@@ -77,6 +77,7 @@ Route::middleware(['auth', 'role:pengepul'])->prefix('pengepul')->name('pengepul
     // Laporan & Rekapitulasi
     Route::get('/laporan', [LaporanController::class, 'index'])->name('laporan.index');
     Route::get('/laporan/cetak', [LaporanController::class, 'cetak'])->name('laporan.cetak');
+    Route::get('/laporan/pdf', [LaporanController::class, 'pdf'])->name('laporan.pdf');
 
     // WhatsApp Gateway Fonnte Logs & Test
     Route::get('/wa-log', [WaLogController::class, 'index'])->name('wa_log.index');

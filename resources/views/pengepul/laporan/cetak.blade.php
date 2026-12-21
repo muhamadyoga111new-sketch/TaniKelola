@@ -16,11 +16,11 @@
 <body class="bg-slate-100 text-slate-900 p-6 text-xs">
 
     <div class="no-print max-w-4xl mx-auto mb-4 flex justify-between items-center">
-        <button onclick="window.history.back()" class="px-3 py-1.5 rounded-lg bg-slate-200 text-slate-800 font-semibold">
+        <a href="{{ route('pengepul.laporan.index', request()->query()) }}" class="inline-flex items-center px-4 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold min-h-11">
             &larr; Kembali
-        </button>
-        <button onclick="window.print()" class="px-4 py-1.5 rounded-lg bg-emerald-600 text-white font-bold shadow">
-            🖨️ Cetak / Ekspor PDF
+        </a>
+        <button onclick="window.print()" class="inline-flex items-center px-5 rounded-lg bg-[#14532d] hover:bg-[#166534] text-white font-bold min-h-11">
+            Cetak
         </button>
     </div>
 
