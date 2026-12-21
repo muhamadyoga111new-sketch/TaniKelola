@@ -42,6 +42,48 @@
         input[type="password"]::-ms-reveal,
         input[type="password"]::-ms-clear { display: none; }
         input[type="password"]::-webkit-credentials-auto-fill-button { visibility: hidden; }
+
+        /* Dropdown custom (pengganti daftar pilihan bawaan browser yang bisa
+           keluar layar). Select asli tetap sumber nilai form; JS yang
+           menyembunyikannya, jadi tanpa JS select bawaan tetap tampil. */
+        .dd-wrap { position: relative; }
+        .dd-native {
+            position: absolute; width: 1px; height: 1px; margin: -1px;
+            padding: 0; overflow: hidden; clip: rect(0 0 0 0);
+            white-space: nowrap; border: 0; opacity: 0; pointer-events: none;
+        }
+        .dd-btn {
+            display: flex; align-items: center; justify-content: space-between;
+            gap: .5rem; background: #fff; text-align: left; cursor: pointer;
+        }
+        .dd-btn .dd-teks { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .dd-btn .dd-panah { flex-shrink: 0; transition: transform .15s ease; color: #14532d; }
+        .dd-btn[aria-expanded="true"] { border-color: #15803d; }
+        .dd-btn[aria-expanded="true"] .dd-panah { transform: rotate(180deg); }
+        .dd-btn:disabled { opacity: .55; cursor: not-allowed; }
+        .dd-btn.dd-error { border-color: #be123c !important; }
+        .dd-opt[aria-disabled="true"] { opacity: .45; cursor: not-allowed; }
+        .dd-list {
+            position: fixed; z-index: 80;
+            max-height: 15rem; overflow-y: auto; margin: 0; padding: .25rem;
+            list-style: none; background: #fff; border: 1px solid #15803d;
+            border-radius: .75rem; box-shadow: 0 12px 28px rgba(20, 83, 45, .18);
+            font-size: .875rem;
+        }
+        @media (min-width: 640px) { .dd-list { font-size: .75rem; } }
+        .dd-list[hidden] { display: none; }
+        .dd-opt {
+            display: flex; align-items: center; justify-content: space-between;
+            gap: .5rem; min-height: 44px; padding: .5rem .75rem;
+            border-radius: .5rem; color: #1a2e22; cursor: pointer;
+        }
+        .dd-opt.dd-aktif { background: #eef6f0; }
+        .dd-opt[aria-selected="true"] { background: #e3f0e7; font-weight: 700; color: #14532d; }
+        .dd-opt .dd-centang { flex-shrink: 0; color: #15803d; visibility: hidden; }
+        .dd-opt[aria-selected="true"] .dd-centang { visibility: visible; }
+        @media (prefers-reduced-motion: reduce) {
+            .dd-btn .dd-panah { transition: none; }
+        }
     </style>
 </head>
 <body class="h-full antialiased text-slate-800 flex flex-col min-h-screen bg-[#f7faf7] overflow-x-hidden">
@@ -401,6 +443,242 @@
             });
         }
     </script>
+
+    <script>
+        // Dropdown custom generik: aktif untuk select bertanda data-dropdown-custom.
+        // Select asli tetap sumber nilai form (disembunyikan visual oleh JS ini,
+        // jadi tanpa JS select bawaan browser tetap tampil dan berfungsi).
+        // Memilih pilihan mengubah nilai select asli lalu memicu event change,
+        // sehingga onchange yang sudah ada (auto-submit filter, info petani,
+        // harga komoditas) tetap jalan. Select yang ditambah belakangan
+        // (baris komoditas panen) ikut diaktifkan lewat MutationObserver.
+        (function () {
+            var terbuka = null; // hanya satu dropdown terbuka pada satu waktu
+
+            function tutup(dd, fokusKembali) {
+                if (!dd || !dd.terbuka) return;
+                dd.terbuka = false;
+                dd.list.hidden = true;
+                dd.btn.setAttribute('aria-expanded', 'false');
+                dd.btn.removeAttribute('aria-activedescendant');
+                if (terbuka === dd) terbuka = null;
+                if (fokusKembali) dd.btn.focus();
+            }
+
+            function initDropdown(select) {
+                if (select.dataset.ddInit) return;
+                select.dataset.ddInit = '1';
+
+                var wrap = document.createElement('div');
+                // Lebar/flex wrapper mengikuti kelas lebar select aslinya,
+                // supaya filter sm:w-auto dan flex-1 tetap sama posisinya.
+                var kelasLebar = select.className.split(/\s+/).filter(function (k) {
+                    return /^(sm:|md:|lg:)?(w-|flex-1|flex-none|min-w-)/.test(k);
+                });
+                wrap.className = 'dd-wrap ' + kelasLebar.join(' ');
+                select.parentNode.insertBefore(wrap, select);
+                wrap.appendChild(select);
+                select.classList.add('dd-native');
+                select.setAttribute('aria-hidden', 'true');
+                select.tabIndex = -1;
+
+                var btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = select.className.replace('dd-native', '').trim() + ' dd-btn';
+                btn.setAttribute('aria-haspopup', 'listbox');
+                btn.setAttribute('aria-expanded', 'false');
+                if (select.getAttribute('aria-label')) {
+                    btn.setAttribute('aria-label', select.getAttribute('aria-label'));
+                }
+                var label = select.id ? document.querySelector('label[for="' + select.id + '"]') : null;
+                if (label) {
+                    if (!label.id) label.id = select.id + '-label';
+                    btn.setAttribute('aria-labelledby', label.id);
+                    label.addEventListener('click', function (e) { e.preventDefault(); btn.focus(); });
+                }
+
+                var teks = document.createElement('span');
+                teks.className = 'dd-teks';
+                var panah = document.createElement('span');
+                panah.className = 'dd-panah';
+                panah.setAttribute('aria-hidden', 'true');
+                panah.innerHTML = '<svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>';
+                btn.appendChild(teks);
+                btn.appendChild(panah);
+
+                var list = document.createElement('ul');
+                list.className = 'dd-list';
+                list.setAttribute('role', 'listbox');
+                list.hidden = true;
+                if (label) list.setAttribute('aria-labelledby', label.id);
+
+                var dd = { select: select, wrap: wrap, btn: btn, list: list, terbuka: false, aktif: -1, opsi: [] };
+
+                Array.prototype.forEach.call(select.options, function (opt, i) {
+                    var li = document.createElement('li');
+                    li.className = 'dd-opt';
+                    li.id = (select.id || select.name || 'dropdown') + '-opsi-' + i;
+                    li.setAttribute('role', 'option');
+                    li.setAttribute('aria-selected', opt.selected ? 'true' : 'false');
+                    if (opt.disabled) li.setAttribute('aria-disabled', 'true');
+                    var nama = document.createElement('span');
+                    nama.textContent = opt.textContent.trim();
+                    var centang = document.createElement('span');
+                    centang.className = 'dd-centang';
+                    centang.setAttribute('aria-hidden', 'true');
+                    centang.innerHTML = '<svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>';
+                    li.appendChild(nama);
+                    li.appendChild(centang);
+                    li.addEventListener('click', function () { pilih(i); });
+                    li.addEventListener('mousemove', function () { tandai(i); });
+                    list.appendChild(li);
+                    dd.opsi.push(li);
+                });
+
+                function segarkanTeks() {
+                    var terpilih = select.options[select.selectedIndex];
+                    teks.textContent = terpilih ? terpilih.textContent.trim() : '';
+                    dd.opsi.forEach(function (li, i) {
+                        li.setAttribute('aria-selected', i === select.selectedIndex ? 'true' : 'false');
+                    });
+                    btn.disabled = select.disabled;
+                }
+
+                function tandai(i) {
+                    if (i < 0 || i >= dd.opsi.length) return;
+                    dd.aktif = i;
+                    dd.opsi.forEach(function (li, j) { li.classList.toggle('dd-aktif', j === i); });
+                    btn.setAttribute('aria-activedescendant', dd.opsi[i].id);
+                    dd.opsi[i].scrollIntoView({ block: 'nearest' });
+                }
+
+                function aturPosisi() {
+                    // Daftar diposisikan fixed mengikuti tombol, supaya tidak
+                    // terpotong wadah overflow (tabel baris komoditas) dan
+                    // lebarnya persis selebar tombol.
+                    var r = btn.getBoundingClientRect();
+                    list.style.left = r.left + 'px';
+                    list.style.width = r.width + 'px';
+                    list.style.fontSize = window.getComputedStyle(select).fontSize;
+                    var ruangBawah = window.innerHeight - r.bottom - 8;
+                    var ruangAtas = r.top - 8;
+                    if (ruangBawah < 180 && ruangAtas > ruangBawah) {
+                        list.style.top = 'auto';
+                        list.style.bottom = (window.innerHeight - r.top + 4) + 'px';
+                        list.style.maxHeight = Math.min(240, ruangAtas) + 'px';
+                    } else {
+                        list.style.bottom = 'auto';
+                        list.style.top = (r.bottom + 4) + 'px';
+                        list.style.maxHeight = Math.min(240, ruangBawah) + 'px';
+                    }
+                }
+
+                function buka() {
+                    if (select.disabled) return;
+                    if (terbuka && terbuka !== dd) tutup(terbuka, false);
+                    dd.terbuka = true;
+                    terbuka = dd;
+                    list.hidden = false;
+                    aturPosisi();
+                    btn.setAttribute('aria-expanded', 'true');
+                    tandai(Math.max(select.selectedIndex, 0));
+                }
+
+                function pilih(i) {
+                    if (select.options[i] && select.options[i].disabled) return;
+                    var berubah = select.selectedIndex !== i;
+                    select.selectedIndex = i;
+                    btn.classList.remove('dd-error');
+                    segarkanTeks();
+                    tutup(dd, true);
+                    if (berubah) select.dispatchEvent(new Event('change', { bubbles: true }));
+                }
+
+                function geser(arah) {
+                    var i = dd.aktif;
+                    do { i += arah; } while (i >= 0 && i < dd.opsi.length && select.options[i].disabled);
+                    if (i >= 0 && i < dd.opsi.length) tandai(i);
+                }
+
+                btn.addEventListener('click', function () {
+                    if (dd.terbuka) { tutup(dd, false); } else { buka(); }
+                });
+
+                btn.addEventListener('keydown', function (e) {
+                    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+                        e.preventDefault();
+                        if (!dd.terbuka) { buka(); } else { geser(e.key === 'ArrowDown' ? 1 : -1); }
+                    } else if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        if (!dd.terbuka) { buka(); } else if (dd.aktif >= 0) { pilih(dd.aktif); }
+                    } else if (e.key === 'Escape') {
+                        if (dd.terbuka) { e.preventDefault(); tutup(dd, true); }
+                    } else if (e.key === 'Tab') {
+                        tutup(dd, false);
+                    } else if (e.key === 'Home' && dd.terbuka) {
+                        e.preventDefault(); tandai(0);
+                    } else if (e.key === 'End' && dd.terbuka) {
+                        e.preventDefault(); tandai(dd.opsi.length - 1);
+                    } else if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
+                        // Ketik huruf awal: lompat ke pilihan berikutnya yang cocok.
+                        var huruf = e.key.toLowerCase();
+                        for (var n = 1; n <= dd.opsi.length; n++) {
+                            var i = ((dd.terbuka ? dd.aktif : select.selectedIndex) + n) % dd.opsi.length;
+                            if (!select.options[i].disabled &&
+                                select.options[i].textContent.trim().toLowerCase().indexOf(huruf) === 0) {
+                                if (!dd.terbuka) buka();
+                                tandai(i);
+                                break;
+                            }
+                        }
+                    }
+                });
+
+                select.addEventListener('change', segarkanTeks);
+                // Select required yang kosong: arahkan ke tombol custom dan
+                // buka daftarnya, bukan gelembung validasi di select tersembunyi.
+                select.addEventListener('invalid', function (e) {
+                    e.preventDefault();
+                    btn.classList.add('dd-error');
+                    btn.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    btn.focus({ preventScroll: true });
+                    buka();
+                });
+                segarkanTeks();
+                wrap.appendChild(btn);
+                wrap.appendChild(list);
+            }
+
+            document.querySelectorAll('select[data-dropdown-custom]').forEach(initDropdown);
+
+            // Baris dinamis (komoditas panen): select baru ikut diaktifkan,
+            // daftar yang barisnya dihapus tidak menyisakan yang terbuka.
+            new MutationObserver(function (mutations) {
+                mutations.forEach(function (m) {
+                    m.addedNodes.forEach(function (node) {
+                        if (node.nodeType !== 1) return;
+                        if (node.matches && node.matches('select[data-dropdown-custom]')) initDropdown(node);
+                        if (node.querySelectorAll) {
+                            node.querySelectorAll('select[data-dropdown-custom]').forEach(initDropdown);
+                        }
+                    });
+                });
+                if (terbuka && !document.contains(terbuka.wrap)) tutup(terbuka, false);
+            }).observe(document.body, { childList: true, subtree: true });
+
+            document.addEventListener('pointerdown', function (e) {
+                if (terbuka && !terbuka.wrap.contains(e.target)) tutup(terbuka, false);
+            });
+            // Daftar fixed: tutup saat halaman di-scroll/di-resize supaya
+            // tidak melayang lepas dari tombolnya (scroll di dalam daftar aman).
+            window.addEventListener('scroll', function (e) {
+                if (terbuka && e.target !== terbuka.list) tutup(terbuka, false);
+            }, true);
+            window.addEventListener('resize', function () {
+                if (terbuka) tutup(terbuka, false);
+            });
+        })();
+    </script>
     @stack('scripts')
     @if ($errors->any())
         <script>
@@ -417,8 +695,11 @@
                     if (visible) field = visible;
                 }
                 if (field) {
-                    field.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                    field.focus({ preventScroll: true });
+                    // Select yang diganti dropdown custom: fokus ke tombolnya.
+                    var wrapDd = field.closest ? field.closest('.dd-wrap') : null;
+                    var target = wrapDd ? wrapDd.querySelector('.dd-btn') : field;
+                    target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    target.focus({ preventScroll: true });
                 }
             });
         </script>

@@ -106,7 +106,7 @@
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 p-4 rounded-2xl bg-[#f7faf7] border border-slate-200">
                     <div class="md:col-span-2">
                         <label for="petaniSelect" class="block text-xs font-semibold text-slate-700 mb-1">Pilih Petani *</label>
-                        <select name="petani_id" id="petaniSelect" required onchange="updatePetaniInfo()"
+                        <select data-dropdown-custom name="petani_id" id="petaniSelect" required onchange="updatePetaniInfo()"
                             class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-base sm:text-sm focus:ring-2 focus:ring-[#15803d] focus:border-transparent bg-white">
                             <option value="">Pilih Petani Binaan</option>
                             @foreach($petanis as $p)
@@ -294,7 +294,9 @@
             const lastSelect = lastRow ? lastRow.querySelector('select') : null;
             if (lastSelect && !lastSelect.value) {
                 if (hint) hint.classList.remove('hidden');
-                lastSelect.focus();
+                // Fokus ke tombol dropdown custom bila sudah aktif.
+                const tombolDd = lastRow.querySelector('.dd-btn');
+                (tombolDd || lastSelect).focus();
                 return;
             }
         }
@@ -311,7 +313,7 @@
 
         tr.innerHTML = `
             <td class="p-2.5" data-label="Komoditas Sayuran">
-                <select name="items[${rowIndex}][komoditas_id]" aria-label="Komoditas sayuran" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 text-base sm:text-xs focus:ring-1 focus:ring-[#15803d]" required onchange="onKomoditasChange(${rowIndex})">
+                <select data-dropdown-custom name="items[${rowIndex}][komoditas_id]" aria-label="Komoditas sayuran" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 text-base sm:text-xs focus:ring-1 focus:ring-[#15803d]" required onchange="onKomoditasChange(${rowIndex})">
                     ${optionsHtml}
                 </select>
             </td>

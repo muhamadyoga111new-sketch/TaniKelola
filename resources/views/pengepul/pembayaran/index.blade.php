@@ -10,7 +10,7 @@
     <!-- Filter & Add Bar -->
     <div class="bg-white p-4 sm:p-5 rounded-2xl sm:rounded-3xl border border-slate-200/80 shadow-xs space-y-3 sm:space-y-0 sm:flex sm:items-center sm:justify-between sm:gap-4">
         <form method="GET" action="{{ route('pengepul.pembayaran.index') }}" class="flex flex-wrap items-center gap-2 sm:gap-3">
-            <select aria-label="Filter petani" name="petani_id" onchange="this.form.submit()" class="w-full sm:w-auto px-3 py-2 rounded-xl border border-slate-200 text-sm sm:text-xs focus:ring-2 focus:ring-[#15803d]">
+            <select data-dropdown-custom aria-label="Filter petani" name="petani_id" onchange="this.form.submit()" class="w-full sm:w-auto px-3 py-2 rounded-xl border border-slate-200 text-sm sm:text-xs focus:ring-2 focus:ring-[#15803d]">
                 <option value="">Semua Petani</option>
                 @foreach($petanis as $p)
                     <option value="{{ $p->id }}" {{ $petaniId == $p->id ? 'selected' : '' }}>
