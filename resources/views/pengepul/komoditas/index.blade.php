@@ -47,7 +47,7 @@
                             <td class="py-3 px-4">
                                 <div class="flex items-center justify-center gap-2">
                                     <a href="{{ route('pengepul.komoditas.edit', $k) }}" class="px-4 py-2 rounded-lg border border-[#14532d] text-[#14532d] hover:bg-[#14532d]/5 text-xs font-bold min-h-11 inline-flex items-center justify-center">Ubah Harga</a>
-                                    <form action="{{ route('pengepul.komoditas.destroy', $k) }}" method="POST" onsubmit="return confirm('Hapus komoditas {{ addslashes($k->nama_komoditas) }}? Komoditas yang sudah pernah dipakai di transaksi panen sebaiknya tidak dihapus.');">
+                                    <form action="{{ route('pengepul.komoditas.destroy', $k) }}" method="POST" data-konfirmasi-judul="Hapus komoditas?" data-konfirmasi-pesan="Komoditas {{ $k->nama_komoditas }} akan dihapus. Komoditas yang sudah pernah dipakai di transaksi panen sebaiknya tidak dihapus.">
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit" aria-label="Hapus {{ $k->nama_komoditas }}" class="px-4 py-2 rounded-lg border border-rose-300 text-rose-700 hover:bg-rose-50 text-xs font-bold min-h-11 inline-flex items-center justify-center">Hapus</button>
@@ -92,7 +92,7 @@
                 </div>
                 <div class="flex items-center justify-end gap-2 mt-3 pt-3 border-t border-slate-100">
                     <a href="{{ route('pengepul.komoditas.edit', $k) }}" class="px-4 py-2 rounded-lg border border-[#14532d] text-[#14532d] text-xs font-bold min-h-11 inline-flex items-center justify-center">Ubah Harga</a>
-                    <form action="{{ route('pengepul.komoditas.destroy', $k) }}" method="POST" onsubmit="return confirm('Hapus komoditas {{ addslashes($k->nama_komoditas) }}? Komoditas yang sudah pernah dipakai di transaksi panen sebaiknya tidak dihapus.');">
+                    <form action="{{ route('pengepul.komoditas.destroy', $k) }}" method="POST" data-konfirmasi-judul="Hapus komoditas?" data-konfirmasi-pesan="Komoditas {{ $k->nama_komoditas }} akan dihapus. Komoditas yang sudah pernah dipakai di transaksi panen sebaiknya tidak dihapus.">
                         @csrf
                         @method('DELETE')
                         <button type="submit" aria-label="Hapus {{ $k->nama_komoditas }}" class="px-4 py-2 rounded-lg border border-rose-300 text-rose-700 text-xs font-bold min-h-11 inline-flex items-center justify-center">Hapus</button>

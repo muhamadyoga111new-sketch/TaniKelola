@@ -125,7 +125,6 @@
 
     {{-- Panel "Lainnya" di bawah floating pill, laptop saja. --}}
     <div id="pillMorePanel" class="fixed top-[76px] left-1/2 -translate-x-1/2 z-50 w-72 rounded-lg bg-white border border-slate-200 shadow-xl p-2" style="display:none;">
-        <p class="px-3 pt-2 pb-1 text-[11px] font-bold uppercase tracking-wider text-slate-600">{{ auth()->user()->name ?? '' }} &middot; {{ auth()->user()->role ?? '' }}</p>
         @if(auth()->user()->role === 'pengepul')
             <a href="{{ route('pengepul.komoditas.index') }}" class="block px-3 py-2 rounded-md text-sm font-medium text-slate-700 hover:bg-[#f7faf7]">Komoditas Sayur</a>
             <a href="{{ route('pengepul.wa_log.index') }}" class="block px-3 py-2 rounded-md text-sm font-medium text-slate-700 hover:bg-[#f7faf7]">WhatsApp Gateway</a>
@@ -246,6 +245,123 @@
             <a href="{{ route('pengepul.wa_log.index') }}" class="flex px-3 py-2.5 rounded-md text-sm font-medium text-slate-700 hover:bg-[#f7faf7] min-h-11 items-center">WhatsApp Gateway</a>
     </div>
     @endif
+
+    {{-- Dialog konfirmasi hapus bawaan website, menggantikan konfirmasi bawaan browser.
+         Dipakai form ber-atribut data-konfirmasi-judul/data-konfirmasi-pesan,
+         tombol ber-atribut data-konfirmasi-target, dan window.konfirmasiHapus(). --}}
+    <div id="dialogKonfirmasi" class="fixed inset-0 z-[70] hidden items-center justify-center p-4">
+        <div id="dialogKonfirmasiLatar" class="absolute inset-0 bg-black/50"></div>
+        <div role="alertdialog" aria-modal="true" aria-labelledby="dialogKonfirmasiJudul" aria-describedby="dialogKonfirmasiPesan" class="relative w-full max-w-sm rounded-lg border-t-4 border-[#eab308] bg-white p-5 shadow-xl">
+            <h2 id="dialogKonfirmasiJudul" class="text-base font-extrabold text-[#1a2e22]"></h2>
+            <p id="dialogKonfirmasiPesan" class="mt-2 text-sm leading-relaxed text-slate-600"></p>
+            <div class="mt-5 grid grid-cols-2 gap-2">
+                <button type="button" id="dialogKonfirmasiBatal" class="min-h-11 rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-bold text-slate-700 transition hover:bg-[#f7faf7]">Batal</button>
+                <button type="button" id="dialogKonfirmasiHapus" class="min-h-11 rounded-lg bg-rose-700 px-4 py-2.5 text-sm font-extrabold text-white transition hover:bg-rose-800">Hapus</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Dialog konfirmasi hapus: mengembalikan Promise true bila pengguna
+        // menekan tombol hapus, false bila batal (Batal, Escape, atau klik latar).
+        (function () {
+            const dialog = document.getElementById('dialogKonfirmasi');
+            const latar = document.getElementById('dialogKonfirmasiLatar');
+            const judulEl = document.getElementById('dialogKonfirmasiJudul');
+            const pesanEl = document.getElementById('dialogKonfirmasiPesan');
+            const tombolBatal = document.getElementById('dialogKonfirmasiBatal');
+            const tombolHapus = document.getElementById('dialogKonfirmasiHapus');
+            if (!dialog || !latar || !judulEl || !pesanEl || !tombolBatal || !tombolHapus) return;
+
+            let selesai = null;
+            let pemicu = null;
+            let overflowBody = '';
+            let overflowMain = '';
+
+            function tutup(hasil) {
+                dialog.classList.add('hidden');
+                dialog.classList.remove('flex');
+                document.body.style.overflow = overflowBody;
+                const main = document.getElementById('mainScroll');
+                if (main) main.style.overflow = overflowMain;
+                document.removeEventListener('keydown', saatTombol);
+                if (pemicu && document.contains(pemicu)) pemicu.focus();
+                pemicu = null;
+                if (selesai) {
+                    const fn = selesai;
+                    selesai = null;
+                    fn(hasil);
+                }
+            }
+
+            function saatTombol(e) {
+                if (e.key === 'Escape') {
+                    e.preventDefault();
+                    tutup(false);
+                } else if (e.key === 'Tab') {
+                    // Fokus berputar di antara Batal dan Hapus selama dialog terbuka.
+                    e.preventDefault();
+                    const berikutnya = document.activeElement === tombolBatal ? tombolHapus : tombolBatal;
+                    berikutnya.focus();
+                }
+            }
+
+            window.konfirmasiHapus = function (pilihan) {
+                pilihan = pilihan || {};
+                judulEl.textContent = pilihan.judul || 'Hapus data ini?';
+                pesanEl.textContent = pilihan.pesan || 'Data yang sudah dihapus tidak bisa dikembalikan.';
+                tombolHapus.textContent = pilihan.teksHapus || 'Hapus';
+                pemicu = document.activeElement;
+                overflowBody = document.body.style.overflow;
+                const main = document.getElementById('mainScroll');
+                overflowMain = main ? main.style.overflow : '';
+                document.body.style.overflow = 'hidden';
+                if (main) main.style.overflow = 'hidden';
+                dialog.classList.remove('hidden');
+                dialog.classList.add('flex');
+                document.addEventListener('keydown', saatTombol);
+                tombolBatal.focus();
+                return new Promise(function (resolve) { selesai = resolve; });
+            };
+
+            tombolBatal.addEventListener('click', function () { tutup(false); });
+            tombolHapus.addEventListener('click', function () { tutup(true); });
+            latar.addEventListener('click', function () { tutup(false); });
+
+            // Form hapus ber-atribut data-konfirmasi-*: cegat submit, tampilkan
+            // dialog, lanjutkan submit form yang sama bila disetujui.
+            document.querySelectorAll('form[data-konfirmasi-judul]').forEach(function (form) {
+                form.addEventListener('submit', function (e) {
+                    if (form.dataset.konfirmasiDisetujui === '1') return;
+                    e.preventDefault();
+                    window.konfirmasiHapus({
+                        judul: form.dataset.konfirmasiJudul,
+                        pesan: form.dataset.konfirmasiPesan,
+                        teksHapus: form.dataset.konfirmasiTeks
+                    }).then(function (ok) {
+                        if (!ok) return;
+                        form.dataset.konfirmasiDisetujui = '1';
+                        form.submit();
+                    });
+                });
+            });
+
+            // Tombol pemicu form hapus terpisah, mis. Hapus Petani di edit petani.
+            document.querySelectorAll('[data-konfirmasi-target]').forEach(function (tombol) {
+                tombol.addEventListener('click', function () {
+                    const form = document.getElementById(tombol.dataset.konfirmasiTarget);
+                    if (!form) return;
+                    window.konfirmasiHapus({
+                        judul: tombol.dataset.konfirmasiJudul,
+                        pesan: tombol.dataset.konfirmasiPesan,
+                        teksHapus: tombol.dataset.konfirmasiTeks
+                    }).then(function (ok) {
+                        if (ok) form.submit();
+                    });
+                });
+            });
+        })();
+    </script>
 
     <script>
         // Floating pill mengecil saat konten di-scroll, melebar lagi saat di-hover (CSS).

@@ -189,7 +189,7 @@
         @endif
 
         <div class="pt-6 border-t border-slate-100 flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-3">
-            <form action="{{ route('pengepul.transaksi.destroy', $transaksi) }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin membatalkan dan menghapus transaksi ini? Kewajiban petani akan disesuaikan kembali.');">
+            <form action="{{ route('pengepul.transaksi.destroy', $transaksi) }}" method="POST" data-konfirmasi-judul="Batalkan transaksi ini?" data-konfirmasi-pesan="Transaksi {{ $transaksi->nomor_transaksi }} akan dibatalkan dan dihapus. Kewajiban petani akan disesuaikan kembali." data-konfirmasi-teks="Batalkan">
                 @csrf
                 @method('DELETE')
                 <button type="submit" class="inline-flex min-h-11 items-center text-xs font-bold text-rose-600 hover:text-rose-700">

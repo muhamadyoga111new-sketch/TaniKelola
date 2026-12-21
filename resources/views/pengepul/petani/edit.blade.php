@@ -95,7 +95,7 @@
             </div>
 
             <div class="flex items-center justify-between pt-4 border-t border-slate-100">
-                <button type="button" onclick="if(confirm('Yakin ingin menghapus petani ini?')) { document.getElementById('deleteForm').submit(); }" class="px-4 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold transition min-h-11 inline-flex items-center justify-center">
+                <button type="button" data-konfirmasi-target="deleteForm" data-konfirmasi-judul="Hapus petani?" data-konfirmasi-pesan="Petani {{ $petani->nama_petani }} akan dihapus. Data yang sudah dihapus tidak bisa dikembalikan." class="px-4 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold transition min-h-11 inline-flex items-center justify-center">
                     Hapus Petani
                 </button>
                 <div class="flex space-x-2">
