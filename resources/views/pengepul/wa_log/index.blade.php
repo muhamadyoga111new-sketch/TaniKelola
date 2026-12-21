@@ -21,13 +21,14 @@
     @endphp
 
     <!-- Keadaan gateway -->
-    <div class="bg-white p-4 sm:p-5 rounded-2xl sm:rounded-3xl border border-slate-200/80 shadow-xs flex items-start gap-3">
-        <div class="w-10 h-10 rounded-xl bg-[#14532d]/10 text-[#14532d] flex items-center justify-center shrink-0">
+    <div class="bg-white p-4 sm:p-5 rounded-2xl sm:rounded-3xl border border-slate-200/80 shadow-xs">
+        <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-xl bg-[#14532d]/10 text-[#14532d] flex items-center justify-center shrink-0">
             <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
-        </div>
-        <div>
-            <div class="flex flex-wrap items-center gap-2">
-                <h3 class="font-bold text-sm text-slate-900">WhatsApp Gateway Fonnte</h3>
+            </div>
+            <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center gap-2">
+                    <h3 class="font-bold text-sm text-slate-900">WhatsApp Gateway Fonnte</h3>
                 @if($tokenConfigured)
                     <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#14532d]/10 text-[#14532d]">AKTIF</span>
                 @else
@@ -41,28 +42,29 @@
                     Mode simulasi: Fonnte belum live, pesan tidak terkirim sungguhan dan hanya tercatat di log ini.
                 @endif
             </p>
-            <a href="{{ route('template_wa.index') }}" class="mt-3 inline-flex min-h-11 items-center justify-center rounded-xl bg-[#14532d] px-4 text-xs font-bold text-white transition hover:bg-[#166534]">
-                Pengaturan Template Chat
-            </a>
+            </div>
         </div>
+        <a href="{{ route('template_wa.index') }}" class="mt-3 flex w-full sm:w-auto min-h-11 items-center justify-center rounded-xl bg-[#14532d] px-4 text-xs font-bold text-white transition hover:bg-[#166534]">
+            Pengaturan Template Chat
+        </a>
     </div>
 
     <!-- Strip ringkasan -->
-    <div class="bg-white rounded-2xl border border-slate-200 shadow-xs flex flex-wrap">
-        <div class="p-4 w-1/2 sm:w-1/4 border-l-4 border-[#14532d]">
-            <span class="text-[10px] sm:text-xs text-slate-500 font-bold uppercase tracking-wider">Total Log</span>
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-xs grid grid-cols-2 lg:grid-cols-4 overflow-hidden">
+        <div class="p-4 border-l-4 border-[#14532d]">
+            <span class="text-[10px] sm:text-xs text-slate-600 font-bold uppercase tracking-wider">Total Log</span>
             <div class="text-base sm:text-lg font-extrabold text-slate-900 mt-0.5">{{ number_format($totalLogs, 0, ',', '.') }}</div>
         </div>
-        <div class="p-4 w-1/2 sm:w-1/4 border-l-4 border-[#eab308]">
-            <span class="text-[10px] sm:text-xs text-[#92400e] font-bold uppercase tracking-wider">Simulasi</span>
+        <div class="p-4 border-l-4 border-[#eab308]">
+            <span class="text-[10px] sm:text-xs text-slate-600 font-bold uppercase tracking-wider">Simulasi</span>
             <div class="text-base sm:text-lg font-extrabold text-[#92400e] mt-0.5">{{ number_format($totalSimulasi, 0, ',', '.') }}</div>
         </div>
-        <div class="p-4 w-1/2 sm:w-1/4 border-l-4 border-[#15803d]">
-            <span class="text-[10px] sm:text-xs text-[#14532d] font-bold uppercase tracking-wider">Sukses</span>
+        <div class="p-4 border-l-4 border-[#15803d]">
+            <span class="text-[10px] sm:text-xs text-slate-600 font-bold uppercase tracking-wider">Sukses</span>
             <div class="text-base sm:text-lg font-extrabold text-[#14532d] mt-0.5">{{ number_format($totalSukses, 0, ',', '.') }}</div>
         </div>
-        <div class="p-4 w-1/2 sm:w-1/4 border-l-4 border-rose-700">
-            <span class="text-[10px] sm:text-xs text-rose-700 font-bold uppercase tracking-wider">Gagal</span>
+        <div class="p-4 border-l-4 border-rose-700">
+            <span class="text-[10px] sm:text-xs text-slate-600 font-bold uppercase tracking-wider">Gagal</span>
             <div class="text-base sm:text-lg font-extrabold text-rose-700 mt-0.5">{{ number_format($totalGagal, 0, ',', '.') }}</div>
         </div>
     </div>
@@ -72,13 +74,13 @@
         <span class="block text-xs font-semibold text-slate-700 mb-2">Filter Status</span>
         <div class="flex flex-wrap gap-2">
             <a href="{{ route('pengepul.wa_log.index') }}" @if(!$status) aria-current="page" @endif
-                class="px-4 rounded-xl text-xs font-bold min-h-11 inline-flex items-center justify-center border {{ !$status ? 'bg-[#14532d] text-white border-[#14532d]' : 'bg-white text-slate-700 border-slate-400 hover:bg-slate-50' }}">Semua</a>
+                class="flex-1 sm:flex-none px-3 sm:px-4 rounded-xl text-xs font-bold min-h-11 inline-flex items-center justify-center border {{ !$status ? 'bg-[#14532d] text-white border-[#14532d]' : 'bg-white text-slate-700 border-slate-400 hover:bg-slate-50' }}">Semua</a>
             <a href="{{ route('pengepul.wa_log.index', ['status' => 'simulasi']) }}" @if($status === 'simulasi') aria-current="page" @endif
-                class="px-4 rounded-xl text-xs font-bold min-h-11 inline-flex items-center justify-center border {{ $status === 'simulasi' ? 'bg-[#eab308] text-[#1a2e22] border-[#eab308]' : 'bg-white text-slate-700 border-slate-400 hover:bg-slate-50' }}">Simulasi</a>
+                class="flex-1 sm:flex-none px-3 sm:px-4 rounded-xl text-xs font-bold min-h-11 inline-flex items-center justify-center border {{ $status === 'simulasi' ? 'bg-[#eab308] text-[#1a2e22] border-[#eab308]' : 'bg-white text-slate-700 border-slate-400 hover:bg-slate-50' }}">Simulasi</a>
             <a href="{{ route('pengepul.wa_log.index', ['status' => 'sukses']) }}" @if($status === 'sukses') aria-current="page" @endif
-                class="px-4 rounded-xl text-xs font-bold min-h-11 inline-flex items-center justify-center border {{ $status === 'sukses' ? 'bg-[#14532d] text-white border-[#14532d]' : 'bg-white text-slate-700 border-slate-400 hover:bg-slate-50' }}">Sukses</a>
+                class="flex-1 sm:flex-none px-3 sm:px-4 rounded-xl text-xs font-bold min-h-11 inline-flex items-center justify-center border {{ $status === 'sukses' ? 'bg-[#14532d] text-white border-[#14532d]' : 'bg-white text-slate-700 border-slate-400 hover:bg-slate-50' }}">Sukses</a>
             <a href="{{ route('pengepul.wa_log.index', ['status' => 'gagal']) }}" @if($status === 'gagal') aria-current="page" @endif
-                class="px-4 rounded-xl text-xs font-bold min-h-11 inline-flex items-center justify-center border {{ $status === 'gagal' ? 'bg-rose-700 text-white border-rose-700' : 'bg-white text-slate-700 border-slate-400 hover:bg-slate-50' }}">Gagal</a>
+                class="flex-1 sm:flex-none px-3 sm:px-4 rounded-xl text-xs font-bold min-h-11 inline-flex items-center justify-center border {{ $status === 'gagal' ? 'bg-rose-700 text-white border-rose-700' : 'bg-white text-slate-700 border-slate-400 hover:bg-slate-50' }}">Gagal</a>
         </div>
     </div>
 
