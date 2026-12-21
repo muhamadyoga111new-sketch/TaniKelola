@@ -18,13 +18,10 @@ class PetaniController extends Controller
 
         $query = Petani::query();
 
-        if ($search) {
-            $query->where(function ($q) use ($search) {
-                $q->where('nama_petani', 'like', "%{$search}%")
-                  ->orWhere('kode_petani', 'like', "%{$search}%")
-                  ->orWhere('no_wa', 'like', "%{$search}%")
-                  ->orWhere('alamat', 'like', "%{$search}%");
-            });
+        $kataKunci = addcslashes(trim((string) $search), '%_\\');
+
+        if ($kataKunci !== '') {
+            $query->where('nama_petani', 'like', "{$kataKunci}%");
         }
 
         $petanis = $query->orderBy('nama_petani')->paginate(10)->withQueryString();

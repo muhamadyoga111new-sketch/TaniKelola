@@ -10,7 +10,7 @@
     <!-- Filter and Add Bar -->
     <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-xs space-y-3 sm:space-y-0 sm:flex sm:flex-wrap sm:items-center sm:justify-between sm:gap-4">
         <form method="GET" action="{{ route('pengepul.transaksi.index') }}" class="flex flex-wrap items-center gap-2 sm:gap-3">
-            <select aria-label="Filter petani" name="petani_id" onchange="this.form.submit()" class="w-full sm:w-auto px-3 py-2 rounded-xl border border-slate-200 text-base sm:text-xs focus:ring-2 focus:ring-[#15803d] focus:border-transparent">
+            <select aria-label="Filter petani" name="petani_id" onchange="this.form.submit()" class="w-full sm:w-auto px-3 py-2 rounded-xl border border-slate-200 text-sm sm:text-xs focus:ring-2 focus:ring-[#15803d] focus:border-transparent">
                 <option value="">Semua Petani</option>
                 @foreach($petanis as $p)
                     <option value="{{ $p->id }}" {{ $petaniId == $p->id ? 'selected' : '' }}>
@@ -20,9 +20,9 @@
             </select>
 
             <div class="flex items-center space-x-1 text-xs text-slate-500">
-                <input aria-label="Tanggal mulai" type="date" name="start_date" value="{{ $startDate }}" onchange="this.form.submit()" class="px-2 py-2 rounded-xl border border-slate-200 text-base sm:text-xs focus:ring-2 focus:ring-[#15803d] focus:border-transparent">
+                <input aria-label="Tanggal mulai" type="date" name="start_date" value="{{ $startDate }}" onchange="this.form.submit()" class="px-2 py-2 rounded-xl border border-slate-200 text-sm sm:text-xs focus:ring-2 focus:ring-[#15803d] focus:border-transparent">
                 <span>-</span>
-                <input aria-label="Tanggal selesai" type="date" name="end_date" value="{{ $endDate }}" onchange="this.form.submit()" class="px-2 py-2 rounded-xl border border-slate-200 text-base sm:text-xs focus:ring-2 focus:ring-[#15803d] focus:border-transparent">
+                <input aria-label="Tanggal selesai" type="date" name="end_date" value="{{ $endDate }}" onchange="this.form.submit()" class="px-2 py-2 rounded-xl border border-slate-200 text-sm sm:text-xs focus:ring-2 focus:ring-[#15803d] focus:border-transparent">
             </div>
         </form>
 

@@ -27,11 +27,11 @@
     <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4">
         <form method="GET" action="{{ route('admin.users.index') }}" class="flex flex-col sm:flex-row gap-3">
             <div class="flex-1">
-                <input type="text" name="search" value="{{ $search }}" placeholder="Cari nama, username, email, atau no. telepon..."
-                    class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-transparent">
+                <input aria-label="Cari pengguna" type="text" name="search" value="{{ $search }}" data-daftar-url="{{ route('admin.users.index') }}" placeholder="Cari nama pengguna..."
+                    class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm sm:text-xs focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-transparent">
             </div>
             <div>
-                <select name="role" onchange="this.form.submit()" class="w-full sm:w-auto px-4 py-2.5 rounded-xl border border-slate-200 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-transparent">
+                <select name="role" onchange="this.form.submit()" class="w-full sm:w-auto px-4 py-2.5 rounded-xl border border-slate-200 text-sm sm:text-xs focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-transparent">
                     <option value="">Semua Role</option>
                     <option value="admin" {{ $roleFilter === 'admin' ? 'selected' : '' }}>Admin</option>
                     <option value="pengepul" {{ $roleFilter === 'pengepul' ? 'selected' : '' }}>Pengepul</option>
@@ -39,13 +39,12 @@
                 </select>
             </div>
             <div class="flex gap-2">
-                <button type="submit" class="px-4 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 transition min-h-11 inline-flex items-center justify-center">Cari</button>
-                @if($search || $roleFilter)
-                    <a href="{{ route('admin.users.index') }}" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-sm font-semibold hover:bg-slate-200 transition min-h-11 inline-flex items-center justify-center">Reset</a>
-                @endif
+                <a id="resetPencarian" href="{{ route('admin.users.index') }}" class="{{ ($search || $roleFilter) ? '' : 'hidden ' }}px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-sm font-semibold hover:bg-slate-200 transition min-h-11 inline-flex items-center justify-center">Reset</a>
             </div>
         </form>
     </div>
+
+    <div id="daftarPengguna" class="space-y-4 sm:space-y-6">
 
     <!-- Action Bar -->
     <div class="flex items-center justify-between">
@@ -147,5 +146,60 @@
             {{ $users->links() }}
         </div>
     @endif
+    </div>
 </div>
+
+    {{-- Pencarian langsung: mengetik menyaring daftar tanpa Enter dan tanpa
+         reload, pola yang sama dengan komoditas/petani. Filter role yang
+         sedang dipilih ikut terbawa, dan mengosongkan teks mengembalikan
+         semua nama pada role tersebut. Ganti role tetap submit form biasa
+         sehingga kata pencarian ikut terbawa. --}}
+    <script>
+        (function () {
+            var input = document.querySelector('input[name="search"][data-daftar-url]');
+            var wadah = document.getElementById('daftarPengguna');
+            if (!input || !wadah || !window.fetch || !window.DOMParser) return;
+            var form = input.closest('form');
+            var role = form ? form.querySelector('select[name="role"]') : null;
+            var reset = document.getElementById('resetPencarian');
+            var timer = null;
+            var urutan = 0;
+
+            function urlUntuk(kata) {
+                var url = new URL(input.dataset.daftarUrl, window.location.origin);
+                if (kata) url.searchParams.set('search', kata);
+                if (role && role.value) url.searchParams.set('role', role.value);
+                return url;
+            }
+
+            function saring() {
+                var kata = input.value.trim();
+                var nomor = ++urutan;
+                var url = urlUntuk(kata);
+                if (reset) reset.classList.toggle('hidden', !kata && !(role && role.value));
+                fetch(url.toString(), { headers: { 'X-Requested-With': 'XMLHttpRequest' } })
+                    .then(function (res) {
+                        if (!res.ok) throw new Error('gagal');
+                        return res.text();
+                    })
+                    .then(function (html) {
+                        if (nomor !== urutan) return;
+                        var doc = new DOMParser().parseFromString(html, 'text/html');
+                        var baru = doc.getElementById('daftarPengguna');
+                        if (!baru) throw new Error('wadah tidak ditemukan');
+                        wadah.innerHTML = baru.innerHTML;
+                        window.history.replaceState(null, '', url.toString());
+                    })
+                    .catch(function () {
+                        if (nomor !== urutan) return;
+                        if (form) form.submit();
+                    });
+            }
+
+            input.addEventListener('input', function () {
+                clearTimeout(timer);
+                timer = setTimeout(saring, 400);
+            });
+        })();
+    </script>
 @endsection
