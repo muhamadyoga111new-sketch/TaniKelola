@@ -13,6 +13,7 @@ use App\Http\Controllers\Pengepul\PembayaranKewajibanController;
 use App\Http\Controllers\Pengepul\LaporanController;
 use App\Http\Controllers\Pengepul\WaLogController;
 use App\Http\Controllers\Petani\DashboardController as PetaniDashboardController;
+use App\Http\Controllers\TemplateWaController;
 use Illuminate\Support\Facades\Route;
 
 // Redirect Root
@@ -82,6 +83,13 @@ Route::middleware(['auth', 'role:pengepul'])->prefix('pengepul')->name('pengepul
     // WhatsApp Gateway Fonnte Logs & Test
     Route::get('/wa-log', [WaLogController::class, 'index'])->name('wa_log.index');
     Route::post('/wa-log/test', [WaLogController::class, 'testSend'])->name('wa_log.test');
+});
+
+// Pengaturan Template WhatsApp (pengepul dan admin, petani ditolak)
+Route::middleware(['auth', 'role:pengepul,admin'])->prefix('pengaturan-template-wa')->name('template_wa.')->group(function () {
+    Route::get('/', [TemplateWaController::class, 'index'])->name('index');
+    Route::put('/{kunci}', [TemplateWaController::class, 'update'])->name('update');
+    Route::post('/{kunci}/reset', [TemplateWaController::class, 'reset'])->name('reset');
 });
 
 // Rute Petani (Portal Mandiri Petani)

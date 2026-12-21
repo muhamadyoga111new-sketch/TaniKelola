@@ -41,6 +41,9 @@
                     Mode simulasi: Fonnte belum live, pesan tidak terkirim sungguhan dan hanya tercatat di log ini.
                 @endif
             </p>
+            <a href="{{ route('template_wa.index') }}" class="mt-3 inline-flex min-h-11 items-center justify-center rounded-xl bg-[#14532d] px-4 text-xs font-bold text-white transition hover:bg-[#166534]">
+                Pengaturan Template Chat
+            </a>
         </div>
     </div>
 

@@ -6,6 +6,7 @@ use App\Models\Petani;
 use App\Models\TransaksiPanen;
 use App\Models\Modal;
 use App\Models\PembayaranKewajiban;
+use App\Models\TemplateWa;
 use App\Models\WaLog;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
@@ -136,26 +137,16 @@ class FonnteService
             $no++;
         }
 
-        $totalBruto = $this->rupiah($transaksi->total_bruto);
-        $potongan = $this->rupiah($transaksi->potongan_kewajiban);
-        $uangDiterima = $this->rupiah($transaksi->uang_diterima_petani);
-        $sisaKewajiban = $this->rupiah($transaksi->sisa_kewajiban_sesudah);
-
-        $pesan = "*NOTA TRANSAKSI HASIL PANEN*\n";
-        $pesan .= "*TaniKelola - Pengepul Bpk. Mohtar*\n";
-        $pesan .= "-------------------------------------------\n";
-        $pesan .= "No. Transaksi : {$transaksi->nomor_transaksi}\n";
-        $pesan .= "Tanggal       : {$tanggal}\n";
-        $pesan .= "Nama Petani   : {$petani->nama_petani}\n\n";
-        $pesan .= "*Rincian Panen:*\n{$rincianItem}\n";
-        $pesan .= "-------------------------------------------\n";
-        $pesan .= "Total Nilai Panen   : *{$totalBruto}*\n";
-        $pesan .= "Potongan Modal/Utang: -{$potongan}\n";
-        $pesan .= "-------------------------------------------\n";
-        $pesan .= "💰 *UANG DITERIMA*  : *{$uangDiterima}*\n";
-        $pesan .= "-------------------------------------------\n";
-        $pesan .= "📌 *Sisa Kewajiban* : *{$sisaKewajiban}*\n\n";
-        $pesan .= "Terima kasih atas kerja samanya. Bukti ini sah diterbitkan otomatis melalui Sistem Informasi TaniKelola.";
+        $pesan = TemplateWa::renderDariDatabase('panen', [
+            'nama_petani' => $petani->nama_petani,
+            'nomor_transaksi' => $transaksi->nomor_transaksi,
+            'tanggal' => $tanggal,
+            'rincian_komoditas' => $rincianItem,
+            'total_nilai' => $this->rupiah($transaksi->total_bruto),
+            'potongan_kewajiban' => $this->rupiah($transaksi->potongan_kewajiban),
+            'uang_diterima' => $this->rupiah($transaksi->uang_diterima_petani),
+            'sisa_kewajiban' => $this->rupiah($transaksi->sisa_kewajiban_sesudah),
+        ]);
 
         $result = $this->sendMessage($petani->no_wa, $petani->nama_petani, $pesan, 'transaksi_panen', $petani->id);
 
@@ -172,23 +163,16 @@ class FonnteService
     {
         $petani = $modal->petani;
         $tanggal = \Carbon\Carbon::parse($modal->tanggal_pemberian)->translatedFormat('d F Y');
-        $nominal = $this->rupiah($modal->nominal);
-        $sisaKewajiban = $this->rupiah($petani->sisa_kewajiban);
-
-        $pesan = "*BUKTI PEMBERIAN MODAL TANI*\n";
-        $pesan .= "*TaniKelola - Pengepul Bpk. Mohtar*\n";
-        $pesan .= "-------------------------------------------\n";
-        $pesan .= "No. Bukti    : {$modal->kode_modal}\n";
-        $pesan .= "Tanggal      : {$tanggal}\n";
-        $pesan .= "Nama Petani  : {$petani->nama_petani}\n";
-        $pesan .= "Jenis Modal  : " . ucfirst($modal->jenis_modal) . " ({$modal->kategori_kebutuhan})\n";
-        if ($modal->rincian_barang) {
-            $pesan .= "Rincian      : {$modal->rincian_barang}\n";
-        }
-        $pesan .= "Nominal Modal: *{$nominal}*\n";
-        $pesan .= "-------------------------------------------\n";
-        $pesan .= "📌 *Total Sisa Kewajiban*: *{$sisaKewajiban}*\n\n";
-        $pesan .= "Catatan ini telah tercatat dalam buku kewajiban Sistem TaniKelola.";
+        $pesan = TemplateWa::renderDariDatabase('modal', [
+            'nama_petani' => $petani->nama_petani,
+            'nomor_bukti' => $modal->kode_modal,
+            'tanggal' => $tanggal,
+            'jenis_modal' => ucfirst($modal->jenis_modal),
+            'kategori_kebutuhan' => $modal->kategori_kebutuhan,
+            'baris_rincian' => $modal->rincian_barang ? "Rincian      : {$modal->rincian_barang}\n" : '',
+            'nominal_modal' => $this->rupiah($modal->nominal),
+            'sisa_kewajiban' => $this->rupiah($petani->sisa_kewajiban),
+        ]);
 
         return $this->sendMessage($petani->no_wa, $petani->nama_petani, $pesan, 'pemberian_modal', $petani->id);
     }
@@ -200,20 +184,14 @@ class FonnteService
     {
         $petani = $bayar->petani;
         $tanggal = \Carbon\Carbon::parse($bayar->tanggal_bayar)->translatedFormat('d F Y');
-        $jumlahBayar = $this->rupiah($bayar->jumlah_bayar);
-        $sisaKewajiban = $this->rupiah($bayar->sisa_kewajiban_sesudah);
-
-        $pesan = "*BUKTI PEMBAYARAN KEWAJIBAN*\n";
-        $pesan .= "*TaniKelola - Pengepul Bpk. Mohtar*\n";
-        $pesan .= "-------------------------------------------\n";
-        $pesan .= "No. Kwitansi : {$bayar->kode_pembayaran}\n";
-        $pesan .= "Tanggal      : {$tanggal}\n";
-        $pesan .= "Nama Petani  : {$petani->nama_petani}\n";
-        $pesan .= "Jumlah Bayar : *{$jumlahBayar}*\n";
-        $pesan .= "Metode       : {$bayar->metode_bayar}\n";
-        $pesan .= "-------------------------------------------\n";
-        $pesan .= "📌 *Sisa Kewajiban Baru*: *{$sisaKewajiban}*\n\n";
-        $pesan .= "Pembayaran tunai Anda telah berhasil diverifikasi dan dicatat.";
+        $pesan = TemplateWa::renderDariDatabase('pembayaran', [
+            'nama_petani' => $petani->nama_petani,
+            'nomor_kwitansi' => $bayar->kode_pembayaran,
+            'tanggal' => $tanggal,
+            'jumlah_bayar' => $this->rupiah($bayar->jumlah_bayar),
+            'metode_bayar' => $bayar->metode_bayar,
+            'sisa_kewajiban' => $this->rupiah($bayar->sisa_kewajiban_sesudah),
+        ]);
 
         $result = $this->sendMessage($petani->no_wa, $petani->nama_petani, $pesan, 'pembayaran_tunai', $petani->id);
 

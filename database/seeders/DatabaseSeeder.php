@@ -9,6 +9,7 @@ use App\Models\TransaksiPanen;
 use App\Models\DetailTransaksiPanen;
 use App\Models\PembayaranKewajiban;
 use App\Models\User;
+use App\Models\TemplateWa;
 use App\Models\WaLog;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
@@ -20,6 +21,15 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+        // Template WhatsApp bawaan, hanya diisi bila belum ada supaya
+        // perubahan pengguna tidak tertimpa saat seeder dijalankan lagi.
+        foreach (TemplateWa::definisi() as $kunci => $definisi) {
+            TemplateWa::firstOrCreate(
+                ['kunci' => $kunci],
+                ['isi' => $definisi['bawaan']]
+            );
+        }
+
         // 0. Akun Administrator
         $admin = User::firstOrCreate(
             ['username' => 'admin'],
