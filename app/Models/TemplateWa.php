@@ -46,7 +46,7 @@ class TemplateWa extends Model
                 ],
                 'bawaan' => <<<'TEKS'
 *NOTA TRANSAKSI HASIL PANEN*
-*TaniKelola - Pengepul Bpk. Mohtar*
+*TaniKelola - Pengepul*
 -------------------------------------------
 No. Transaksi : {nomor_transaksi}
 Tanggal       : {tanggal}
@@ -90,7 +90,7 @@ TEKS,
                 ],
                 'bawaan' => <<<'TEKS'
 *BUKTI PEMBERIAN MODAL TANI*
-*TaniKelola - Pengepul Bpk. Mohtar*
+*TaniKelola - Pengepul*
 -------------------------------------------
 No. Bukti    : {nomor_bukti}
 Tanggal      : {tanggal}
@@ -124,7 +124,7 @@ TEKS,
                 ],
                 'bawaan' => <<<'TEKS'
 *BUKTI PEMBAYARAN KEWAJIBAN*
-*TaniKelola - Pengepul Bpk. Mohtar*
+*TaniKelola - Pengepul*
 -------------------------------------------
 No. Kwitansi : {nomor_kwitansi}
 Tanggal      : {tanggal}
