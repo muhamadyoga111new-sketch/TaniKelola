@@ -11,6 +11,27 @@
             .no-print { display: none !important; }
             @page { margin: 15mm; }
         }
+        .petunjuk-geser { display: none; }
+        /* Pratinjau nota di HP: tabel digeser di dalam kartu, tidak mepet. */
+        @media screen and (max-width: 640px) {
+            .nota-kertas { padding: 16px 12px; border-radius: 16px; }
+            .nota-kop { flex-direction: column; gap: 8px; }
+            .nota-kop .text-right { text-align: left; }
+            .nota-identitas { grid-template-columns: 1fr; }
+            .nota-identitas .text-right { text-align: left; }
+            .petunjuk-geser {
+                display: block;
+                margin: 0 0 6px;
+                font-size: 11px;
+                color: #64748b;
+                text-align: right;
+            }
+            .tabel-geser { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+            .tabel-nota { min-width: 520px; font-size: 12px; margin-top: 0; margin-bottom: 0; }
+            .tabel-nota th, .tabel-nota td { padding-left: 6px; padding-right: 6px; white-space: nowrap; }
+            .tabel-nota td:nth-child(2) { white-space: normal; min-width: 150px; }
+            .total-nota { width: 100%; }
+        }
     </style>
 </head>
 <body class="bg-slate-100 text-slate-900 p-4 sm:p-10 text-xs">
@@ -24,10 +45,10 @@
         </button>
     </div>
 
-    <div class="max-w-2xl mx-auto bg-white p-8 rounded-2xl shadow-sm border border-slate-200 print:border-none print:shadow-none print:p-0">
+    <div class="nota-kertas max-w-2xl mx-auto bg-white p-8 rounded-2xl shadow-sm border border-slate-200 print:border-none print:shadow-none print:p-0">
 
         <!-- Header -->
-        <div class="border-b-2 border-slate-900 pb-4 mb-4 flex justify-between items-start">
+        <div class="nota-kop border-b-2 border-slate-900 pb-4 mb-4 flex justify-between items-start">
             <div>
                 <h1 class="text-xl font-black tracking-tight text-slate-900">TANIKELOLA</h1>
                 <p class="font-bold text-xs text-slate-700">PENGEPUL HASIL TANI & SAYURAN DESA BAJUIN</p>
@@ -45,7 +66,7 @@
         </div>
 
         <!-- Identity -->
-        <div class="grid grid-cols-2 gap-4 my-4 p-3 bg-slate-50 rounded-lg border border-slate-200 text-xs">
+        <div class="nota-identitas grid grid-cols-2 gap-4 my-4 p-3 bg-slate-50 rounded-lg border border-slate-200 text-xs">
             <div>
                 <span class="font-bold text-slate-500 block">PETANI PENJUAL:</span>
                 <p class="font-bold text-sm text-slate-900">{{ $transaksi->petani->nama_petani }}</p>
@@ -63,7 +84,9 @@
         </div>
 
         <!-- Detail Table -->
-        <table class="w-full text-left my-4 border-collapse">
+        <p class="petunjuk-geser no-print">Geser tabel untuk melihat kolom lain &rarr;</p>
+        <div class="tabel-geser">
+        <table class="tabel-nota w-full text-left my-4 border-collapse">
             <thead>
                 <tr class="border-y-2 border-slate-800 text-[11px] font-bold uppercase">
                     <th class="py-2">No.</th>
@@ -88,10 +111,11 @@
                 @endforeach
             </tbody>
         </table>
+        </div>
 
         <!-- Totals -->
         <div class="border-t-2 border-slate-800 pt-3 flex justify-end">
-            <div class="w-72 space-y-1.5 text-xs">
+            <div class="total-nota w-72 space-y-1.5 text-xs">
                 <div class="flex justify-between">
                     <span>Total Nilai Panen Bruto:</span>
                     <span class="font-bold">Rp {{ number_format($transaksi->total_bruto, 0, ',', '.') }}</span>

@@ -11,9 +11,48 @@
             .no-print { display: none !important; }
             @page { margin: 15mm; }
         }
+
+        /* Pratinjau di HP: tabel tetap ukuran terbaca seperti kertas,
+           digeser menyamping di dalam kartunya saja; halaman tidak ikut
+           bergeser. Hanya layar kecil; cetak kertas tidak berubah. */
+        .petunjuk-geser { display: none; }
+        @media screen and (max-width: 640px) {
+            body.cetak-laporan { padding: 10px; }
+            .cetak-laporan .no-print { margin-bottom: 10px; }
+            .cetak-kertas { padding: 16px 12px; border-radius: 16px; }
+            .cetak-kertas h1 { font-size: 16px; line-height: 1.3; }
+            .cetak-kertas h2 { font-size: 12px; line-height: 1.4; }
+            .cetak-kertas h3 { font-size: 13px; line-height: 1.4; }
+            .petunjuk-geser {
+                display: block;
+                margin: 0 0 6px;
+                font-size: 11px;
+                color: #64748b;
+                text-align: right;
+            }
+            .tabel-geser {
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                margin: 0 -4px;
+                padding: 0 4px;
+            }
+            .tabel-laporan { font-size: 12px; margin-top: 0; margin-bottom: 0; }
+            .tabel-laporan th, .tabel-laporan td {
+                padding: 6px 8px;
+                white-space: nowrap;
+                vertical-align: top;
+            }
+            .tabel-kewajiban { min-width: 720px; }
+            .tabel-transaksi { min-width: 680px; }
+            .tabel-transaksi td:nth-child(3) { white-space: normal; min-width: 200px; }
+            .tabel-modal { min-width: 620px; }
+            .tabel-modal td:nth-child(4) { white-space: normal; min-width: 180px; }
+            .tanda-tangan { gap: 16px; margin-top: 28px; font-size: 11px; }
+            .tanda-tangan .h-16 { height: 40px; }
+        }
     </style>
 </head>
-<body class="bg-slate-100 text-slate-900 p-6 text-xs">
+<body class="cetak-laporan bg-slate-100 text-slate-900 p-6 text-xs">
 
     <div class="no-print max-w-4xl mx-auto mb-4 flex justify-between items-center">
         <a href="{{ route('pengepul.laporan.index', request()->query()) }}" class="inline-flex items-center px-4 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold min-h-11">
@@ -24,7 +63,7 @@
         </button>
     </div>
 
-    <div class="max-w-4xl mx-auto bg-white p-8 rounded-2xl shadow-sm border border-slate-200 print:border-none print:shadow-none print:p-0">
+    <div class="cetak-kertas max-w-4xl mx-auto bg-white p-8 rounded-2xl shadow-sm border border-slate-200 print:border-none print:shadow-none print:p-0">
 
         <!-- Kop Surat -->
         <div class="border-b-2 border-slate-900 pb-3 mb-4 text-center">
@@ -54,8 +93,10 @@
         </div>
 
         <!-- Content Table -->
+        <p class="petunjuk-geser no-print">Geser tabel untuk melihat kolom lain &rarr;</p>
         @if($jenisLaporan === 'kewajiban')
-            <table class="w-full text-left border-collapse border border-slate-300 my-4 text-[11px]">
+            <div class="tabel-geser">
+            <table class="tabel-laporan tabel-kewajiban w-full text-left border-collapse border border-slate-300 my-4 text-[11px]">
                 <thead>
                     <tr class="bg-slate-100 border border-slate-300 font-bold uppercase text-center">
                         <th class="p-2 border border-slate-300">No.</th>
@@ -102,8 +143,10 @@
                     </tr>
                 </tfoot>
             </table>
+            </div>
         @elseif($jenisLaporan === 'transaksi')
-            <table class="w-full text-left border-collapse border border-slate-300 my-4 text-[11px]">
+            <div class="tabel-geser">
+            <table class="tabel-laporan tabel-transaksi w-full text-left border-collapse border border-slate-300 my-4 text-[11px]">
                 <thead>
                     <tr class="bg-slate-100 border border-slate-300 font-bold uppercase text-center">
                         <th class="p-2 border border-slate-300">No. TRX & Tanggal</th>
@@ -144,8 +187,10 @@
                     </tr>
                 </tfoot>
             </table>
+            </div>
         @else
-            <table class="w-full text-left border-collapse border border-slate-300 my-4 text-[11px]">
+            <div class="tabel-geser">
+            <table class="tabel-laporan tabel-modal w-full text-left border-collapse border border-slate-300 my-4 text-[11px]">
                 <thead>
                     <tr class="bg-slate-100 border border-slate-300 font-bold uppercase text-center">
                         <th class="p-2 border border-slate-300">No. Bukti & Tanggal</th>
@@ -181,10 +226,11 @@
                     </tr>
                 </tfoot>
             </table>
+            </div>
         @endif
 
         <!-- Signatures -->
-        <div class="grid grid-cols-2 gap-8 mt-12 text-center text-xs">
+        <div class="tanda-tangan grid grid-cols-2 gap-8 mt-12 text-center text-xs">
             <div>
                 <p class="text-slate-500">Mengetahui,</p>
                 <div class="h-16"></div>
