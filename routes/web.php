@@ -88,6 +88,7 @@ Route::middleware(['auth', 'role:pengepul'])->prefix('pengepul')->name('pengepul
 // Pengaturan Template WhatsApp (pengepul dan admin, petani ditolak)
 Route::middleware(['auth', 'role:pengepul,admin'])->prefix('pengaturan-template-wa')->name('template_wa.')->group(function () {
     Route::get('/', [TemplateWaController::class, 'index'])->name('index');
+    Route::get('/{kunci}/edit', [TemplateWaController::class, 'edit'])->name('edit');
     Route::put('/{kunci}', [TemplateWaController::class, 'update'])->name('update');
     Route::post('/{kunci}/reset', [TemplateWaController::class, 'reset'])->name('reset');
 });

@@ -9,20 +9,37 @@ use Illuminate\Support\Facades\Schema;
 class TemplateWaController extends Controller
 {
     /**
-     * Halaman pengaturan bersama untuk pengepul dan admin.
+     * Daftar pilihan template bersama untuk pengepul dan admin.
      * Petani ditolak middleware role di rute.
      */
     public function index()
     {
         $templates = [];
         foreach (TemplateWa::definisi() as $kunci => $definisi) {
-            $templates[$kunci] = $definisi + [
-                'isi' => TemplateWa::ambil($kunci),
-                'pratinjau' => TemplateWa::render(TemplateWa::ambil($kunci), $definisi['contoh']),
+            $templates[$kunci] = [
+                'judul' => $definisi['judul'],
+                'keterangan' => $definisi['keterangan'],
+                'diubah' => trim(TemplateWa::ambil($kunci)) !== trim($definisi['bawaan']),
             ];
         }
 
         return view('template_wa.index', compact('templates'));
+    }
+
+    /**
+     * Halaman edit satu template.
+     */
+    public function edit(string $kunci)
+    {
+        abort_unless(array_key_exists($kunci, TemplateWa::definisi()), 404);
+
+        $definisi = TemplateWa::definisi()[$kunci];
+        $template = $definisi + [
+            'isi' => TemplateWa::ambil($kunci),
+            'pratinjau' => TemplateWa::render(TemplateWa::ambil($kunci), $definisi['contoh']),
+        ];
+
+        return view('template_wa.edit', compact('kunci', 'template'));
     }
 
     public function update(Request $request, string $kunci)
@@ -47,7 +64,7 @@ class TemplateWaController extends Controller
         );
 
         return redirect()
-            ->to(route('template_wa.index') . '#template-' . $kunci)
+            ->route('template_wa.index')
             ->with('success', 'Template ' . TemplateWa::definisi()[$kunci]['judul'] . ' berhasil disimpan.');
     }
 
@@ -65,7 +82,7 @@ class TemplateWaController extends Controller
         );
 
         return redirect()
-            ->to(route('template_wa.index') . '#template-' . $kunci)
+            ->route('template_wa.index')
             ->with('success', 'Template ' . TemplateWa::definisi()[$kunci]['judul'] . ' dikembalikan ke bawaan.');
     }
 }
